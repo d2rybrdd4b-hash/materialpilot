@@ -135,3 +135,14 @@ describe("Liefermöglichkeiten", () => {
     expect(p!.note).toMatch(/1\/2/);
   });
 });
+
+describe("Radar-Beschriftung", () => {
+  it("Kurznamen ohne Zusätze, höchstens 16 Zeichen", async () => {
+    const { shortName } = await import("@/components/radar/radar-view");
+    expect(shortName("Demo-Händler Alpen")).toBe("Alpen");
+    expect(shortName("Lech-Stahlwerke (Hersteller)")).toBe("Lech-Stahlwerke");
+    expect(shortName("BÖHLER – voestalpine High Performance Metals Deutschland")).toBe("BÖHLER");
+    expect(shortName("thyssenkrupp Schulte (thyssenkrupp Materials Services)")).toBe("thyssenkrupp Sc…");
+    expect(shortName("Swiss Steel Group / Deutsche Edelstahlwerke (Hersteller)")).toBe("Swiss Steel Group".slice(0, 15) + "…");
+  });
+});

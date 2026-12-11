@@ -117,8 +117,8 @@ Schritt-für-Schritt in **[docs/KOSTENLOS_BETREIBEN.md](docs/KOSTENLOS_BETREIBEN
 
 - **GitHub Pages / Cloudflare Pages** – `npm run build:static` baut eine statische Browser-Version nach `out/`.
   Dieselben API-Handler und Rechenregeln laufen im Browser, die Datenbank ist SQLite-WASM in IndexedDB.
-  Workflow: `.github/workflows/pages.yml`. Er veröffentlicht nur, wenn er manuell gestartet wird oder
-  `PAGES_AUTO_DEPLOY` gesetzt ist.
+  Workflow: `.github/workflows/pages.yml` veröffentlicht bei jedem Push auf `main` in den Branch `gh-pages`
+  (live: https://d2rybrdd4b-hash.github.io/materialpilot/).
 - **GitHub Codespaces** – `.devcontainer/` startet die volle Server-Version, auch aus einem privaten Repository.
 
 ### Eigener Server (Docker)

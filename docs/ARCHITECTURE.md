@@ -80,7 +80,7 @@ Alle Beträge sind `Decimal` (decimal.js, 40 Stellen); Speicherung als Dezimal-S
 ## Betrieb
 
 - `src/proxy.ts`: optionaler Basic-Auth-Schutz (`APP_PASSWORD`), ausgenommen `/api/health`.
-- Kostenlos: GitHub Pages (`.github/workflows/pages.yml`, nur manuell oder mit `PAGES_AUTO_DEPLOY`), Cloudflare
+- Kostenlos: GitHub Pages (`.github/workflows/pages.yml`, bei jedem Push auf main → Branch `gh-pages`), Cloudflare
   Pages/Netlify (Browser-Version) oder Codespaces (`.devcontainer/`, volle Version). Siehe `docs/KOSTENLOS_BETREIBEN.md`.
 - `Dockerfile` (zweistufig, `npm ci --ignore-scripts`, da better-sqlite3 vorkompilierte Treiber mitbringt),
   `render.yaml` als Hoster-Vorlage. Die Datenbank wird beim ersten Zugriff angelegt und migriert.

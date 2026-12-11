@@ -43,16 +43,22 @@ Repository nehmen. Die App braucht sie nicht.
 
 ## A · GitHub Pages
 
-1. Repository → **Settings → Pages → Build and deployment → Source: „GitHub Actions“**.
-2. **Actions → „GitHub Pages (Browser-Version)“ → Run workflow**.
-   Nach etwa zwei Minuten steht die Adresse im Workflow-Lauf (Schritt *deploy*).
-3. Optional bei jedem Push automatisch neu veröffentlichen:
-   Settings → Secrets and variables → Actions → **Variables** → `PAGES_AUTO_DEPLOY` = `true`.
+Bei jedem Push auf `main` baut `.github/workflows/pages.yml` die Browser-Version und legt sie in den Branch `gh-pages`.
+Adresse: **https://d2rybrdd4b-hash.github.io/materialpilot/**
 
-Ohne Schritt 2 oder 3 wird nichts veröffentlicht. Der Workflow liegt in `.github/workflows/pages.yml`.
+Einmalig prüfen: Repository → **Settings → Pages → Build and deployment**
+- Source: **Deploy from a branch**
+- Branch: **gh-pages**, Ordner **/ (root)** → Save
 
-**Wichtig:** Die Adresse ist öffentlich erreichbar. Es gibt dort aber keine gemeinsamen Daten: Jede Person sieht nur, was
-im eigenen Browser gespeichert ist. Beim ersten Öffnen legt die App zwei Demo-Vergleiche an.
+Meist stellt GitHub das beim ersten `gh-pages`-Push selbst ein. Steht dort noch „None“, wie oben auswählen.
+Danach dauert es 1–2 Minuten, bis die Adresse erreichbar ist. Neu veröffentlichen geht auch per Hand:
+Actions → „GitHub Pages (Browser-Version)“ → Run workflow.
+
+**Handy, iPad, Laptop:** Die Oberfläche passt sich an (Handy mit Leiste unten, ab Tablet mit Seitenleiste).
+Als App-Symbol: iPhone/iPad Safari → Teilen → **Zum Home-Bildschirm**; Android Chrome → ⋮ → **App installieren**.
+
+**Wichtig:** Die Adresse ist öffentlich erreichbar. Es gibt dort aber keine gemeinsamen Daten: Jedes Gerät sieht nur,
+was im eigenen Browser gespeichert ist. Beim ersten Öffnen legt die App zwei Demo-Vergleiche an.
 
 ## B · GitHub Codespaces (volle Version, privat)
 

@@ -27,6 +27,45 @@ interface Row {
 
 const TIER_FILL: Record<Tier, string> = { complete: "var(--color-ok)", partial: "var(--color-warn)", none: "var(--color-muted)" };
 
+/** Kurzname für Radar-Beschriftungen: ohne Klammerzusätze/Untertitel, höchstens 16 Zeichen. */
+export function shortName(name: string): string {
+  const n = name.replace(/^Demo-(Händler )?/, "").split(/ \(| – | \/ /)[0]!.trim();
+  return n.length > 16 ? `${n.slice(0, 15).trimEnd()}…` : n;
+}
+
+type Box = { x0: number; x1: number; y0: number; y1: number };
+const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+
+/**
+ * Beschriftungen ohne Überlappung: wichtigste Punkte zuerst (Auswahl, Referenz, mit Preis, nah),
+ * jeweils rechts oder links vom Punkt; passt keine Position, bleibt der Punkt unbeschriftet (Name per Tooltip/Liste).
+ */
+function placeLabels(points: { id: string; x: number; y: number; text: string; prio: number }[], size: number) {
+  // Punkte (und Lieferort in der Mitte) sind Hindernisse, damit kein Text auf einem fremden Punkt liegt.
+  const dots: (Box & { id: string })[] = points.map((p) => ({ id: p.id, x0: p.x - 8, x1: p.x + 8, y0: p.y - 8, y1: p.y + 8 }));
+  dots.push({ id: "", x0: size / 2 - 13, x1: size / 2 + 13, y0: size / 2 - 13, y1: size / 2 + 13 });
+  const placed: Box[] = [];
+  const out = new Map<string, { x: number; anchor: "start" | "end" }>();
+  for (const pt of [...points].sort((a, b) => a.prio - b.prio)) {
+    const w = pt.text.length * 6.6 + 4;
+    const y0 = pt.y - 9;
+    const y1 = pt.y + 7;
+    const options: [number, "start" | "end", Box][] = [
+      [pt.x + 11, "start", { x0: pt.x + 9, x1: pt.x + 11 + w, y0, y1 }],
+      [pt.x - 11, "end", { x0: pt.x - 11 - w, x1: pt.x - 9, y0, y1 }],
+    ];
+    for (const [x, anchor, box] of options) {
+      if (box.x0 < 2 || box.x1 > size - 2) continue;
+      if (placed.some((b) => overlaps(b, box))) continue;
+      if (dots.some((d) => d.id !== pt.id && overlaps(d, box))) continue;
+      placed.push(box);
+      out.set(pt.id, { x, anchor });
+      break;
+    }
+  }
+  return out;
+}
+
 function SiteLine({ site, more }: { site: SupplierSite; more: number }) {
   const u = safeExternalUrl(site.sourceUrl);
   return (
@@ -113,6 +152,22 @@ export function RadarView({
   const R = size / 2 - 34;
   const c = size / 2;
 
+  const TIER_PRIO: Record<Tier, number> = { complete: 0, partial: 1, none: 2 };
+  const labels = placeLabels(
+    located.map((r) => {
+      const p = radarPoint(r.dKm!, r.bearing!, scale);
+      // Reihenfolge: Auswahl → mit vollständigem Preis → unvollständig → Referenz (EHG) → übrige; innerhalb nach Entfernung.
+      const tier = showPrices ? TIER_PRIO[r.tier] * 100 : 200;
+      const prio = (selected === r.supplier.id ? -1000 : r.supplier.isReference ? Math.min(tier, 150) : tier) + Math.min(r.dKm!, 99_999) / 1000;
+      return { id: r.supplier.id, x: c + p.x * R, y: c + p.y * R, text: shortName(r.supplier.name), prio };
+    }),
+    size,
+  );
+
+  // Im Vergleich: Händler ohne Angebot nur kompakt (sonst wird die Liste am Handy sehr lang).
+  const detailed = showPrices ? located.filter((r) => r.options.length > 0) : located;
+  const compact = showPrices ? located.filter((r) => r.options.length === 0) : [];
+
   return (
     <div className="space-y-4" data-testid="radar">
       <Card className="flex flex-wrap items-center justify-between gap-3 p-4">
@@ -197,7 +252,7 @@ export function RadarView({
                   const y = c + p.y * R;
                   const dim = radius !== null && r.dKm! > radius;
                   const sel = selected === r.supplier.id;
-                  const name = r.supplier.name.replace(/^Demo-(Händler )?/, "");
+                  const lab = labels.get(r.supplier.id);
                   return (
                     <g
                       key={r.supplier.id}
@@ -212,7 +267,8 @@ export function RadarView({
                       {sel && <circle cx={x} cy={y} r={14} fill="none" className="stroke-petrol" strokeWidth={2} />}
                       <circle cx={x} cy={y} r={r.supplier.isReference ? 9 : 7} fill={showPrices ? TIER_FILL[r.tier] : "var(--color-petrol)"} stroke="white" strokeWidth={2} strokeDasharray={p.outside ? "2 2" : undefined} />
                       {r.supplier.isDemo && <circle cx={x} cy={y} r={3} fill="white" />}
-                      <text x={x > c + R * 0.35 ? x - 11 : x + 11} y={y + 4} textAnchor={x > c + R * 0.35 ? "end" : "start"} fontSize="12" className="fill-graphite" fontWeight={sel ? 700 : 500} paintOrder="stroke" stroke="white" strokeWidth={3}>{name}</text>
+                      <title>{r.supplier.name}</title>
+                      {lab && <text x={lab.x} y={y + 4} textAnchor={lab.anchor} fontSize="12" className="fill-graphite" fontWeight={sel ? 700 : 500} paintOrder="stroke" stroke="white" strokeWidth={3}>{shortName(r.supplier.name)}</text>}
                     </g>
                   );
                 })}
@@ -229,7 +285,7 @@ export function RadarView({
 
             <div className="space-y-2" aria-label="Händler nach Entfernung">
               {located.length === 0 && <Notice tone="info">Noch kein Händler mit Standort. Standorte unten eintragen.</Notice>}
-              {located.map((r) => {
+              {detailed.map((r) => {
                 const dim = radius !== null && r.dKm! > radius;
                 return (
                   <Card
@@ -264,6 +320,33 @@ export function RadarView({
                   </Card>
                 );
               })}
+              {compact.length > 0 && (
+                <Card className="p-3">
+                  <details>
+                    <summary className="cursor-pointer text-sm font-semibold">
+                      Weitere Händler mit Standort, ohne Angebot in diesem Vergleich ({compact.length})
+                    </summary>
+                    <ul className="mt-2 divide-y divide-line">
+                      {compact.map((r) => (
+                        <li key={r.supplier.id} data-testid={`radar-row-${r.supplier.id}`} className={cx("py-2", radius !== null && r.dKm! > radius && "opacity-50")}>
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0 text-sm">
+                              <button type="button" className="text-left font-medium hover:underline" onClick={() => setSelected(r.supplier.id)}>{r.supplier.name}</button>
+                              <p className="text-xs text-muted">
+                                <span className="num">{formatNum(r.dKm!, 0)} km</span> {compassLabel(r.bearing!)} · {r.loc?.label || "Standort"}
+                                {r.supplier.type === "PRODUCER" && <> · {SUPPLIER_TYPE_LABEL.PRODUCER}</>}
+                              </p>
+                              {r.loc?.site && <SiteLine site={r.loc.site} more={r.supplier.sites.length - 1} />}
+                            </div>
+                            <Button size="sm" variant="ghost" onClick={() => setSupplierDlg(r.supplier)}>Standort</Button>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-1 text-xs text-muted">Preise dieser Händler über „Eigene Angebote“ erfassen (Angebot/Shop des Händlers).</p>
+                  </details>
+                </Card>
+              )}
             </div>
           </div>
         </>
