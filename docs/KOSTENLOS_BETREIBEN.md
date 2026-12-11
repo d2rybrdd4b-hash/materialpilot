@@ -43,16 +43,12 @@ Repository nehmen. Die App braucht sie nicht.
 
 ## A · GitHub Pages
 
-Bei jedem Push auf `main` baut `.github/workflows/pages.yml` die Browser-Version und legt sie in den Branch `gh-pages`.
+Bei jedem Push auf `main` baut `.github/workflows/pages.yml` die Browser-Version und veröffentlicht sie.
 Adresse: **https://d2rybrdd4b-hash.github.io/materialpilot/**
 
-Einmalig prüfen: Repository → **Settings → Pages → Build and deployment**
-- Source: **Deploy from a branch**
-- Branch: **gh-pages**, Ordner **/ (root)** → Save
-
-Meist stellt GitHub das beim ersten `gh-pages`-Push selbst ein. Steht dort noch „None“, wie oben auswählen.
-Danach dauert es 1–2 Minuten, bis die Adresse erreichbar ist. Neu veröffentlichen geht auch per Hand:
-Actions → „GitHub Pages (Browser-Version)“ → Run workflow.
+Einmalig: Repository → **Settings → Pages → Build and deployment → Source: „GitHub Actions“**.
+Die Einstellung „Deploy from a branch“ mit `gh-pages` / root funktioniert ebenfalls, der Workflow bedient beide.
+Neu veröffentlichen geht auch per Hand: Actions → „GitHub Pages (Browser-Version)“ → Run workflow.
 
 **Handy, iPad, Laptop:** Die Oberfläche passt sich an (Handy mit Leiste unten, ab Tablet mit Seitenleiste).
 Als App-Symbol: iPhone/iPad Safari → Teilen → **Zum Home-Bildschirm**; Android Chrome → ⋮ → **App installieren**.
