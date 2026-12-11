@@ -46,14 +46,21 @@ Günther + Schramm (DE), Kicherer (DE), SRS (DE), Kloeckner (DE), MK Strangguss 
 Für alle gilt: Quelle/Zugang, Preisbasis, Versand und Rechte **nicht geprüft**; Prüfdatum 11.12.2026 (nur Aufnahme in
 die Registry, kein Abruf). Länderangaben aus dem Briefing, wo unsicher als „Land ungeprüft“ markiert.
 
+## Standorte (Lieferradar)
+
+Für reale Händler sind **keine Standorte hinterlegt**: Adressen/Lager konnten nicht verifiziert werden, und ein falscher
+Standort würde Entfernungen und Abholoptionen verfälschen. Standorte trägt der Nutzer ein (Quelle „vom Nutzer
+eingetragen“). Demo-Händler haben fiktive Standorte in den Räumen Kassel, Innsbruck, Pilsen, Stuttgart, München und Krakau;
+es handelt sich nicht um reale Firmen oder Adressen.
+
 ## Demo-Händler (fiktiv)
 
 | ID | Verhalten (absichtlich verschiedene Fälle) |
 | --- | --- |
-| demo-nord | €/m netto, Zuschnitt inkl., Fracht 89 € bestätigt; bietet 16MnCrS5 statt 16MnCr5 ab Ø100 (→ „passt nicht“) |
-| demo-alpen | €/kg, nur ganze 6-m-Stangen, Fracht unbekannt, Lieferzustand unbestätigt |
+| demo-nord | €/m netto, Zuschnitt inkl., Fracht 89 € bestätigt, keine Selbstabholung; bietet 16MnCrS5 statt 16MnCr5 ab Ø100 (→ „passt nicht“) |
+| demo-alpen | €/kg, nur ganze 6-m-Stangen, Fracht unbekannt, Lieferzustand unbestätigt, Selbstabholung bestätigt |
 | demo-ocel | Bruttopreise 21 % USt, Schnittkosten 3,50 €/Schnitt, Szenario-Fracht 140 €, Guss in CZK ohne Kurs |
-| demo-guss | €/cm, Abrechnungsgewicht ×1,09, Fracht 65 €, Mindestbestellwert 150 € / Zuschlag 20 € |
+| demo-guss | €/cm, Abrechnungsgewicht ×1,09, Fracht 65 €, Mindestbestellwert 150 € / Zuschlag 20 €, Selbstabholung bestätigt |
 | demo-portal | liefert „Login erforderlich“ |
 | demo-langsam | antwortet nie → Zeitüberschreitung/Abbruch |
 

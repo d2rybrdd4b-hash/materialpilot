@@ -85,3 +85,17 @@
     word-break: break-all;
   }
 }
+
+/* Lieferradar: dezente Abtastbewegung, abgeschaltet bei reduzierter Bewegung und im Druck */
+@keyframes radar-sweep {
+  to { transform: rotate(-360deg); }
+}
+.radar-sweep {
+  animation: radar-sweep 8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep { animation: none; opacity: 0; }
+}
+@media print {
+  .radar-sweep { display: none; }
+}

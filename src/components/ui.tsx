@@ -52,7 +52,7 @@ export function Badge({ tone = "neutral", children, className, title }: { tone?:
   );
 }
 
-export function Card({ children, className, as: As = "section", ...rest }: { children: ReactNode; className?: string; as?: "section" | "article" | "div"; "aria-label"?: string; "data-testid"?: string }) {
+export function Card({ children, className, as: As = "section", ...rest }: { children: ReactNode; className?: string; as?: "section" | "article" | "div"; "aria-label"?: string; "data-testid"?: string; onClick?: () => void }) {
   return (
     <As className={cx("rounded-lg border border-line bg-white", className)} {...rest}>
       {children}

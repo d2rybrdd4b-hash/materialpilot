@@ -1,3 +1,4 @@
+import { GeoLocationSchema } from "./geo";
 import { z } from "zod";
 import { DemandLineSchema } from "./material/types";
 import { DATA_MODES } from "./offer/types";
@@ -6,10 +7,16 @@ export const DeliverySchema = z.object({
   postcode: z.string().trim().min(3).max(10).regex(/^[0-9A-Za-z -]+$/),
   city: z.string().trim().min(1).max(80),
   country: z.string().trim().length(2).toUpperCase(),
+  /** Koordinaten des Lieferorts für den Radar (optional). */
+  location: GeoLocationSchema.nullable().default(null),
 });
 export type Delivery = z.infer<typeof DeliverySchema>;
 
-export const DEFAULT_DELIVERY: Delivery = { postcode: "87663", city: "Lengenwang", country: "DE" };
+export const DEFAULT_DELIVERY: Delivery = {
+  postcode: "87663", city: "Lengenwang", country: "DE",
+  // Ungefähre Ortsmitte – in den Einstellungen bzw. im Radar präzisierbar.
+  location: { lat: 47.7, lon: 10.6, label: "Lengenwang (Ortsmitte, ungefähr)", source: "APPROX_DEFAULT" },
+};
 
 export const EU_COUNTRIES = ["DE", "AT", "CZ", "SK", "PL", "IT", "NL", "FR", "CH"] as const;
 

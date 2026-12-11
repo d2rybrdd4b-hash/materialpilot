@@ -50,6 +50,25 @@ Alle Beträge sind `Decimal` (decimal.js, 40 Stellen); Speicherung als Dezimal-S
    Zwei Läufe: `CONFIRMED` (nur exakt passend, Menge bestätigt, alle Kosten bekannt, Lieferung bestätigt) und `SCENARIO`
    (mit Lücken, nur zur Orientierung, Lücken werden benannt). Ersparnis ggü. EHG nur, wenn beide Pläne lückenlos sind.
 
+## Lieferradar
+
+- `domain/geo.ts`: Haversine-Entfernung (Luftlinie), Kurs/Himmelsrichtung, Koordinaten-Parser (Text, `geo:`, Google-Maps-
+  `@lat,lon`, OpenStreetMap `#map=` / `mlat`), Radarmaßstab (Ringe 50–2000 km, Wurzel-Skalierung).
+- `domain/delivery-options.ts`: je Händler **Lieferung** (= bestätigter Gesamtpreis inkl. Fracht, nur bei bestätigter
+  Lieferung an den Lieferort) und **Abholung** (= Material + Verpackung + Zuschläge + Mindermengenzuschlag, ohne Fracht,
+  nur bei `pickup = CONFIRMED`). Unvollständiges wird nur als Untergrenze „≥“ gezeigt.
+- Standorte: Lieferort in `Delivery.location` (Anfrage bzw. Einstellungen; PLZ-/Länderwechsel verwirft ihn);
+  Händler: Registry (`Supplier.location`, nur fiktive Demo-Standorte) + Tabelle `supplier_locations` (vom Nutzer, hat
+  Vorrang, wird von der Registry-Synchronisierung nicht überschrieben). API: `PUT/DELETE /api/suppliers/[id]/location`.
+- UI: `components/radar/radar-view.tsx` (SVG, tastaturbedienbar, Abtastanimation nur ohne „reduzierte Bewegung“),
+  `location-dialog.tsx` (Browser-Standort über `Permissions-Policy: geolocation=(self)`).
+
+## Betrieb
+
+- `src/proxy.ts`: optionaler Basic-Auth-Schutz (`APP_PASSWORD`), ausgenommen `/api/health`.
+- `Dockerfile` (zweistufig, `npm ci --ignore-scripts`, da better-sqlite3 vorkompilierte Treiber mitbringt),
+  `render.yaml` als Hoster-Vorlage. Die Datenbank wird beim ersten Zugriff angelegt und migriert.
+
 ## Adapter und Recherche
 
 ```ts
@@ -84,7 +103,7 @@ interface SupplierAdapter {
 
 ## Datenbank
 
-Tabellen: `schema_meta`, `suppliers`, `requests` (Positionen als JSON), `manual_offers`, `supplier_quotes`,
+Tabellen: `schema_meta`, `suppliers`, `supplier_locations`, `requests` (Positionen als JSON), `manual_offers`, `supplier_quotes`,
 `search_runs`, `price_observations` (append-only, Trigger gegen UPDATE), `settings`. Das Schema ist handgeschrieben
 (`schema-sql.ts`), weil `drizzle-kit` zum Zeitpunkt der Umsetzung verwundbare Abhängigkeiten (esbuild) mitbrachte;
 Drizzle-Tabellendefinitionen in `tables.ts` werden für typsichere Abfragen genutzt.

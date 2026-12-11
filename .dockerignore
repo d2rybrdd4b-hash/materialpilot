@@ -1,0 +1,11 @@
+node_modules
+.next
+data
+*.sqlite*
+.env*
+!.env.example
+test-results
+playwright-report
+.git
+docs/screenshots
+design-reference

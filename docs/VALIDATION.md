@@ -8,9 +8,11 @@ Stand **11.12.2026**, Node 22.23.5, Linux (Cloud-Entwicklungsumgebung), Chromium
 | --- | --- | --- |
 | Lint | `npm run lint` | ohne Fehler/Warnungen |
 | Typen | `npm run typecheck` | ohne Fehler (TS strict, `noUncheckedIndexedAccess`) |
-| Unit-Tests | `npm test` | **73 / 73 bestanden** (5 Dateien) |
+| Unit-Tests | `npm test` | **87 / 87 bestanden** (6 Dateien) |
 | Produktions-Build | `npm run build` | erfolgreich, keine Warnungen |
-| E2E | `npm run test:e2e` | **19 / 19 bestanden** (8 Szenarien Desktop 1440 px, 8 Mobile 375 px, 3 Tablet 768 px) |
+| E2E | `npm run test:e2e` | **23 / 23 bestanden** (10 Szenarien Desktop 1440 px, 10 Mobile 375 px, 3 Tablet 768 px) |
+| Docker-Image | `docker build` + `docker run` | gebaut und gestartet: alle Seiten 200, DB automatisch angelegt, Daten nach Neustart erhalten (Build-Test mit Proxy-Einstellungen dieser Umgebung) |
+| Zugangsschutz | `APP_PASSWORD` gesetzt | ohne/mit falschem Login 401, mit richtigem 200, `/api/health` ohne Login 200 |
 | Abhängigkeiten | `npm audit` | 0 Schwachstellen |
 | GitHub Actions | `.github/workflows/ci.yml` | **nicht ausgeführt** (kein Remote vorhanden) |
 
@@ -22,6 +24,7 @@ Stand **11.12.2026**, Node 22.23.5, Linux (Cloud-Entwicklungsumgebung), Chromium
 | pricing.test.ts | 18 | €/cm, €/100 kg, €/t, €/kg↔€/m, Brutto/Netto nur mit USt, Fremdwährung nur mit Kurs, fehlender Preis ≠ 0, Staffeln nur mit Quelle, Abrechnungsgewicht, ganze Stangen + Übermenge, Schnittbreite, Zuschnittkosten, Mindestmenge, Teillager, Linkprüfung |
 | optimizer.test.ts | 11 | Fracht einmal je Gruppe, unbekannte Fracht → kein Gesamtpreis, Szenario-Fracht nie als Preis, Mindestbestellwert, EHG ohne Preis, Einsparung nur bei gleicher Basis, Split nur wenn günstiger trotz doppelter Fracht, Ausschluss unbestätigter Merkmale, Heuristik-Kennzeichnung, Optimum 6 × 6 gegen Brute Force |
 | adapters.test.ts | 14 | Timeout, Login-Status, Retry nur transient, Abbruch, 1 Anfrage je Domain, Cache-Alter, TTL, Demo nur synthetisch, reale Händler ohne simulierten Abruf, SSRF (private IPs, Allowlist, DNS-Rebinding), JSON-LD |
+| radar.test.ts | 14 | Luftlinie (Referenzstrecke), Himmelsrichtung, Koordinaten aus Text/Google-/OSM-Links, ungültige Eingaben, Radarmaßstab, keine Standorte für reale Händler, Demo-Standorte fiktiv, Lieferung vs. Abholung (bestätigt/unbestätigt/Szenario-Fracht/liefert nicht/Teilabdeckung) |
 | csv.test.ts | 9 | CSV-Parser (Semikolon/Komma, Quotes, BOM, CRLF), Bedarfs-CSV mit/ohne Kopfzeile, Angebots-CSV mit Einzelfehlern, leerer Preis bleibt `null`, http-Links verworfen, Vorlage importierbar |
 
 ### E2E-Szenarien
@@ -37,6 +40,8 @@ Stand **11.12.2026**, Node 22.23.5, Linux (Cloud-Entwicklungsumgebung), Chromium
 6. Foto-Import: Hinweis „keine automatische Texterkennung“, Typprüfung, manuelles Abtippen.
 7. Lieferantenliste: Suche und Statusanzeige.
 8. Keine horizontale Scrollpflicht auf 5 Seiten (Mobile/Tablet/Desktop).
+9. Lieferradar im Vergleich: günstigste Lieferung vs. bestätigte Abholung, Umkreisfilter, Händlerstandort per OpenStreetMap-Link.
+10. Lieferantenseite: Radar ohne Preise, reale Händler ohne vorgegebene Standorte.
 
 ## Während der Validierung gefundene und behobene Fehler
 
@@ -49,6 +54,8 @@ Stand **11.12.2026**, Node 22.23.5, Linux (Cloud-Entwicklungsumgebung), Chromium
 - User-Agent behauptete eine robots.txt-Beachtung, die nicht implementiert ist → Text neutralisiert.
 - Frühere Etappen: Demo-Händler „langsam“ antwortete bei Tempo 0 sofort; React-Purity-Fehler (`Date.now()` im Render);
   unbekannte Werkstoffe wurden teilweise als bekannte gelesen; „Stk × Länge“ setzte „Länge zwingend“ nicht.
+
+- Docker: `better-sqlite3` wurde im Image unnötig kompiliert (fehlendes Python) → `npm ci --ignore-scripts`, vorkompilierte Treiber.
 
 ## Gewichts-Referenzwerte (Pilotbedarf)
 
@@ -78,4 +85,4 @@ Wo der Händler ein Abrechnungsgewicht angibt, hat es Vorrang (sichtbar im Reche
 
 `docs/screenshots/` (aufgenommen mit Produktions-Build, deviceScaleFactor 2, ohne Konsolenfehler):
 Start, Demo-Vergleich, Vergleich mit eigenen Angeboten, Sammelbestellung, Lieferanten (Desktop); Vergleich (Tablet);
-Start, Sammelbestellung, Vergleich (Mobile). Werte im Beispiel „eigene Angebote“ sind fiktive Testwerte.
+Start, Sammelbestellung, Vergleich, Radar (Mobile); Radar „Beispiel mit Einzellängen (Demo)“ (Desktop, oberer Ausschnitt). Werte im Beispiel „eigene Angebote“ sind fiktive Testwerte.

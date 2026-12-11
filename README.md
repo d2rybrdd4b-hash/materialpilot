@@ -51,6 +51,19 @@ Playwright-Browser: `npx playwright install chromium` (einmalig, falls nicht vor
 | **Eigene Angebote** | Ihre Preise aus Angeboten, Warenkörben, Preislisten – je Position und Händler, inkl. Fracht/Konditionen, oder per CSV-Import | „Eigene Eingaben“ mit Zeitstempel |
 | **Recherche** | Serverseitige Abrufe öffentlicher Händlerseiten – **nur für freigegebene Adapter**. Aktuell keiner freigegeben → ehrlicher Status je Händler, keine Preise | Status „Adapter nicht freigegeben“ / „nicht integriert“ |
 
+### Lieferradar
+
+Im Vergleich (Ansicht **Radar**) und unter **Lieferanten → Radar** werden Händler nach Entfernung und Richtung um den
+Lieferort gezeigt, mit Umkreisfilter (50–2000 km) und – im Vergleich – zwei Liefermöglichkeiten je Händler:
+**Lieferung** (nur mit bestätigter Fracht) und **Selbstabholung** (nur wenn bestätigt; ohne eigene Fahrtkosten).
+
+- Entfernungen sind **Luftlinie**, keine Straßenkilometer.
+- Standorte: Lieferort per „Meinen Standort verwenden“, Koordinaten oder eingefügtem Google-Maps-/OpenStreetMap-Link.
+  Es werden keine Adressen an externe Geodienste gesendet.
+- Reale Händler haben **keine vorgegebenen Standorte** (nicht verifiziert) – Sie tragen sie aus dem Angebot ein.
+  Demo-Händler haben fiktive Standorte. Der Standard-Lieferort 87663 Lengenwang ist als „ungefähr (Ortsmitte)“ hinterlegt.
+- `npm run seed:demo` legt zusätzlich „Beispiel mit Einzellängen (Demo)“ an, das Lieferung und Abholung vollständig zeigt.
+
 Grundregeln der Berechnung: fehlende Preise, Frachten oder Lieferbestätigungen bleiben **„unbekannt“** und werden nie
 als 0 gerechnet; ein Gesamtpreis erscheint nur, wenn alle Bestandteile bekannt sind. Brutto→Netto nur mit bekanntem
 USt-Satz, Fremdwährung nur mit Kurs und Quelle. Einsparungen ggü. EHG werden nur bei gleicher, vollständig gesicherter
@@ -95,14 +108,23 @@ tests/unit, tests/e2e
 docs/            PLAN, ARCHITECTURE, SUPPLIERS, VALIDATION, NEXT_STEPS, screenshots/
 ```
 
-## Veröffentlichen (nur nach Freigabe)
+## Betrieb unter einer Adresse (Hosting)
 
-Das Repository hat aktuell **kein Remote**. Zum Sichern in ein privates Repository:
+Die App braucht einen Node-Server mit beschreibbarem Speicher (SQLite) – eine rein statische Seite (z. B. GitHub Pages)
+reicht nicht. Mitgeliefert:
+
+- `Dockerfile` – Produktions-Image; Datenbank unter `/app/data` (als Volume/Datenträger einbinden).
+- `render.yaml` – Vorlage für Render („New → Blueprint“). Persistenter Datenträger ist dort kostenpflichtig.
+- `/api/health` – Gesundheitsprüfung für den Hoster.
 
 ```bash
-git remote add origin git@github.com:<konto>/materialpilot.git
-git push -u origin main
+docker build -t materialpilot .
+docker run -p 3000:3000 -v materialpilot-data:/app/data -e APP_PASSWORD='<eigenes Passwort>' materialpilot
 ```
+
+**Wichtig:** Es gibt keine Benutzerverwaltung. Unter einer öffentlichen Adresse **immer `APP_PASSWORD` setzen**
+(Basic-Auth, Benutzer `APP_USER`, Standard `materialpilot`) – sonst kann jede Person mit der Adresse alle Daten sehen
+und löschen. Das Passwort nur beim Hoster als geheime Variable hinterlegen, nie im Repository.
 
 ## Rechtliches
 

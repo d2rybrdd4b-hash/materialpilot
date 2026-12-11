@@ -74,4 +74,11 @@ CREATE TRIGGER IF NOT EXISTS price_observations_no_update BEFORE UPDATE ON price
 BEGIN SELECT RAISE(ABORT, 'price_observations ist append-only'); END;
 
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+
+-- Vom Nutzer eingetragene Händlerstandorte (getrennt von der Registry, damit Synchronisierung sie nicht überschreibt).
+CREATE TABLE IF NOT EXISTS supplier_locations (
+  supplier_id TEXT PRIMARY KEY,
+  data TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
 `;

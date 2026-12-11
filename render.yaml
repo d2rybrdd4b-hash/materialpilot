@@ -1,0 +1,21 @@
+# Vorlage für Render (https://render.com) – „New → Blueprint“ mit diesem Repository.
+# Hinweis: Ein persistenter Datenträger (disk) ist bei Render kostenpflichtig (Starter-Plan);
+# ohne Datenträger gehen die SQLite-Daten bei jedem Neustart verloren.
+services:
+  - type: web
+    name: materialpilot
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_USER
+        value: materialpilot
+      - key: APP_PASSWORD
+        sync: false # beim Anlegen im Render-Dashboard eingeben, nie ins Repository schreiben
+      - key: RESEARCH_FETCH_ENABLED
+        value: "false"
+    disk:
+      name: materialpilot-data
+      mountPath: /app/data
+      sizeGB: 1

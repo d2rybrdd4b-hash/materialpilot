@@ -22,6 +22,8 @@ import { QuoteDialog } from "./quote-dialog";
 import { Variants } from "./variants";
 import { PerPositionView, TableView } from "./views";
 import { AddSupplierDialog, CsvOfferDialog } from "./extra-dialogs";
+import { RadarView } from "../radar/radar-view";
+import type { GeoLocation } from "@/domain/geo";
 
 interface RunState {
   runId: string | null;
@@ -40,7 +42,7 @@ function fromRecord(r: RunRecord | null): RunState {
 }
 
 type Sort = "total" | "material" | "lead";
-type View = "cards" | "positions" | "table";
+type View = "cards" | "positions" | "table" | "radar";
 
 export function CompareView(props: {
   request: DemandRequest;
@@ -168,6 +170,40 @@ export function CompareView(props: {
 
   const totals = useMemo(() => cardIds.map((id) => calcSupplier(id, lines, activeOffers, quoteMap.get(id) ?? null)), [cardIds, lines, activeOffers, quoteMap]);
   const confirmed = useMemo(() => optimize(lines, totals, quoteMap, { mode: "CONFIRMED", referenceId: EHG_ID }), [lines, totals, quoteMap]);
+
+  // ---------- Lieferradar ----------
+  const [deliveryLoc, setDeliveryLoc] = useState<GeoLocation | null>(
+    request.delivery.location ??
+      (settings.delivery.postcode === request.delivery.postcode && settings.delivery.country === request.delivery.country ? settings.delivery.location : null),
+  );
+  const totalMap = useMemo(() => new Map(totals.map((t) => [t.supplierId, t])), [totals]);
+  const radarSuppliers = useMemo(() => {
+    const ids = new Set(cardIds);
+    run?.results.forEach((r) => ids.add(r.supplierId));
+    run?.expected.forEach((id) => ids.add(id));
+    return suppliers.filter((s) => (ids.has(s.id) || (s.location?.source === "USER" && !s.isDemo)) && (mode === "DEMO" || !s.isDemo));
+  }, [cardIds, run, suppliers, mode]);
+
+  async function saveOrigin(loc: GeoLocation) {
+    const res = await fetch(`/api/requests/${request.id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ delivery: { ...request.delivery, location: loc } }),
+    });
+    if (res.ok) setDeliveryLoc(loc);
+  }
+
+  async function saveSupplierLocation(id: string, loc: { lat: number; lon: number; label: string } | null) {
+    const res = await fetch(`/api/suppliers/${id}/location`, {
+      method: loc ? "PUT" : "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: loc ? JSON.stringify(loc) : undefined,
+    });
+    if (res.ok) {
+      const updated = (await res.json()) as Supplier;
+      setSuppliers((prev) => prev.map((s) => (s.id === id ? updated : s)));
+    }
+  }
   const scenario = useMemo(() => optimize(lines, totals, quoteMap, { mode: "SCENARIO", referenceId: EHG_ID }), [lines, totals, quoteMap]);
   const bestId = confirmed.best && confirmed.best.suppliers.length === 1 ? confirmed.best.suppliers[0] : null;
 
@@ -335,7 +371,7 @@ export function CompareView(props: {
       )}
 
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
-        <Tabs label="Ansicht" value={view} onChange={setView} items={[{ value: "cards", label: "Lieferanten" }, { value: "positions", label: "Pro Position" }, { value: "table", label: "Tabelle" }]} />
+        <Tabs label="Ansicht" value={view} onChange={setView} items={[{ value: "cards", label: "Lieferanten" }, { value: "positions", label: "Pro Position" }, { value: "table", label: "Tabelle" }, { value: "radar", label: "Radar" }]} />
         {mode === "MANUAL" && (
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => setAddDlg(true)}><Plus size={15} aria-hidden /> Lieferant hinzufügen</Button>
@@ -396,6 +432,18 @@ export function CompareView(props: {
       )}
       {view === "positions" && <PerPositionView lines={lines} totals={totals} suppliers={supplierMap} />}
       {view === "table" && <TableView lines={lines} totals={totals} suppliers={supplierMap} />}
+      {view === "radar" && (
+        <RadarView
+          origin={deliveryLoc}
+          originLabel={`${request.delivery.postcode} ${request.delivery.city}`}
+          suppliers={radarSuppliers}
+          totals={totalMap}
+          quotes={quoteMap}
+          onSaveOrigin={saveOrigin}
+          onSaveSupplierLocation={(id, l) => saveSupplierLocation(id, l)}
+          onRemoveSupplierLocation={(id) => saveSupplierLocation(id, null)}
+        />
+      )}
 
       {statusOnly.length > 0 && (
         <Card className="p-4" aria-label="Lieferanten ohne Angebot">

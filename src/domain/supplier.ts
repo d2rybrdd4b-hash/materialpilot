@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { MATERIAL_GROUPS } from "./material/types";
+import { GeoLocationSchema } from "./geo";
 
 export const ADAPTER_STATUS = [
   "REFERENCE_MANUAL", // EHG: Referenz, Preise nur manuell
@@ -47,6 +48,8 @@ export const SupplierSchema = z.object({
   notes: z.string().default(""),
   lastCheckAt: z.string().nullable().default(null),
   lastCheckResult: z.string().nullable().default(null),
+  /** Standort für den Lieferradar. Reale Händler: nur vom Nutzer eingetragen (keine erfundenen Adressen). */
+  location: GeoLocationSchema.nullable().default(null),
 });
 export type Supplier = z.infer<typeof SupplierSchema>;
 

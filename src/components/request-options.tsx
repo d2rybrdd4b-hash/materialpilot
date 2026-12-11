@@ -1,27 +1,32 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useState } from "react";
+import { formatCoords, LOCATION_SOURCE_LABEL } from "@/domain/geo";
+import { LocationDialog } from "./radar/location-dialog";
 import type { Delivery } from "@/domain/request";
 import { EU_COUNTRIES } from "@/domain/request";
 import type { DataMode } from "@/domain/offer/types";
 import { countryLabel } from "@/domain/supplier";
-import { Field, Input, Select, cx } from "./ui";
+import { Button, Field, Input, Select, cx } from "./ui";
 
 export function DeliveryFields({ value, onChange }: { value: Delivery; onChange: (d: Delivery) => void }) {
   const id = useId();
+  const [locDlg, setLocDlg] = useState(false);
+  // Ein Standort gehört zu genau einer Adresse: PLZ- oder Länderwechsel verwirft ihn.
+  const change = (patch: Partial<Delivery>, resetLocation: boolean) => onChange({ ...value, ...patch, ...(resetLocation ? { location: null } : {}) });
   return (
     <fieldset className="space-y-2">
       <legend className="text-sm font-semibold">Lieferort</legend>
       <div className="grid grid-cols-[96px_1fr] gap-2">
         <Field label="PLZ" htmlFor={`${id}-p`}>
-          <Input id={`${id}-p`} value={value.postcode} inputMode="numeric" onChange={(e) => onChange({ ...value, postcode: e.target.value })} className="num" />
+          <Input id={`${id}-p`} value={value.postcode} inputMode="numeric" onChange={(e) => change({ postcode: e.target.value }, true)} className="num" />
         </Field>
         <Field label="Ort" htmlFor={`${id}-c`}>
-          <Input id={`${id}-c`} value={value.city} onChange={(e) => onChange({ ...value, city: e.target.value })} />
+          <Input id={`${id}-c`} value={value.city} onChange={(e) => change({ city: e.target.value }, false)} />
         </Field>
       </div>
       <Field label="Land" htmlFor={`${id}-l`}>
-        <Select id={`${id}-l`} value={value.country} onChange={(e) => onChange({ ...value, country: e.target.value })}>
+        <Select id={`${id}-l`} value={value.country} onChange={(e) => change({ country: e.target.value }, true)}>
           {EU_COUNTRIES.map((c) => (
             <option key={c} value={c}>
               {countryLabel(c)}
@@ -29,6 +34,24 @@ export function DeliveryFields({ value, onChange }: { value: Delivery; onChange:
           ))}
         </Select>
       </Field>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+        <span>
+          Radar-Standort:{" "}
+          {value.location ? `${value.location.label || formatCoords(value.location)} · ${LOCATION_SOURCE_LABEL[value.location.source]}` : "nicht festgelegt"}
+        </span>
+        <Button size="sm" variant="ghost" onClick={() => setLocDlg(true)}>{value.location ? "ändern" : "festlegen"}</Button>
+      </div>
+      {locDlg && (
+        <LocationDialog
+          open
+          onClose={() => setLocDlg(false)}
+          title="Standort des Lieferorts"
+          initial={value.location}
+          defaultLabel={`${value.postcode} ${value.city}`.trim()}
+          allowGeolocation
+          onSave={(l) => onChange({ ...value, location: l })}
+        />
+      )}
     </fieldset>
   );
 }

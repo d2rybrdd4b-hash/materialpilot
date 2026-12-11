@@ -8,7 +8,7 @@ import { SupplierSchema, type Supplier } from "@/domain/supplier";
  */
 const UNVERIFIED = "Kandidat aus Briefing. URL, Sortiment, Preisbasis und Versand noch nicht geprüft.";
 
-const real = (s: Omit<Supplier, "isDemo" | "lastCheckAt" | "lastCheckResult" | "isReference" | "type" | "approvalStatus" | "shippingArea" | "sources" | "notes"> & Partial<Supplier>): Supplier =>
+const real = (s: Omit<Supplier, "isDemo" | "lastCheckAt" | "lastCheckResult" | "isReference" | "type" | "approvalStatus" | "shippingArea" | "sources" | "notes" | "location"> & Partial<Supplier>): Supplier =>
   SupplierSchema.parse({
     type: "SHOP",
     approvalStatus: "UNCHECKED",
@@ -19,6 +19,7 @@ const real = (s: Omit<Supplier, "isDemo" | "lastCheckAt" | "lastCheckResult" | "
     notes: UNVERIFIED,
     lastCheckAt: null,
     lastCheckResult: "Nicht geprüft – Netzwerkzugriff in der Entwicklungsumgebung gesperrt",
+    location: null, // Standort nicht verifiziert – kann vom Nutzer eingetragen werden
     ...s,
   });
 
@@ -86,20 +87,21 @@ export const REAL_SUPPLIERS: Supplier[] = [
   ),
 ];
 
-const demo = (id: string, name: string, country: string, groups: Supplier["groups"], notes: string): Supplier =>
+const demo = (id: string, name: string, country: string, groups: Supplier["groups"], notes: string, at: [number, number, string]): Supplier =>
   SupplierSchema.parse({
     id, name, country, url: null, type: "DEMO", groups, adapterStatus: "DEMO", approvalStatus: "NOT_APPLICABLE",
     isDemo: true, isReference: false, shippingArea: "fiktiv", sources: [], notes, lastCheckAt: null, lastCheckResult: null,
+    location: { lat: at[0], lon: at[1], label: at[2], source: "DEMO_FICTIONAL" },
   });
 
 /** Fiktive Demo-Händler. Keine realen Firmen, keine realen Preise. */
 export const DEMO_SUPPLIERS: Supplier[] = [
-  demo("demo-nord", "Demo-Händler Nord", "DE", ["STEEL", "STAINLESS", "ALUMINIUM"], "Fiktiv. Meterpreise netto, Zuschnitt inkl., Fracht bestätigt (synthetisch)."),
-  demo("demo-alpen", "Demo-Händler Alpen", "AT", ["STEEL", "STAINLESS"], "Fiktiv. kg-Preise, nur ganze 6-m-Stangen, Fracht unbekannt."),
-  demo("demo-ocel", "Demo-Händler Ocel", "CZ", ["STEEL", "CAST"], "Fiktiv. Bruttopreise mit 21 % USt, Teilsortiment, Fracht als Szenario."),
-  demo("demo-guss", "Demo-Gussversand", "DE", ["CAST"], "Fiktiv. €/cm-Preise für Guss, Händler-Abrechnungsgewicht."),
-  demo("demo-portal", "Demo-Portal mit Login", "DE", ["STEEL"], "Fiktiv. Simuliert „Login erforderlich“."),
-  demo("demo-langsam", "Demo-Shop langsam", "PL", ["STEEL"], "Fiktiv. Simuliert eine Zeitüberschreitung."),
+  demo("demo-nord", "Demo-Händler Nord", "DE", ["STEEL", "STAINLESS", "ALUMINIUM"], "Fiktiv. Meterpreise netto, Zuschnitt inkl., Fracht bestätigt (synthetisch).", [51.31, 9.49, "Raum Kassel"]),
+  demo("demo-alpen", "Demo-Händler Alpen", "AT", ["STEEL", "STAINLESS"], "Fiktiv. kg-Preise, nur ganze 6-m-Stangen, Fracht unbekannt, Selbstabholung bestätigt.", [47.27, 11.4, "Raum Innsbruck"]),
+  demo("demo-ocel", "Demo-Händler Ocel", "CZ", ["STEEL", "CAST"], "Fiktiv. Bruttopreise mit 21 % USt, Teilsortiment, Fracht als Szenario.", [49.74, 13.38, "Raum Pilsen"]),
+  demo("demo-guss", "Demo-Gussversand", "DE", ["CAST"], "Fiktiv. €/cm-Preise für Guss, Händler-Abrechnungsgewicht, Selbstabholung bestätigt.", [48.78, 9.18, "Raum Stuttgart"]),
+  demo("demo-portal", "Demo-Portal mit Login", "DE", ["STEEL"], "Fiktiv. Simuliert „Login erforderlich“.", [48.14, 11.58, "Raum München"]),
+  demo("demo-langsam", "Demo-Shop langsam", "PL", ["STEEL"], "Fiktiv. Simuliert eine Zeitüberschreitung.", [50.06, 19.94, "Raum Krakau"]),
 ];
 
 export const ALL_REGISTRY: Supplier[] = [...REAL_SUPPLIERS, ...DEMO_SUPPLIERS];

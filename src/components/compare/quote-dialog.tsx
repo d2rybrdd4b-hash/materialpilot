@@ -28,6 +28,7 @@ export function QuoteDialog({ open, onClose, supplier, quote, requestId, deliver
   const [mov, setMov] = useState(decToInput(quote?.minOrderValue));
   const [movSur, setMovSur] = useState(decToInput(quote?.minOrderSurcharge));
   const [delivers, setDelivers] = useState<SupplierQuote["deliversToDestination"]>(quote?.deliversToDestination ?? "UNCONFIRMED");
+  const [pickup, setPickup] = useState<SupplierQuote["pickup"]>(quote?.pickup ?? "UNCONFIRMED");
   const [note, setNote] = useState(quote?.note ?? "");
   const [errors, setErrors] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
@@ -54,6 +55,7 @@ export function QuoteDialog({ open, onClose, supplier, quote, requestId, deliver
       minOrderValue: dec(mov, "Mindestbestellwert"),
       minOrderSurcharge: dec(movSur, "Mindermengenzuschlag"),
       deliversToDestination: delivers,
+      pickup,
       note: note.slice(0, 1000),
     });
     if (!parsed.success) errs.push("Eingaben ungültig");
@@ -121,6 +123,13 @@ export function QuoteDialog({ open, onClose, supplier, quote, requestId, deliver
               <option value="CONFIRMED">bestätigt</option>
               <option value="UNCONFIRMED">nicht bestätigt</option>
               <option value="NO">liefert nicht</option>
+            </Select>
+          </Field>
+          <Field label="Selbstabholung" htmlFor="q-pickup" hint="Nur „bestätigt“ wird im Radar als Abholpreis (ohne Fracht) berechnet.">
+            <Select id="q-pickup" value={pickup} onChange={(e) => setPickup(e.target.value as typeof pickup)}>
+              <option value="CONFIRMED">bestätigt</option>
+              <option value="UNCONFIRMED">nicht bestätigt</option>
+              <option value="NO">keine Abholung</option>
             </Select>
           </Field>
         </section>

@@ -174,6 +174,8 @@ export const SupplierQuoteSchema = z.object({
   minOrderValue: DecStr.nullable().default(null),
   minOrderSurcharge: DecStr.nullable().default(null),
   deliversToDestination: z.enum(["CONFIRMED", "UNCONFIRMED", "NO"]).default("UNCONFIRMED"),
+  /** Selbstabholung beim Händler möglich? Nur „CONFIRMED“ wird als Option berechnet. */
+  pickup: z.enum(["CONFIRMED", "UNCONFIRMED", "NO"]).default("UNCONFIRMED"),
   source: z.enum(SOURCES).default("MANUAL"),
   note: z.string().default(""),
   updatedAt: z.string().nullable().default(null),

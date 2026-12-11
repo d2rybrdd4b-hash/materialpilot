@@ -66,6 +66,7 @@ export const DEMO_BEHAVIOUR: Record<string, DemoBehaviour> = {
   "demo-nord": {
     delayMs: 350,
     quote: demoQuote("demo-nord", {
+      pickup: "NO",
       freight: [{ label: "Versand (Demo-Tarif)", status: "CONFIRMED", amount: "89.00", source: "Demo-Fixture", tariffDate: "2026-12-01" }],
       deliversToDestination: "CONFIRMED",
     }),
@@ -94,7 +95,8 @@ export const DEMO_BEHAVIOUR: Record<string, DemoBehaviour> = {
   },
   "demo-alpen": {
     delayMs: 700,
-    quote: demoQuote("demo-alpen", { deliversToDestination: "UNCONFIRMED" }),
+    quote: demoQuote("demo-alpen", {
+      pickup: "CONFIRMED", deliversToDestination: "UNCONFIRMED" }),
     offers: (line, fetchedAt) => {
       const g = gradeById(line.gradeId);
       if (!g || (g.group !== "STEEL" && g.group !== "STAINLESS") || line.shape === "PLATE") return null;
@@ -153,6 +155,7 @@ export const DEMO_BEHAVIOUR: Record<string, DemoBehaviour> = {
   "demo-guss": {
     delayMs: 500,
     quote: demoQuote("demo-guss", {
+      pickup: "CONFIRMED",
       freight: [{ label: "Paket/Spedition (Demo-Tarif)", status: "CONFIRMED", amount: "65.00", source: "Demo-Fixture", tariffDate: "2026-12-01" }],
       minOrderValue: "150.00",
       minOrderSurcharge: "20.00",

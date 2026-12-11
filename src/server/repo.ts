@@ -4,8 +4,9 @@ import { and, desc, eq } from "drizzle-orm";
 import { db } from "./db/client";
 import * as t from "./db/tables";
 import { SupplierSchema, type Supplier } from "@/domain/supplier";
+import { GeoLocationSchema, type GeoLocation } from "@/domain/geo";
 import { OfferSchema, SupplierQuoteSchema, type Offer, type SupplierQuote } from "@/domain/offer/types";
-import { SettingsSchema, type DemandRequest, type RequestInput, type Settings } from "@/domain/request";
+import { DeliverySchema, SettingsSchema, type DemandRequest, type RequestInput, type Settings } from "@/domain/request";
 import { DemandLineSchema } from "@/domain/material/types";
 import { dimsLabel } from "@/domain/material/geometry";
 import { z } from "zod";
@@ -14,18 +15,40 @@ import type { AdapterResult } from "./adapters/types";
 const now = () => new Date().toISOString();
 
 // ---------- Lieferanten ----------
+function userLocations(): Map<string, GeoLocation> {
+  return new Map(db().select().from(t.supplierLocations).all().map((r) => [r.supplierId, GeoLocationSchema.parse(r.data)]));
+}
+
+/** Nutzer-Standort hat Vorrang vor dem Registry-Wert (Demo: fiktiv, real: leer). */
+function withLocation(s: Supplier, locs: Map<string, GeoLocation>): Supplier {
+  const l = locs.get(s.id);
+  return l ? { ...s, location: l } : s;
+}
+
 export function listSuppliers(): Supplier[] {
+  const locs = userLocations();
   return db()
     .select()
     .from(t.suppliers)
     .all()
-    .map((r) => SupplierSchema.parse(r.data))
+    .map((r) => withLocation(SupplierSchema.parse(r.data), locs))
     .sort((a, b) => Number(b.isReference) - Number(a.isReference) || Number(a.isDemo) - Number(b.isDemo) || a.name.localeCompare(b.name, "de"));
 }
 
 export function getSupplier(id: string): Supplier | null {
   const r = db().select().from(t.suppliers).where(eq(t.suppliers.id, id)).get();
-  return r ? SupplierSchema.parse(r.data) : null;
+  return r ? withLocation(SupplierSchema.parse(r.data), userLocations()) : null;
+}
+
+export function setSupplierLocation(id: string, loc: GeoLocation | null): Supplier | null {
+  if (!getSupplier(id)) return null;
+  if (loc === null) db().delete(t.supplierLocations).where(eq(t.supplierLocations.supplierId, id)).run();
+  else {
+    const data = GeoLocationSchema.parse(loc);
+    db().insert(t.supplierLocations).values({ supplierId: id, data, updatedAt: now() })
+      .onConflictDoUpdate({ target: t.supplierLocations.supplierId, set: { data, updatedAt: now() } }).run();
+  }
+  return getSupplier(id);
 }
 
 export function createCustomSupplier(input: { name: string; country: string; url: string | null }): Supplier {
@@ -46,7 +69,7 @@ function toRequest(r: typeof t.requests.$inferSelect): DemandRequest {
     id: r.id,
     name: r.name,
     dataMode: r.dataMode as DemandRequest["dataMode"],
-    delivery: r.delivery as DemandRequest["delivery"],
+    delivery: DeliverySchema.parse(r.delivery),
     lines: z.array(DemandLineSchema).parse(r.lines),
     createdAt: r.createdAt,
     updatedAt: r.updatedAt,
@@ -208,6 +231,7 @@ export function exportAll() {
     manualOffers: d.select().from(t.manualOffers).all(),
     supplierQuotes: d.select().from(t.supplierQuotes).all(),
     customSuppliers: d.select().from(t.suppliers).where(eq(t.suppliers.isCustom, true)).all(),
+    supplierLocations: d.select().from(t.supplierLocations).all(),
     priceObservations: d.select().from(t.priceObservations).all(),
     settings: getSettings(),
   };
@@ -223,6 +247,7 @@ export function deleteAllUserData() {
     tx.delete(t.requests).run();
     tx.delete(t.suppliers).where(eq(t.suppliers.isCustom, true)).run();
     tx.delete(t.settings).run();
+    tx.delete(t.supplierLocations).run();
   });
   // Append-only-Tabelle: Löschen ist erlaubt (Datenschutz), Ändern nicht.
   d.$client.exec("DELETE FROM price_observations");

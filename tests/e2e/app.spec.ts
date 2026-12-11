@@ -185,3 +185,46 @@ test("Mobile/Responsive: keine horizontale Scrollpflicht", async ({ page, reques
     expect(overflow, url).toBeLessThanOrEqual(1);
   }
 });
+
+test("Lieferradar: Lieferung vs. Abholung, Umkreis, Händlerstandort per Kartenlink", async ({ page, request }) => {
+  const { id } = await createRequest(request, ["42CrMo4+QT Ø30 4 x 3000 mm", "C45 Ø50 2 x 3000 mm"], "DEMO");
+  await page.goto(`/vergleiche/${id}?start=1`);
+  await expect(page.getByTestId("run-panel")).toContainText("abgeschlossen", { timeout: 15_000 });
+  await page.getByRole("tab", { name: "Radar" }).click();
+  const radar = page.getByTestId("radar");
+  await expect(radar).toContainText("ungefähr (Ortsmitte)");
+  await expect(radar.getByText(/Günstigste vollständige Lieferung/)).toBeVisible();
+  await expect(radar).toContainText("Demo-Händler Nord · 409 km");
+  await expect(radar).toContainText("Demo-Händler Alpen · 77 km Luftlinie, Fahrtkosten nicht enthalten");
+  await expect(page.getByTestId("radar-row-demo-alpen")).toContainText("ohne Fracht, ohne eigene Fahrtkosten");
+  await expect(page.getByTestId("radar-row-demo-nord")).toContainText("keine Selbstabholung");
+  await expect(page.getByRole("img", { name: /Lieferradar/ })).toBeVisible();
+
+  // Umkreis 100 km: Nord (409 km) fällt heraus, Abholung bei Alpen bleibt
+  await page.getByLabel("Umkreis").selectOption("100");
+  await expect(page.getByTestId("radar-row-demo-nord")).toContainText("außerhalb Umkreis");
+  await expect(radar).toContainText("keine vollständig bepreiste Lieferung im Umkreis");
+
+  // EHG hat keinen vorgegebenen Standort → per OpenStreetMap-Link eintragen
+  await expect(radar).toContainText("Ohne Standort (1)");
+  await radar.getByRole("button", { name: "Standort eintragen" }).click();
+  const dlg = page.getByRole("dialog");
+  await dlg.getByLabel("Koordinaten oder Kartenlink").fill("https://www.openstreetmap.org/#map=12/47.70/10.95");
+  await expect(dlg).toContainText("Erkannt: Breite 47.70000, Länge 10.95000");
+  await dlg.getByRole("button", { name: "Standort speichern" }).click();
+  await expect(dlg).toBeHidden();
+  await expect(page.getByTestId("radar-row-ehg")).toContainText("vom Nutzer eingetragen");
+  await expect(page.getByTestId("radar-row-ehg")).toContainText(/2\d km O/);
+  // Aufräumen, damit andere Tests unabhängig bleiben
+  await request.delete("/api/suppliers/ehg/location");
+});
+
+test("Lieferantenseite: Radar ohne Preise, reale Händler ohne erfundene Standorte", async ({ page }) => {
+  await page.goto("/lieferanten");
+  await page.getByRole("tab", { name: "Radar" }).click();
+  const radar = page.getByTestId("radar");
+  await expect(radar).toContainText(/Ohne Standort \(2\d\)/);
+  await expect(radar).not.toContainText("Günstigste");
+  await page.getByText("Fiktive Demo-Händler einblenden").click();
+  await expect(page.getByTestId("radar-row-demo-alpen")).toContainText("fiktiver Demo-Standort");
+});

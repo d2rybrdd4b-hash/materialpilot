@@ -72,3 +72,9 @@ export const settings = sqliteTable("settings", {
   key: text("key").primaryKey(),
   value: text("value", { mode: "json" }).notNull(),
 });
+
+export const supplierLocations = sqliteTable("supplier_locations", {
+  supplierId: text("supplier_id").primaryKey(),
+  data: text("data", { mode: "json" }).notNull(),
+  updatedAt: text("updated_at").notNull(),
+});

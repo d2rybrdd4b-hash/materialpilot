@@ -20,6 +20,9 @@ Ehrliche Liste, priorisiert. „Blocker“ = ohne Klärung nicht sinnvoll umsetz
 | Schnittoptimierung | Ganze Stangen werden je Position aufgerundet; keine positionsübergreifende Verschnittoptimierung | 1D-Cutting-Stock über Positionen gleicher Spezifikation |
 | Echte Adapter | Interface, Runner, Cache, safeFetch, JSON-LD-Parser fertig; 0 freigegeben | nach Freigabe je Händler implementieren und mit Fixtures testen |
 | robots.txt | **keine automatische Prüfung** (derzeit irrelevant, da kein Abruf stattfindet) | vor dem ersten freigegebenen Adapter robots.txt-Prüfung + Crawl-Delay in safeFetch/Runner |
+| Lieferradar: PLZ → Koordinaten | Standort per Browser, Koordinaten oder Kartenlink; **keine PLZ-Suche** (kein frei lizenzierter Datensatz in der Entwicklungsumgebung erreichbar) | Offline-PLZ-Datensatz mit geklärter Lizenz (z. B. GeoNames, CC BY 4.0) einbinden |
+| Lieferradar: Entfernung | Luftlinie; Fracht nach Entfernung wird **nicht** geschätzt | Straßenentfernung (z. B. eigener OSRM-Server) und Frachttarife je Händler/Zone – nur mit Quelle |
+| Hosting | Dockerfile, `render.yaml`, Basic-Auth, Healthcheck vorhanden; **nicht deployt** (kein Hoster-Konto) | Hoster wählen, `APP_PASSWORD` setzen, persistenten Datenträger einbinden; Backups der SQLite-Datei |
 | Lieferzeiten/Bestand | nur aus eigenen Angaben, nie erfunden | bei Adaptern nur übernehmen, wenn die Quelle sie liefert |
 | Fremdwährung | nur mit manuell eingegebenem Kurs + Quelle | optional EZB-Referenzkurse mit Datum (amtliche Quelle) |
 | Anfrage-E-Mail an Händler | nicht vorhanden | Export „Anfrage als Text/PDF“ je Händler, Versand durch Nutzer |
