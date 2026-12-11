@@ -145,11 +145,15 @@ export function extractMagento(html) {
   return [{ name: pageTitle(html), sku: null, price, currency: null, vat: null, unit: null, priceFrom: false, method: "magento" }];
 }
 
+/** Artikelname der Seite: og:title, H1 oder <title> – bevorzugt der erste mit Ziffern (Maße), sonst der erste vorhandene. */
 export function pageTitle(html) {
+  const og = /<meta[^>]*property=["']og:title["'][^>]*>/i.exec(html);
   const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(html);
-  if (h1) return decode(h1[1].replace(/<[^>]*>/g, " "));
   const t = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
-  return t ? decode(t[1]) : null;
+  const cands = [og ? attr(og[0], "content") : null, h1 ? h1[1].replace(/<[^>]*>/g, " ") : null, t ? t[1] : null]
+    .map((x) => (x ? decode(x).replace(/\s+[|–]\s+[^|–]*$/, (m) => (/\d/.test(m) ? m : "")).trim() : null))
+    .filter((x) => x && x.length > 2);
+  return cands.find((x) => /\d/.test(x)) ?? cands[0] ?? null;
 }
 
 /** Sichtbarer Text (grob), für MwSt.- und Einheitenhinweise. */
@@ -283,8 +287,8 @@ export function addressFromJsonLd(html) {
   return null;
 }
 
-const STREET = "([A-ZÄÖÜ][A-Za-zÄÖÜäöüß.\\- ]{1,40}?(?:straße|strasse|str\\.|weg|gasse|platz|allee|ring|damm|ufer|feld|park|zeile|hof|chaussee|steig|berg|markt|[A-ZÄÖÜ][a-zäöüß]+)\\s*\\d+(?:\\s?[a-zA-Z]\\b)?(?:\\s*[-/]\\s*\\d+[a-zA-Z]?)?)";
-const ZIPCITY = "(?:(?:D|A|AT|DE|CZ|SK|CH)\\s*[- ]\\s*)?(\\d{5}|\\d{4}|\\d{3}\\s\\d{2})\\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß.\\-]+(?:\\s(?:am|an|im|bei|ob|in|der|[A-ZÄÖÜ][A-Za-zäöüß.\\-]+)){0,3})";
+const STREET = "([A-ZÄÖÜ][A-Za-zÄÖÜäöüß.\\- ]{1,40}?(?:[Ss]traße|[Ss]trasse|[Ss]tr\\.|[Ww]eg|[Gg]asse|[Pp]latz|[Aa]llee|[Rr]ing|[Dd]amm|ufer|feld|park|zeile|hof|chaussee|steig|berg|markt|[A-ZÄÖÜ][a-zäöüß]+)\\s*\\d{1,4}(?!\\d)(?:\\s?[a-zA-Z]\\b)?(?:\\s*[-/]\\s*\\d{1,4}[a-zA-Z]?)?)";
+const ZIPCITY = "(?:(?:D|A|AT|DE|CZ|SK|CH)\\s*[- ]\\s*)?(?<!\\d)(\\d{5}|\\d{4}|\\d{3}\\s\\d{2})(?!\\d)\\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß.\\-]+(?:\\s(?:am|an|im|bei|ob|in|der|[A-ZÄÖÜ][A-Za-zäöüß.\\-]+)){0,3})";
 
 function trimStreet(st) {
   const m = /^(.*?)(\d+.*)$/.exec(st);
@@ -292,6 +296,7 @@ function trimStreet(st) {
   const words = m[1].trim().split(/\s+/);
   let i = words.findLastIndex((w) => /(straße|strasse|str\.|weg|gasse|platz|allee|ring|damm|ufer|chaussee|zeile)$/i.test(w));
   if (i < 0) i = Math.max(0, words.length - 2);
+  else if (i > 0 && /^(str\.|straße|strasse|weg|gasse|platz|allee|ring|damm)$/i.test(words[i])) i--; // "Kölner Str. 12"
   while (i > 0 && /^(am|an|im|in|auf|der|dem|den|zum|zur|unter|ober|obere|untere|alte|neue|große|kleine)$/i.test(words[i - 1])) i--;
   return `${words.slice(i).join(" ")} ${m[2]}`.trim();
 }
@@ -300,5 +305,5 @@ function trimStreet(st) {
 export function addressFromText(text) {
   const m = new RegExp(`${STREET}\\s*[,|·]?\\s*${ZIPCITY}`).exec(text);
   if (!m) return null;
-  return { street: trimStreet(m[1].trim()), zip: m[2].replace(/\s/g, " "), city: m[3].replace(/\s+(Telefon|Tel|Fax|E-Mail|Email|Deutschland|Österreich|Germany|Austria|Geschäftsführer|GF|Registergericht).*$/i, "").trim(), country: null };
+  return { street: trimStreet(m[1].trim()), zip: m[2].replace(/\s/g, " "), city: m[3].replace(/\s+(Telefon|Tel|Fax|E-Mail|Email|Deutschland|Österreich|Germany|Austria|Česk\w*|Geschäftsführer|GF|Registergericht|Postadresse|Postfach|Inhaber|Vertreten|USt\w*|Amtsgericht|Handelsregister|Sitz).*$/i, "").trim(), country: null };
 }

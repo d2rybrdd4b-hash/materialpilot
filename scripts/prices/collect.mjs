@@ -77,7 +77,7 @@ async function geocode(addr, countryHint) {
   return null;
 }
 
-const COUNTRY_OF = (base) => (/\.at\b/.test(base) ? "at" : /\.cz\b/.test(base) ? "cz" : /\.sk\b/.test(base) ? "sk" : /\.de\b/.test(base) ? "de" : null);
+const COUNTRY_OF = (base, zip) => /^\d{3}\s\d{2}$/.test(zip ?? "") ? "cz" :  (/\.at\b/.test(base) ? "at" : /\.cz\b/.test(base) ? "cz" : /\.sk\b/.test(base) ? "sk" : /\.de\b/.test(base) ? "de" : null);
 
 async function runShop(shop, previous, prevStatus) {
   const status = { id: shop.id, name: shop.name, base: shop.base, auto: shop.auto, reason: shop.reason, checkedAt: now(), robots: null, pagesFetched: 0, productsWithPrice: 0, stoppedBy: null };
@@ -114,7 +114,7 @@ async function runShop(shop, previous, prevStatus) {
 
   // 0) Standort laut Impressum (für die Karte), höchstens alle 30 Tage neu
   const oldLoc = prevStatus?.location;
-  if (oldLoc && Date.now() - Date.parse(oldLoc.checkedAt) < 30 * 86400000) status.location = oldLoc;
+  if (oldLoc && oldLoc.lat !== null && Date.now() - Date.parse(oldLoc.checkedAt) < 30 * 86400000) status.location = oldLoc;
   else if (!stop) {
     const home = await fetchPage("/");
     let addr = home ? addressFromJsonLd(home.text) : null;
@@ -128,7 +128,7 @@ async function runShop(shop, previous, prevStatus) {
       }
     }
     if (addr) {
-      const geo = await geocode(addr, COUNTRY_OF(shop.base));
+      const geo = await geocode(addr, COUNTRY_OF(shop.base, addr.zip));
       status.location = { ...addr, ...(geo ?? { lat: null, lon: null, precision: null }), sourceUrl: src, geocoder: geo ? "OpenStreetMap Nominatim" : null, checkedAt: now() };
     } else status.location = oldLoc ?? null;
   }
