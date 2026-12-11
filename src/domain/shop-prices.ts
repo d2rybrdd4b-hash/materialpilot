@@ -146,7 +146,13 @@ export function classifyOffer(o: ShopOffer): ClassifiedOffer {
     /* ungültige URL: nur Name verwenden */
   }
   const text = `${name} ${path}`;
-  const parsed = name ? parseLine(name, o.id) : null;
+  // Shop-Namen sind beliebiger Text: der Anfrage-Parser darf hier nie die ganze Ansicht abbrechen
+  let parsed: ReturnType<typeof parseLine> = null;
+  try {
+    parsed = name ? parseLine(name, o.id) : null;
+  } catch {
+    parsed = null;
+  }
   const group: OfferGroup = (GROUP_WORDS.find(([, re]) => re.test(text))?.[0] ?? parsed?.group ?? "OTHER") as OfferGroup;
   // Schlüsselwort im Namen (z. B. "Quadratrohr") hat Vorrang; Maße nur übernehmen, wenn der Parser dieselbe Form erkannt hat
   const kw = SHAPE_WORDS.find(([, re]) => re.test(name))?.[0] ?? null;

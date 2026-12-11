@@ -372,6 +372,18 @@ export function parseLine(text: string, id: string): DemandLine | null {
   const rest = w.match(/\d+(?:\.\d+)?/g);
   if (rest && rest.length > 0) hint(`Nicht zugeordnete Angabe(n): ${rest.join(", ")} – bitte prüfen.`);
 
+  // Null- oder ungültige Maße/Mengen (z. B. "0,00 mm") nie übernehmen – als offen markieren statt abzubrechen
+  const pos = (v: number | null | undefined) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null);
+  for (const k of Object.keys(dims) as Array<keyof Dims>) {
+    if (pos(dims[k]) === null) {
+      delete dims[k];
+      hint("Maßangabe 0 oder ungültig – ignoriert, bitte prüfen.");
+    }
+  }
+  if (quantity !== null && pos(quantity) === null) quantity = null;
+  if (pieceLengthMm !== null && pos(pieceLengthMm) === null) pieceLengthMm = null;
+  if (pieceCount !== null && (pos(pieceCount) === null || !Number.isInteger(pieceCount))) pieceCount = null;
+
   const grade = gradeById(gradeId);
   const line = DemandLineSchema.parse({
     id,

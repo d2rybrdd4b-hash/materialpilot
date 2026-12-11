@@ -123,3 +123,13 @@ describe("Technisches Matching", () => {
     expect(matchOffer(l2, { ...specFromLine(l2), certificate: "3.1" }).status).toBe("MISMATCH");
   });
 });
+
+describe("Parser bleibt robust bei Null-Maßen (reale Shop-Artikelnamen)", () => {
+  it("bricht nicht ab und übernimmt 0-Maße nicht", async () => {
+    const { parseLine } = await import("@/domain/material/parse");
+    const l = parseLine("RESTPOSTEN | Flach 1.4305 (X10CrNiS18-9) BreitexStärke: 100x20 mm | L:400,00xB:0,00xH:0,00mm", "x");
+    expect(l).not.toBeNull();
+    expect(Object.values(l!.dims).every((v) => typeof v === "number" && v > 0)).toBe(true);
+    expect(() => parseLine("Rund 0 mm", "y")).not.toThrow();
+  });
+});
