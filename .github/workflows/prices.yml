@@ -1,0 +1,50 @@
+name: Shop-Preise einsammeln
+
+# 2× täglich (und manuell): öffentlich ausgewiesene Preise der freigegebenen Shops lesen (scripts/prices/shops.mjs),
+# robots.txt bei jedem Lauf neu prüfen, Ergebnis nach public/prices/latest.json schreiben und die Website neu bauen.
+on:
+  schedule:
+    - cron: "17 4 * * *"
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+    inputs:
+      shops:
+        description: "Nur diese Shop-IDs (Komma-getrennt), leer = alle"
+        required: false
+      max_pages:
+        description: "Produktseiten je Shop (Standard 30)"
+        required: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Preise lesen
+        run: node scripts/prices/collect.mjs public/prices/latest.json
+        env:
+          SHOPS: ${{ inputs.shops }}
+          MAX_PAGES: ${{ inputs.max_pages || '30' }}
+      - name: Speichern und Website neu bauen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/prices/latest.json
+          if git diff --cached --quiet; then echo "Keine Änderung"; exit 0; fi
+          git commit -m "Shop-Preise aktualisiert ($(date -u +%Y-%m-%dT%H:%MZ))"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+          gh workflow run pages.yml --ref main
