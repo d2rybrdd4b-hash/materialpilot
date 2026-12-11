@@ -20,6 +20,7 @@ export default function Page() {
           <li>Anfragen, Angebote und Einstellungen werden ausschließlich in der lokalen SQLite-Datenbank gespeichert.</li>
           <li>Fotos und PDFs zur Sammelbestellung werden nur im Browser angezeigt und nicht hochgeladen.</li>
           <li>Keine Tracker, keine externen Schriften oder Skripte, keine KI-Dienste.</li>
+          <li>Karte: Kartenbilder werden von OpenStreetMap (tile.openstreetmap.org, OpenStreetMap Foundation) geladen. Dabei werden IP-Adresse und Herkunftsseite an deren Server übertragen.</li>
           <li>Export und Löschung aller Daten unter Einstellungen.</li>
           <li>[Vollständige Datenschutzerklärung für den Mehrbenutzerbetrieb noch zu erstellen]</li>
         </ul>

@@ -24,6 +24,8 @@ jobs:
       - run: node scripts/prices/probe.mjs probe-out
         env:
           SHOPS: ${{ inputs.shops }}
+      - name: Bericht (kurze Auszüge)
+        run: node scripts/prices/analyze.mjs probe-out
       - uses: actions/upload-artifact@v4
         with:
           name: shop-probe

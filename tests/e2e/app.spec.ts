@@ -198,7 +198,7 @@ test("Lieferradar: Lieferung vs. Abholung, Umkreis, Händlerstandort per Kartenl
   await expect(radar).toContainText("Demo-Händler Alpen · 77 km Luftlinie, Fahrtkosten nicht enthalten");
   await expect(page.getByTestId("radar-row-demo-alpen")).toContainText("ohne Fracht, ohne eigene Fahrtkosten");
   await expect(page.getByTestId("radar-row-demo-nord")).toContainText("keine Selbstabholung");
-  await expect(page.getByRole("img", { name: /Lieferradar/ })).toBeVisible();
+  await expect(page.getByRole("region", { name: /Lieferradar-Karte/ })).toBeVisible();
 
   // Umkreis 100 km: Nord (409 km) fällt heraus, Abholung bei Alpen bleibt
   await page.getByLabel("Umkreis").selectOption("100");

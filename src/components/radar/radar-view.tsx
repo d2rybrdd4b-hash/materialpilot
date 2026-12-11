@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { MapPin, Package, Truck } from "lucide-react";
-import { bearingDeg, compassLabel, distanceKm, LOCATION_SOURCE_LABEL, radarPoint, radarRingRadius, radarScaleKm, RADAR_RINGS_KM, type GeoLocation } from "@/domain/geo";
+import { bearingDeg, compassLabel, distanceKm, LOCATION_SOURCE_LABEL, radarScaleKm, RADAR_RINGS_KM, type GeoLocation } from "@/domain/geo";
 import { deliveryOptions, type DeliveryOption } from "@/domain/delivery-options";
 import { formatEur, formatNum } from "@/domain/money";
 import type { SupplierQuote } from "@/domain/offer/types";
@@ -11,6 +11,7 @@ import { countryLabel, effectiveLocation, SUPPLIER_TYPE_LABEL, type Supplier, ty
 import { safeExternalUrl } from "@/domain/links";
 import { Badge, Button, Card, Notice, Select, cx } from "../ui";
 import { LocationDialog } from "./location-dialog";
+import { MapRadar, type MapPoint } from "./map-radar";
 
 type Tier = "complete" | "partial" | "none";
 
@@ -25,45 +26,15 @@ interface Row {
   best: { kind: "DELIVERY" | "PICKUP"; amount: number } | null;
 }
 
-const TIER_FILL: Record<Tier, string> = { complete: "var(--color-ok)", partial: "var(--color-warn)", none: "var(--color-muted)" };
 
 /** Kurzname für Radar-Beschriftungen: ohne Klammerzusätze/Untertitel, höchstens 16 Zeichen. */
+const eur0 = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+/** Gerundeter Preis nur für Karten-Pins; exakte Beträge stehen in der Liste. */
+const formatEurShort = (v: number) => eur0.format(v);
+
 export function shortName(name: string): string {
   const n = name.replace(/^Demo-(Händler )?/, "").split(/ \(| – | \/ /)[0]!.trim();
   return n.length > 16 ? `${n.slice(0, 15).trimEnd()}…` : n;
-}
-
-type Box = { x0: number; x1: number; y0: number; y1: number };
-const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
-
-/**
- * Beschriftungen ohne Überlappung: wichtigste Punkte zuerst (Auswahl, Referenz, mit Preis, nah),
- * jeweils rechts oder links vom Punkt; passt keine Position, bleibt der Punkt unbeschriftet (Name per Tooltip/Liste).
- */
-function placeLabels(points: { id: string; x: number; y: number; text: string; prio: number }[], size: number) {
-  // Punkte (und Lieferort in der Mitte) sind Hindernisse, damit kein Text auf einem fremden Punkt liegt.
-  const dots: (Box & { id: string })[] = points.map((p) => ({ id: p.id, x0: p.x - 8, x1: p.x + 8, y0: p.y - 8, y1: p.y + 8 }));
-  dots.push({ id: "", x0: size / 2 - 13, x1: size / 2 + 13, y0: size / 2 - 13, y1: size / 2 + 13 });
-  const placed: Box[] = [];
-  const out = new Map<string, { x: number; anchor: "start" | "end" }>();
-  for (const pt of [...points].sort((a, b) => a.prio - b.prio)) {
-    const w = pt.text.length * 6.6 + 4;
-    const y0 = pt.y - 9;
-    const y1 = pt.y + 7;
-    const options: [number, "start" | "end", Box][] = [
-      [pt.x + 11, "start", { x0: pt.x + 9, x1: pt.x + 11 + w, y0, y1 }],
-      [pt.x - 11, "end", { x0: pt.x - 11 - w, x1: pt.x - 9, y0, y1 }],
-    ];
-    for (const [x, anchor, box] of options) {
-      if (box.x0 < 2 || box.x1 > size - 2) continue;
-      if (placed.some((b) => overlaps(b, box))) continue;
-      if (dots.some((d) => d.id !== pt.id && overlaps(d, box))) continue;
-      placed.push(box);
-      out.set(pt.id, { x, anchor });
-      break;
-    }
-  }
-  return out;
 }
 
 function SiteLine({ site, more }: { site: SupplierSite; more: number }) {
@@ -135,7 +106,6 @@ export function RadarView({
   const unlocated = rows.filter((r) => r.dKm === null);
   const inRadius = located.filter((r) => radius === null || r.dKm! <= radius);
   const scale = radarScaleKm(located.map((r) => r.dKm!), radius);
-  const rings = RADAR_RINGS_KM.filter((r) => r <= scale);
 
   const bestOf = (kind: "DELIVERY" | "PICKUP") => {
     let best: { row: Row; amount: number } | null = null;
@@ -148,21 +118,20 @@ export function RadarView({
   const bestDelivery = bestOf("DELIVERY");
   const bestPickup = bestOf("PICKUP");
 
-  const size = 520;
-  const R = size / 2 - 34;
-  const c = size / 2;
-
-  const TIER_PRIO: Record<Tier, number> = { complete: 0, partial: 1, none: 2 };
-  const labels = placeLabels(
-    located.map((r) => {
-      const p = radarPoint(r.dKm!, r.bearing!, scale);
-      // Reihenfolge: Auswahl → mit vollständigem Preis → unvollständig → Referenz (EHG) → übrige; innerhalb nach Entfernung.
-      const tier = showPrices ? TIER_PRIO[r.tier] * 100 : 200;
-      const prio = (selected === r.supplier.id ? -1000 : r.supplier.isReference ? Math.min(tier, 150) : tier) + Math.min(r.dKm!, 99_999) / 1000;
-      return { id: r.supplier.id, x: c + p.x * R, y: c + p.y * R, text: shortName(r.supplier.name), prio };
-    }),
-    size,
-  );
+  const mapPoints: MapPoint[] = located.map((r) => {
+        const o = showPrices ? r.options.find((x) => x.amount) ?? r.options.find((x) => x.knownMin) : undefined;
+        const price = o ? (o.amount ? formatEurShort(o.amount.toNumber()) : `≥ ${formatEurShort(o.knownMin!.toNumber())}`) : null;
+        return {
+          id: r.supplier.id, lat: r.loc!.lat, lon: r.loc!.lon, name: r.supplier.name,
+          pill: price ? `${shortName(r.supplier.name)} · ${price}` : null,
+          tone: showPrices ? (r.tier === "complete" ? "ok" : r.tier === "partial" ? "warn" : "none") : "plain",
+          demo: r.supplier.isDemo, reference: r.supplier.isReference, dim: radius !== null && r.dKm! > radius,
+        };
+      });
+  const selectFromMap = useCallback((id: string) => {
+    setSelected(id);
+    document.querySelector(`[data-testid="radar-row-${CSS.escape(id)}"]`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, []);
 
   // Im Vergleich: Händler ohne Angebot nur kompakt (sonst wird die Liste am Handy sehr lang).
   const detailed = showPrices ? located.filter((r) => r.options.length > 0) : located;
@@ -208,78 +177,24 @@ export function RadarView({
             </Card>
           </div>}
 
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,560px)_1fr]">
-            <Card className="self-start p-3 lg:sticky lg:top-4">
-              <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-labelledby="radar-title" className="h-auto w-full select-none">
-                <title id="radar-title">Lieferradar: Händler nach Entfernung und Richtung vom Lieferort</title>
-                <defs>
-                  <radialGradient id="radar-bg" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="var(--color-petrol)" stopOpacity="0.10" />
-                    <stop offset="100%" stopColor="var(--color-petrol)" stopOpacity="0.02" />
-                  </radialGradient>
-                  <linearGradient id="radar-sweep" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="var(--color-petrol)" stopOpacity="0" />
-                    <stop offset="100%" stopColor="var(--color-petrol)" stopOpacity="0.22" />
-                  </linearGradient>
-                </defs>
-                <circle cx={c} cy={c} r={R} fill="url(#radar-bg)" stroke="var(--color-line)" />
-                {rings.map((km, i) => {
-                  const rr = radarRingRadius(km, scale) * R;
-                  const next = rings[i + 1];
-                  // Beschriftung nur, wenn genug Abstand zum nächsten Ring bleibt (keine Überlappung im Zentrum)
-                  const labelled = next === undefined || radarRingRadius(next, scale) * R - rr >= 28;
-                  return (
-                    <g key={km}>
-                      <circle cx={c} cy={c} r={rr} fill="none" stroke="var(--color-line)" strokeDasharray={radius === km ? undefined : "3 4"} strokeWidth={radius === km ? 2 : 1} className={radius === km ? "stroke-petrol" : undefined} />
-                      {labelled && <text x={c + rr * Math.SQRT1_2 + 3} y={c + rr * Math.SQRT1_2 + 12} className="fill-muted" fontSize="10">{formatNum(km, 0)} km</text>}
-                    </g>
-                  );
-                })}
-                <line x1={c} y1={c - R} x2={c} y2={c + R} stroke="var(--color-line)" />
-                <line x1={c - R} y1={c} x2={c + R} y2={c} stroke="var(--color-line)" />
-                {(["N", "O", "S", "W"] as const).map((d, i) => {
-                  const a = (i * Math.PI) / 2;
-                  return <text key={d} x={c + Math.sin(a) * (R + 16)} y={c - Math.cos(a) * (R + 16) + 4} textAnchor="middle" fontSize="12" fontWeight="600" className="fill-graphite">{d}</text>;
-                })}
-                <g className="radar-sweep" style={{ transformOrigin: `${c}px ${c}px` }} aria-hidden>
-                  <path d={`M ${c} ${c} L ${c + R} ${c} A ${R} ${R} 0 0 0 ${c + R * Math.cos(Math.PI / 6)} ${c - R * Math.sin(Math.PI / 6)} Z`} fill="url(#radar-sweep)" />
-                </g>
-                <circle cx={c} cy={c} r={7} className="fill-petrol" />
-                <circle cx={c} cy={c} r={12} fill="none" className="stroke-petrol" strokeOpacity="0.4" />
-                {located.map((r) => {
-                  const p = radarPoint(r.dKm!, r.bearing!, scale);
-                  const x = c + p.x * R;
-                  const y = c + p.y * R;
-                  const dim = radius !== null && r.dKm! > radius;
-                  const sel = selected === r.supplier.id;
-                  const lab = labels.get(r.supplier.id);
-                  return (
-                    <g
-                      key={r.supplier.id}
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`${r.supplier.name}, ${formatNum(r.dKm!, 0)} km ${compassLabel(r.bearing!)}`}
-                      onClick={() => setSelected(r.supplier.id)}
-                      onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSelected(r.supplier.id)}
-                      className="cursor-pointer focus:outline-none"
-                      opacity={dim ? 0.3 : 1}
-                    >
-                      {sel && <circle cx={x} cy={y} r={14} fill="none" className="stroke-petrol" strokeWidth={2} />}
-                      <circle cx={x} cy={y} r={r.supplier.isReference ? 9 : 7} fill={showPrices ? TIER_FILL[r.tier] : "var(--color-petrol)"} stroke="white" strokeWidth={2} strokeDasharray={p.outside ? "2 2" : undefined} />
-                      {r.supplier.isDemo && <circle cx={x} cy={y} r={3} fill="white" />}
-                      <title>{r.supplier.name}</title>
-                      {lab && <text x={lab.x} y={y + 4} textAnchor={lab.anchor} fontSize="12" className="fill-graphite" fontWeight={sel ? 700 : 500} paintOrder="stroke" stroke="white" strokeWidth={3}>{shortName(r.supplier.name)}</text>}
-                    </g>
-                  );
-                })}
-              </svg>
-              <div className="flex flex-wrap gap-x-4 gap-y-1 px-2 pb-1 text-xs text-muted">
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+            <Card className="self-start p-2 lg:sticky lg:top-4">
+              <MapRadar
+                origin={origin ? { lat: origin.lat, lon: origin.lon, label: originLabel } : null}
+                points={mapPoints}
+                rings={RADAR_RINGS_KM.filter((r) => r <= Math.max(scale, 100))}
+                radius={radius}
+                selected={selected}
+                onSelect={selectFromMap}
+              />
+              <div className="flex flex-wrap gap-x-4 gap-y-1 px-1 pt-2 text-xs text-muted">
                 {showPrices && <>
-                  <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-ok" /> vollständiger Preis</span>
-                  <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-warn" /> Angebot unvollständig</span>
+                  <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-ok" /> Preis komplett</span>
+                  <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-warn" /> unvollständig</span>
                   <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-muted" /> kein Angebot</span>
                 </>}
-                <span>Weißer Punkt = Demo · Abstand wurzelskaliert · Luftlinie</span>
+                <span className="flex items-center gap-1"><span className="inline-grid h-3.5 w-3.5 place-items-center rounded-full bg-demo text-[8px] font-bold text-white">D</span> Demo</span>
+                <span>Entfernung = Luftlinie</span>
               </div>
             </Card>
 
