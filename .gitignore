@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+# lokale Daten, Datenbanken, Uploads
+data/
+*.sqlite
+*.sqlite-*
+uploads/
+# Secrets
+.env
+.env.*
+!.env.example
+# Test-Artefakte
+playwright-report/
+test-results/
+coverage/
+.DS_Store
