@@ -39,7 +39,7 @@ export function parseCsv(text: string): string[][] {
   return rows;
 }
 
-const norm = (h: string) => h.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
+const norm = (h: string) => h.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
 
 /**
  * Bedarfs-CSV: entweder mit Kopfzeile (werkstoff, form, abmessung, menge, einheit, einzellaenge_mm, zustand, notiz)

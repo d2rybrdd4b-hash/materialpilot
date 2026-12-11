@@ -94,6 +94,15 @@ function Section({ r, lines, names, title, scenario }: { r: OptimizeResult; line
   );
 }
 
+function planKey(p: Plan | null): string {
+  return p ? `${p.suppliers.join("+")}:${p.total.toFixed(2)}:${p.missing.length}` : "-";
+}
+
+/** Szenario-Sektion nur zeigen, wenn sie tatsächlich etwas anderes aussagt als die gesicherte Rangfolge. */
+function sameResult(a: OptimizeResult, b: OptimizeResult): boolean {
+  return a.best !== null && planKey(a.reference) === planKey(b.reference) && planKey(a.bestSingle) === planKey(b.bestSingle) && planKey(a.bestSplit) === planKey(b.bestSplit);
+}
+
 export function Variants({ confirmed, scenario, lines, suppliers }: { confirmed: OptimizeResult; scenario: OptimizeResult; lines: DemandLine[]; suppliers: Supplier[] }) {
   const names = new Map(suppliers.map((s) => [s.id, s.name]));
   return (
@@ -105,7 +114,11 @@ export function Variants({ confirmed, scenario, lines, suppliers }: { confirmed:
         </p>
       </div>
       <Section r={confirmed} lines={lines} names={names} title="Gesicherte Rangfolge" scenario={false} />
-      <Section r={scenario} lines={lines} names={names} title="Szenarien (unvollständige Daten, nur zur Orientierung)" scenario />
+      {sameResult(confirmed, scenario) ? (
+        <p className="text-xs text-muted">Szenarien mit unvollständigen Daten ergeben keine abweichende Variante – alle berücksichtigten Angebote sind gesichert.</p>
+      ) : (
+        <Section r={scenario} lines={lines} names={names} title="Szenarien (unvollständige Daten, nur zur Orientierung)" scenario />
+      )}
     </Card>
   );
 }
