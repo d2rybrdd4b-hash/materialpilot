@@ -51,7 +51,7 @@ const serverConfig: NextConfig = {
 const staticConfig: NextConfig = {
   reactStrictMode: true,
   output: "export",
-  distDir: "out",
+  distDir: ".next-static", // eigener Ordner: .next (Server-Version) bleibt unberührt
   trailingSlash: true,
   basePath: basePath || undefined,
   images: { unoptimized: true },

@@ -10,3 +10,5 @@ playwright-report
 docs/screenshots
 design-reference
 out
+.next-static
+.next-server-backup
