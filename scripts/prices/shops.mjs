@@ -1,0 +1,27 @@
+// Shops mit (vermutlich) öffentlich sichtbaren Preisen. Beispiel-URLs aus dem Briefing.
+export const SHOPS = [
+  { id: "jabimetal", base: "https://www.jabimetal.at", samples: ["/eshop/art/11110000805", "/eshop/kat/132"] },
+  { id: "dobrosteel", base: "https://www.dobrosteel.eu", samples: ["/round-bar-rolled-diameter-80-mm-1-7131-16mncr5-14-220/"] },
+  { id: "stauber", base: "https://www.stauberstahl.com", samples: ["/online-shop/Werkstoff-1.7131/Rundstahl-1.7131/Laenge-1000-mm/"] },
+  { id: "metallstore", base: "https://www.metallstore.de", samples: ["/guss/gg-25-grauguss-rund/160-mm-rund-grauguss-gg25"] },
+  { id: "metall-express", base: "https://www.metall-express.de", samples: [] },
+  { id: "nagler", base: "https://normalien.de", samples: [] },
+  { id: "marks", base: "https://www.marks-gmbh.de", samples: ["/shop"] },
+  { id: "ibl", base: "https://shop.ibl-raimund.de", samples: [] },
+  { id: "gemmel", base: "https://www.gemmel-metalle.de", samples: [] },
+  { id: "fixmetall", base: "https://fixmetall.com", samples: [] },
+  { id: "metall-fachhandel", base: "https://metall-fachhandel.de", samples: [] },
+  { id: "prokilo", base: "https://www.prokilo.de", samples: [] },
+  { id: "stahl-shop24", base: "https://www.stahl-shop24.de", samples: [] },
+  { id: "wilms", base: "https://www.wilmsmetall.de", samples: [] },
+  { id: "ferona", base: "https://online.ferona.cz", samples: [] },
+  { id: "cb-ocel", base: "https://www.cbocel.cz", samples: [] },
+  { id: "gs-stahl", base: "https://shop.gs-stahl.de", samples: [] },
+  { id: "kicherer", base: "https://shop.kicherer.de", samples: [] },
+  { id: "srs", base: "https://shop.srs-stahl.de", samples: [] },
+  { id: "kloeckner", base: "https://shop.kloeckner.de", samples: [] },
+  { id: "mk-strangguss", base: "https://mk-strangguss.de", samples: [] },
+  { id: "havo", base: "https://www.havo-strangguss.de", samples: [] },
+  { id: "ehg", base: "https://shop.ehg-stahl.com", samples: ["/de"] },
+];
+export const UA = "MaterialPilotBot/0.1 (+https://github.com/d2rybrdd4b-hash/materialpilot; Preisvergleich, max. 1 Abruf/2 s)";

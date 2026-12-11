@@ -1,0 +1,31 @@
+name: Shop-Prüfung (robots.txt, AGB, Seitenaufbau)
+
+# Nur manuell. Speichert je Shop robots.txt, Start-, AGB- und Beispielseiten als Artefakt (7 Tage),
+# damit geprüft werden kann, ob und wie Preise automatisiert gelesen werden dürfen.
+on:
+  workflow_dispatch:
+    inputs:
+      shops:
+        description: "Nur diese Shop-IDs (Komma-getrennt), leer = alle"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/prices/probe.mjs probe-out
+        env:
+          SHOPS: ${{ inputs.shops }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shop-probe
+          path: probe-out
+          retention-days: 7
