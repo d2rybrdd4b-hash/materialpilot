@@ -2,6 +2,7 @@
  * Legt die lokale SQLite-Datenbank an bzw. migriert sie und synchronisiert die Lieferanten-Registry.
  * MP_RESET_DB=1 löscht die Datenbankdatei vorher (nur für Tests).
  */
+import "./load-env";
 import fs from "node:fs";
 import { dbPath, openDb, SCHEMA_VERSION } from "../src/server/db/open";
 import { suppliers } from "../src/server/db/tables";

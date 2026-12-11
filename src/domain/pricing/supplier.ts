@@ -100,7 +100,8 @@ export function calcSupplier(
     if (p.calc?.total) materialSum = materialSum.plus(p.calc.total);
     else {
       materialComplete = false;
-      missing.push(`Preis für ${p.line.originalText || p.line.id} unvollständig`);
+      const reason = p.calc?.issues.find((i) => i.severity === "error")?.message;
+      missing.push(`${p.line.originalText || p.line.id}: ${reason ?? "Preis unvollständig"}`);
     }
   }
   const freight = offered.length > 0 ? calcFreight(quote, materialSum) : { confirmed: null, scenario: null, status: "NONE" as const, notes: [] };

@@ -106,7 +106,7 @@ function requestOnce(u: URL, opts: SafeFetchOptions): Promise<{ status: number; 
         lookup: guardedLookup(),
         timeout: opts.timeoutMs ?? 10_000,
         signal: opts.signal,
-        headers: { "User-Agent": opts.userAgent ?? "MaterialPilot-MVP (Preisvergleich; respektiert robots/Rate-Limits)", Accept: "text/html,application/json;q=0.9" },
+        headers: { "User-Agent": opts.userAgent ?? "MaterialPilot-MVP (Preisvergleich)", Accept: "text/html,application/json;q=0.9" },
       },
       (res) => {
         const status = res.statusCode ?? 0;

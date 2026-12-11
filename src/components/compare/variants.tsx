@@ -47,7 +47,7 @@ function PlanCard({ title, plan, why, lines, names, savings, scenario }: {
       {plan.missing.length > 0 && (
         <ul className="mt-2 space-y-0.5 text-xs text-warn">
           {[...new Set(plan.missing)].map((m, i) => (
-            <li key={i}>Offen: {m}</li>
+            <li key={i}>Offen: {m.replace(/^([^:\s]+):/, (_, id: string) => `${names.get(id) ?? id}:`)}</li>
           ))}
         </ul>
       )}
@@ -68,8 +68,12 @@ function Section({ r, lines, names, title, scenario }: { r: OptimizeResult; line
     <div className="space-y-2">
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="text-sm font-semibold">{title}</h3>
-        <Badge tone={r.exact ? "ok" : "warn"}>{r.exact ? "exakt berechnet" : "Heuristik – keine Optimalitätsgarantie"}</Badge>
-        <span className="text-xs text-muted">{r.method} · {r.evaluated} Kombinationen geprüft</span>
+        {r.evaluated > 0 && (
+          <>
+            <Badge tone={r.exact ? "ok" : "warn"}>{r.exact ? "exakt berechnet" : "Heuristik – keine Optimalitätsgarantie"}</Badge>
+            <span className="text-xs text-muted">{r.method} · {r.evaluated} Kombinationen geprüft</span>
+          </>
+        )}
       </div>
       {plans.length === 0 ? (
         <Notice tone="warn">

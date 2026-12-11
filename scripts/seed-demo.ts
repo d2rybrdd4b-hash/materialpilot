@@ -2,6 +2,7 @@
  * Legt die Pilot-Anfrage (4 Positionen aus dem Briefing) als DEMO-Vergleich an.
  * Es werden KEINE Preise gespeichert – Demo-Angebote entstehen synthetisch beim Suchlauf.
  */
+import "./load-env";
 import { randomUUID } from "node:crypto";
 import { openDb } from "../src/server/db/open";
 import { requests } from "../src/server/db/tables";

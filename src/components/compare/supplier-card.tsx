@@ -295,7 +295,7 @@ export function SupplierCard({ supplier, total, quote, result, mode, isBest, sta
             {total.total ? formatEur(total.total) : total.offeredCount === 0 ? "–" : "nicht vollständig"}
           </dd>
         </div>
-        {!total.total && total.offeredCount > 0 && <p className="text-xs text-muted">Bekannte Kosten: {formatEur(total.knownSum)} – fehlend: {[...new Set(total.missing)].slice(0, 3).join("; ")}</p>}
+        {!total.total && total.offeredCount > 0 && <p className="text-xs text-muted">{total.knownSum.isZero() ? "Offen" : `Bekannte Kosten: ${formatEur(total.knownSum)} – offen`}: {[...new Set(total.missing)].slice(0, 3).join("; ")}</p>}
       </dl>
 
       <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-xs text-muted">
@@ -309,7 +309,7 @@ export function SupplierCard({ supplier, total, quote, result, mode, isBest, sta
             <span className="block">Fracht: {quote.freight.map((f) => `${f.label} ${FREIGHT_LABEL[f.status]}`).join(", ")}</span>
           )}
         </span>
-        <span className="flex gap-2 no-print">
+        <span className="no-print flex shrink-0 flex-wrap gap-2 whitespace-nowrap">
           {onEditQuote && (
             <Button size="sm" variant="ghost" onClick={onEditQuote}>
               <Truck size={14} aria-hidden /> Fracht &amp; Konditionen
