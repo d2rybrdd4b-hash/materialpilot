@@ -205,9 +205,12 @@ test("Lieferradar: Lieferung vs. Abholung, Umkreis, Händlerstandort per Kartenl
   await expect(page.getByTestId("radar-row-demo-nord")).toContainText("außerhalb Umkreis");
   await expect(radar).toContainText("keine vollständig bepreiste Lieferung im Umkreis");
 
-  // EHG hat keinen vorgegebenen Standort → per OpenStreetMap-Link eintragen
-  await expect(radar).toContainText("Ohne Standort (1)");
-  await radar.getByRole("button", { name: "Standort eintragen" }).click();
+  // EHG: nächstgelegener recherchierter Standort mit Quelle; eigener Standort per OpenStreetMap-Link überschreibt ihn
+  const ehgRow = page.getByTestId("radar-row-ehg");
+  await expect(ehgRow).toContainText("recherchierte Adresse");
+  await expect(ehgRow).toContainText("Wallenmahd 54, 6850 Dornbirn");
+  await expect(ehgRow).toContainText("nächster von 5 Standorten");
+  await ehgRow.getByRole("button", { name: "Standort ändern" }).click();
   const dlg = page.getByRole("dialog");
   await dlg.getByLabel("Koordinaten oder Kartenlink").fill("https://www.openstreetmap.org/#map=12/47.70/10.95");
   await expect(dlg).toContainText("Erkannt: Breite 47.70000, Länge 10.95000");
@@ -219,11 +222,15 @@ test("Lieferradar: Lieferung vs. Abholung, Umkreis, Händlerstandort per Kartenl
   await request.delete("/api/suppliers/ehg/location");
 });
 
-test("Lieferantenseite: Radar ohne Preise, reale Händler ohne erfundene Standorte", async ({ page }) => {
+test("Lieferantenseite: Radar ohne Preise, reale Händler nur mit recherchierten Standorten (Quelle)", async ({ page }) => {
   await page.goto("/lieferanten");
+  await expect(page.getByRole("article", { name: "Kloeckner Metals Germany" })).toContainText("3 recherchierte Standorte");
   await page.getByRole("tab", { name: "Radar" }).click();
   const radar = page.getByTestId("radar");
   await expect(radar).toContainText(/Ohne Standort \(2\d\)/);
+  await expect(page.getByTestId("radar-row-kloeckner")).toContainText("Auweg 40, 93055 Regensburg");
+  await expect(page.getByTestId("radar-row-batzer")).toContainText("Gräfelfing");
+  await expect(page.getByTestId("radar-row-lech-stahlwerke")).toContainText("Hersteller (Werk)");
   await expect(radar).not.toContainText("Günstigste");
   await page.getByText("Fiktive Demo-Händler einblenden").click();
   await expect(page.getByTestId("radar-row-demo-alpen")).toContainText("fiktiver Demo-Standort");

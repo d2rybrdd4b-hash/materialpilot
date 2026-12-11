@@ -7,7 +7,8 @@ import { deliveryOptions, type DeliveryOption } from "@/domain/delivery-options"
 import { formatEur, formatNum } from "@/domain/money";
 import type { SupplierQuote } from "@/domain/offer/types";
 import type { SupplierTotal } from "@/domain/pricing/supplier";
-import { countryLabel, type Supplier } from "@/domain/supplier";
+import { countryLabel, effectiveLocation, SUPPLIER_TYPE_LABEL, type Supplier, type SupplierSite } from "@/domain/supplier";
+import { safeExternalUrl } from "@/domain/links";
 import { Badge, Button, Card, Notice, Select, cx } from "../ui";
 import { LocationDialog } from "./location-dialog";
 
@@ -19,11 +20,23 @@ interface Row {
   options: DeliveryOption[];
   dKm: number | null;
   bearing: number | null;
+  loc: (GeoLocation & { site?: SupplierSite }) | null;
   tier: Tier;
   best: { kind: "DELIVERY" | "PICKUP"; amount: number } | null;
 }
 
 const TIER_FILL: Record<Tier, string> = { complete: "var(--color-ok)", partial: "var(--color-warn)", none: "var(--color-muted)" };
+
+function SiteLine({ site, more }: { site: SupplierSite; more: number }) {
+  const u = safeExternalUrl(site.sourceUrl);
+  return (
+    <p className="text-xs text-muted">
+      {site.address ?? "Adresse nicht recherchiert"}{site.note ? ` – ${site.note}` : ""}
+      {u && <> · <a href={u.href} target="_blank" rel="noopener noreferrer" className="text-petrol-dark underline" onClick={(e) => e.stopPropagation()}>Quelle</a> ({u.host}, {site.checkedAt.split("-").reverse().join(".")})</>}
+      {more > 0 && <> · nächster von {more + 1} Standorten</>}
+    </p>
+  );
+}
 
 function optionText(o: DeliveryOption): string {
   if (o.amount) return formatEur(o.amount);
@@ -71,9 +84,9 @@ export function RadarView({
     const options = total ? deliveryOptions(total, quotes.get(s.id) ?? null) : [];
     const complete = options.filter((o) => o.amount).map((o) => ({ kind: o.kind, amount: o.amount!.toNumber() })).sort((a, b) => a.amount - b.amount);
     const tier: Tier = complete.length ? "complete" : total && total.offeredCount > 0 ? "partial" : "none";
-    const loc = s.location;
+    const loc = effectiveLocation(s, origin);
     return {
-      supplier: s, total, options, tier, best: complete[0] ?? null,
+      supplier: s, total, options, tier, best: complete[0] ?? null, loc,
       dKm: origin && loc ? distanceKm(origin, loc) : null,
       bearing: origin && loc ? bearingDeg(origin, loc) : null,
     };
@@ -229,8 +242,10 @@ export function RadarView({
                       <div className="min-w-0">
                         <p className="font-semibold">{r.supplier.name} <span className="font-normal text-muted">· {countryLabel(r.supplier.country)}</span></p>
                         <p className="text-xs text-muted">
-                          <span className="num">{formatNum(r.dKm!, 0)} km</span> {compassLabel(r.bearing!)} (Luftlinie) · {r.supplier.location?.label || "Standort"} · {LOCATION_SOURCE_LABEL[r.supplier.location!.source]}
+                          <span className="num">{formatNum(r.dKm!, 0)} km</span> {compassLabel(r.bearing!)} (Luftlinie) · {r.loc?.label || "Standort"} · {LOCATION_SOURCE_LABEL[r.loc!.source]}
+                          {r.supplier.type === "PRODUCER" && <> · {SUPPLIER_TYPE_LABEL.PRODUCER}</>}
                         </p>
+                        {r.loc?.site && <SiteLine site={r.loc.site} more={r.supplier.sites.length - 1} />}
                       </div>
                       <div className="flex flex-wrap gap-1">
                         {r.supplier.isReference && <Badge tone="petrol">Referenz</Badge>}
@@ -257,7 +272,7 @@ export function RadarView({
       {unlocated.length > 0 && (
         <Card className="p-4">
           <h3 className="text-base">Ohne Standort ({unlocated.length})</h3>
-          <p className="text-sm text-muted">Für reale Händler werden keine Standorte vorgegeben, weil sie nicht verifiziert sind. Tragen Sie den Standort (z. B. Lager/Abholadresse) aus dem Angebot ein.</p>
+          <p className="text-sm text-muted">Für diese Händler ist kein Standort mit Quelle recherchiert. Tragen Sie den Standort (z. B. Lager/Abholadresse) aus dem Angebot ein.</p>
           <ul className="mt-3 divide-y divide-line">
             {unlocated.map((r) => (
               <li key={r.supplier.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
@@ -293,7 +308,7 @@ export function RadarView({
           open
           onClose={() => setSupplierDlg(null)}
           title={`Standort: ${supplierDlg.name}`}
-          initial={supplierDlg.location}
+          initial={supplierDlg.location?.source === "USER" ? supplierDlg.location : null}
           defaultLabel={supplierDlg.name}
           allowGeolocation={false}
           onSave={(l) => onSaveSupplierLocation(supplierDlg.id, l)}

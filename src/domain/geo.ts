@@ -4,13 +4,14 @@ import { z } from "zod";
  * Standorte und Entfernungen für den Lieferradar.
  * Grundsätze: keine erfundenen Händlerstandorte; Entfernungen sind Luftlinie (Großkreis), keine Straßenkilometer.
  */
-export const LOCATION_SOURCES = ["USER", "GEOLOCATION", "APPROX_DEFAULT", "DEMO_FICTIONAL"] as const;
+export const LOCATION_SOURCES = ["USER", "GEOLOCATION", "APPROX_DEFAULT", "DEMO_FICTIONAL", "RESEARCHED"] as const;
 export type LocationSource = (typeof LOCATION_SOURCES)[number];
 export const LOCATION_SOURCE_LABEL: Record<LocationSource, string> = {
   USER: "vom Nutzer eingetragen",
   GEOLOCATION: "Browser-Standort",
   APPROX_DEFAULT: "ungefähr (Ortsmitte)",
   DEMO_FICTIONAL: "fiktiver Demo-Standort",
+  RESEARCHED: "recherchierte Adresse, Koordinate ≈ Ortsmitte",
 };
 
 export const GeoLocationSchema = z.object({

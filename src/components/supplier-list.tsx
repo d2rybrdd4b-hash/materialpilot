@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ExternalLink } from "lucide-react";
-import { ADAPTER_STATUS_LABEL, APPROVAL_LABEL, countryLabel, type Supplier } from "@/domain/supplier";
+import { ADAPTER_STATUS_LABEL, APPROVAL_LABEL, countryLabel, SUPPLIER_TYPE_LABEL, type Supplier } from "@/domain/supplier";
 import { GROUP_LABEL, MATERIAL_GROUPS } from "@/domain/material/types";
 import { safeExternalUrl } from "@/domain/links";
 import { Badge, Card, Field, Input, Select, type Tone } from "./ui";
@@ -84,6 +84,8 @@ export function SupplierList({ suppliers }: { suppliers: Supplier[] }) {
                       </a>
                     ) : "–"}
                   </dd>
+                  <dt className="text-muted">Art</dt>
+                  <dd>{SUPPLIER_TYPE_LABEL[s.type]}</dd>
                   <dt className="text-muted">Sortiment</dt>
                   <dd>{s.groups.length ? s.groups.map((g) => GROUP_LABEL[g]).join(", ") : "ungeprüft"}</dd>
                   <dt className="text-muted">Datenzugriff</dt>
@@ -106,6 +108,22 @@ export function SupplierList({ suppliers }: { suppliers: Supplier[] }) {
                       ) : null;
                     })}
                   </ul>
+                )}
+                {s.sites.length > 0 && (
+                  <details className="mt-2 text-xs">
+                    <summary className="cursor-pointer text-petrol-dark">{s.sites.length} recherchierte{s.sites.length === 1 ? "r" : ""} Standort{s.sites.length === 1 ? "" : "e"}</summary>
+                    <ul className="mt-1 space-y-1">
+                      {s.sites.map((st) => {
+                        const u = safeExternalUrl(st.sourceUrl);
+                        return (
+                          <li key={st.name}>
+                            <span className="font-medium">{st.name}</span>: {st.address ?? "Adresse nicht recherchiert"}{st.note ? ` – ${st.note}` : ""}
+                            {u && <> · <a href={u.href} target="_blank" rel="noopener noreferrer" className="text-petrol-dark underline">Quelle</a> <span className="text-muted">({u.host}, Stand {st.checkedAt.split("-").reverse().join(".")})</span></>}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </details>
                 )}
                 {s.notes && <p className="mt-2 text-xs text-muted">{s.notes}</p>}
               </Card>

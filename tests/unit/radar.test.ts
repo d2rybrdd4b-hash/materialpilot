@@ -4,6 +4,7 @@ import { deliveryOptions } from "@/domain/delivery-options";
 import { calcSupplier } from "@/domain/pricing/supplier";
 import { DEMO_SUPPLIERS } from "@/server/suppliers-registry";
 import { REAL_SUPPLIERS } from "@/server/suppliers-registry";
+import { effectiveLocation } from "@/domain/supplier";
 import { line, offer, quote } from "./helpers";
 
 describe("Geo", () => {
@@ -48,8 +49,31 @@ describe("Geo", () => {
 });
 
 describe("Standortdaten", () => {
-  it("reale Händler haben keine vorgegebenen (unverifizierten) Standorte", () => {
+  it("reale Händler haben keinen vorgegebenen eigenen Standort, nur recherchierte Standorte mit Quelle und Datum", () => {
     expect(REAL_SUPPLIERS.every((s) => s.location === null)).toBe(true);
+    const withSites = REAL_SUPPLIERS.filter((s) => s.sites.length > 0);
+    expect(withSites.length).toBeGreaterThanOrEqual(10);
+    for (const s of withSites) for (const site of s.sites) {
+      expect(site.sourceUrl).toMatch(/^https:\/\//);
+      expect(site.checkedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+  it("Radar nimmt den nächstgelegenen recherchierten Standort; eigener Standort hat Vorrang", () => {
+    const ehg = REAL_SUPPLIERS.find((s) => s.id === "ehg")!;
+    const lengenwang = { lat: 47.7, lon: 10.6 };
+    const near = effectiveLocation(ehg, { lat: 47.78, lon: 9.61 })!; // Ravensburg
+    expect(near.source).toBe("RESEARCHED");
+    expect(near.label).toBe("Baienfurt");
+    expect(effectiveLocation(ehg, { lat: 48.37, lon: 10.9 })!.label).toBe("Aichach"); // Augsburg
+    expect(effectiveLocation(ehg, { lat: 52.0, lon: 8.7 })!.label).toBe("Bad Oeynhausen");
+    expect(effectiveLocation(ehg, null)!.label).toMatch(/Dornbirn/);
+    const own = { ...ehg, location: { lat: 47.5, lon: 10.0, label: "Lager", source: "USER" as const } };
+    expect(effectiveLocation(own, lengenwang)!.source).toBe("USER");
+  });
+  it("Produzenten sind als Hersteller gekennzeichnet, nicht als Shop", () => {
+    for (const id of ["lech-stahlwerke", "gmh", "stahl-judenburg", "swiss-steel"]) {
+      expect(REAL_SUPPLIERS.find((s) => s.id === id)?.type).toBe("PRODUCER");
+    }
   });
   it("Demo-Händler haben nur als fiktiv gekennzeichnete Standorte", () => {
     for (const s of DEMO_SUPPLIERS) {

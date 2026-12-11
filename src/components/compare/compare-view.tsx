@@ -181,7 +181,7 @@ export function CompareView(props: {
     const ids = new Set(cardIds);
     run?.results.forEach((r) => ids.add(r.supplierId));
     run?.expected.forEach((id) => ids.add(id));
-    return suppliers.filter((s) => (ids.has(s.id) || (s.location?.source === "USER" && !s.isDemo)) && (mode === "DEMO" || !s.isDemo));
+    return suppliers.filter((s) => (ids.has(s.id) || (!s.isDemo && (s.location?.source === "USER" || s.sites.length > 0))) && (mode === "DEMO" || !s.isDemo));
   }, [cardIds, run, suppliers, mode]);
 
   async function saveOrigin(loc: GeoLocation) {
