@@ -152,15 +152,17 @@ async function runShop(shop, previous, prevStatus) {
     } else for (const l of locs) if (looksLikeMaterial(l) && allowed(l)) candidates.add(l.replace(/^http:/, "https:"));
     if (candidates.size > 4000) break;
   }
+  const isCat = (l) => (shop.category ? new RegExp(shop.category).test(new URL(l).pathname) : looksLikeMaterial(l));
+  const isProd = (l) => (shop.product ? new RegExp(shop.product).test(new URL(l).pathname) : looksLikeMaterial(l));
   if (candidates.size < 5 && !stop) {
-    // Fallback: Links der Startseite → Kategorien (max. 6) → Artikel
+    // Fallback: Links der Startseite → Kategorien (max. 8) → Artikel
     const linksOf = (r) => (r ? [...r.text.matchAll(/href=["']([^"'#]+)["']/gi)].map((m) => { try { return new URL(m[1], r.url).href; } catch { return null; } }).filter(Boolean) : []);
     const start = await fetchPage(shop.start?.[0] ?? "/");
-    const cats = [...new Set(linksOf(start).filter((l) => allowed(l) && looksLikeMaterial(l) && !/\?/.test(l)))].slice(0, 6);
-    for (const s of shop.samples) cats.push(new URL(s, shop.base).href);
+    const cats = [...new Set(linksOf(start).filter((l) => allowed(l) && isCat(l) && !/\?/.test(l)))].slice(0, 8);
+    for (const s of shop.samples) if (isCat(new URL(s, shop.base).href)) cats.push(new URL(s, shop.base).href);
     for (const c of cats) {
       const r = await fetchPage(c);
-      for (const l of linksOf(r)) if (allowed(l) && looksLikeMaterial(l) && !/\?/.test(l)) candidates.add(l);
+      for (const l of linksOf(r)) if (allowed(l) && isProd(l) && !/\?/.test(l)) candidates.add(l);
       if (candidates.size > 400) break;
     }
   }
@@ -184,7 +186,14 @@ async function runShop(shop, previous, prevStatus) {
     checkedUrls.push(u);
     const { offers: found, loginOrRequest } = extractOffers(r.text);
     if (loginOrRequest) status.loginOrRequest = (status.loginOrRequest ?? 0) + 1;
-    if (!found.length) continue;
+    if (!found.length) {
+      // Diagnose (nur Log): woran es lag, damit sich die Auswertung gezielt verbessern lässt
+      if (!status.diag) {
+        const t = r.text;
+        status.diag = { url: r.url, ldjson: (t.match(/application\/ld\+json/gi) ?? []).length, ldOffer: /"@type"\s*:\s*"(Offer|AggregateOffer)"/.test(t), itemprop: /itemprop=["']price/i.test(t), dataPrice: /data-price/i.test(t), euro: (t.match(/€|EUR/g) ?? []).length, zero: /0,00\s*€/.test(t), login: /(anmelden|login|einloggen)[^<]{0,60}preis/i.test(t), bytes: t.length };
+      }
+      continue;
+    }
     status.productsWithPrice++;
     found.forEach((o, i) =>
       offers.push({
@@ -226,6 +235,8 @@ for (const shop of SHOPS) {
   offersOut.push(...(prev.offers ?? []).filter((o) => o.shopId === shop.id && !replaced.has(o.url) && status.state !== "skipped" && shop.auto));
   offersOut.push(...offers);
   delete status.checkedUrls;
+  if (status.diag) console.log("   diag", JSON.stringify(status.diag));
+  delete status.diag;
   shopsOut.push(status);
   console.log(JSON.stringify({ shop: shop.id, loc: status.location ? `${status.location.zip} ${status.location.city} (${status.location.precision ?? "ohne Koordinate"})` : null, state: status.state, robots: status.robots, candidates: status.candidates ?? 0, fetched: status.pagesFetched, withPrice: status.productsWithPrice, offers: offers.length, stop: status.stoppedBy, login: status.loginOrRequest ?? 0 }));
   for (const o of offers.slice(0, 3)) console.log(`   ${o.price} ${o.currency ?? "?"} ${o.vat}/${o.unit} ${o.method} · ${String(o.name).slice(0, 70)} · ${o.url}`);

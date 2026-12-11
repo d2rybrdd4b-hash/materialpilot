@@ -74,3 +74,29 @@ describe("Anschrift aus Impressum", () => {
     expect(addressFromText("keine Adresse")).toBeNull();
   });
 });
+
+describe("Varianten, Namen, Währung", () => {
+  it("fasst gleich benannte Varianten zu einem ab-Preis zusammen und entfernt Shop-Suffix", async () => {
+    // @ts-expect-error – reines JS-Modul
+    const { extractOffers } = await import("../../scripts/prices/extract.mjs");
+    const ld = { "@type": "Product", name: "Kupferronde SF-Cu | Muster Metallmarkt GmbH", offers: [{ price: "20.5", priceCurrency: "EUR" }, { price: "12.1", priceCurrency: "EUR" }, { price: "33", priceCurrency: "EUR" }] };
+    const r = extractOffers(`<script type="application/ld+json">${JSON.stringify(ld)}</script>`);
+    expect(r.offers).toHaveLength(1);
+    expect(r.offers[0]).toMatchObject({ name: "Kupferronde SF-Cu", price: "12.1", priceFrom: true, variants: 3 });
+  });
+  it("Varianten mit eigenem Namen bleiben einzeln", async () => {
+    // @ts-expect-error – reines JS-Modul
+    const { extractOffers } = await import("../../scripts/prices/extract.mjs");
+    const ld = { "@type": "Product", name: "Rundstahl S235", offers: [{ name: "Ø20", price: "5", priceCurrency: "EUR" }, { name: "Ø30", price: "9", priceCurrency: "EUR" }] };
+    const names = extractOffers(`<script type="application/ld+json">${JSON.stringify(ld)}</script>`).offers.map((o: { name: string }) => o.name);
+    expect(names).toEqual(["Rundstahl S235 – Ø20", "Rundstahl S235 – Ø30"]);
+  });
+  it("Microdata: Artikelname aus H1, Währung nur bei Währungszeichen am Preis", async () => {
+    // @ts-expect-error – reines JS-Modul
+    const { extractOffers, currencyNear } = await import("../../scripts/prices/extract.mjs");
+    const r = extractOffers(`<span itemprop="name" content="Shopname"></span><h1>Flach 20 x 4 mm 1.4301</h1><meta itemprop="price" content="13.98"><p>13,98 € / m inkl. MwSt.</p>`);
+    expect(r.offers[0]).toMatchObject({ name: "Flach 20 x 4 mm 1.4301", currency: "EUR", unit: "m", vat: "gross" });
+    expect(currencyNear("Preis 1.234,50 Kč", "1234.5")).toBe("CZK");
+    expect(currencyNear("nur 5", "5")).toBeNull();
+  });
+});

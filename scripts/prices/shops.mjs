@@ -8,7 +8,7 @@
  * auto: false → nur Direktlink + manuelle Preise; Grund in `reason`
  */
 export const SHOPS = [
-  { id: "jabimetal", name: "Jabimetal", base: "https://www.jabimetal.at", auto: true, start: ["/"], samples: ["/eshop/art/11110000805", "/eshop/kat/132"],
+  { id: "jabimetal", name: "Jabimetal", base: "https://www.jabimetal.at", auto: true, start: ["/"], category: "/eshop/kat/\\d+$", product: "/eshop/art/\\d+$", samples: ["/eshop/art/11110000805", "/eshop/kat/132"],
     reason: "robots.txt erlaubt /eshop/art und /eshop/kat für alle Bots außer gelisteten SEO-Crawlern; AGB-Seite nicht gefunden – kein Verbot bekannt. Preise als JSON-LD (Product/Offer)." },
   { id: "dobrosteel", name: "Dobrosteel", base: "https://www.dobrosteel.eu", auto: true, samples: ["/round-bar-rolled-diameter-80-mm-1-7131-16mncr5-14-220/"],
     reason: "robots.txt sperrt nur Suche, Warenkorb und Login; Produktseiten erlaubt. AGB nicht gefunden – kein Verbot bekannt. JSON-LD Offer." },

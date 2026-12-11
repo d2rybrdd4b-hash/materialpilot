@@ -77,7 +77,9 @@ function offersOf(product) {
       const spec = off.priceSpecification;
       const price = normalizePrice(off.price ?? off.lowPrice ?? asArray(spec).find((s) => s?.price !== undefined)?.price);
       if (!price) continue;
+      const own = off.name ?? off.itemOffered?.name ?? null;
       res.push({
+        ownName: own ? decode(own) : null,
         price,
         currency: String(off.priceCurrency ?? asArray(spec).find((s) => s?.priceCurrency)?.priceCurrency ?? "").toUpperCase() || null,
         vat: vatFromSpec(spec) ?? vatFromSpec(off),
@@ -103,7 +105,10 @@ export function extractJsonLd(html) {
   const out = [];
   for (const p of products) {
     const name = decode(p.name);
-    for (const o of offersOf(p)) out.push({ name, sku: p.sku ? decode(p.sku) : null, ...o, method: "json-ld" });
+    for (const o of offersOf(p)) {
+      const { ownName, ...rest } = o;
+      out.push({ name: ownName && ownName !== name ? `${name} – ${ownName}` : name, sku: p.sku ? decode(p.sku) : null, ...rest, method: "json-ld" });
+    }
   }
   return out;
 }
@@ -119,8 +124,7 @@ export function extractMicrodata(html) {
   const price = normalizePrice(attr(priceTag[0], "content") ?? html.slice(priceTag.index + priceTag[0].length, priceTag.index + priceTag[0].length + 40).replace(/<[^>]*>/g, ""));
   if (!price) return [];
   const curTag = /<[^>]*itemprop=["']priceCurrency["'][^>]*>/i.exec(html);
-  const nameTag = /<[^>]*itemprop=["']name["'][^>]*content=["']([^"']+)["']/i.exec(html);
-  return [{ name: nameTag ? decode(nameTag[1]) : null, sku: null, price, currency: curTag ? (attr(curTag[0], "content") ?? "").toUpperCase() || null : null, vat: null, unit: null, priceFrom: false, method: "microdata" }];
+  return [{ name: pageTitle(html), sku: null, price, currency: curTag ? (attr(curTag[0], "content") ?? "").toUpperCase() || null : null, vat: null, unit: null, priceFrom: false, method: "microdata" }];
 }
 
 export function extractMeta(html) {
@@ -131,6 +135,14 @@ export function extractMeta(html) {
   const price = normalizePrice(meta("product:price:amount") ?? meta("og:price:amount"));
   if (!price) return [];
   return [{ name: decode(meta("og:title")), sku: null, price, currency: (meta("product:price:currency") ?? meta("og:price:currency") ?? "").toUpperCase() || null, vat: null, unit: null, priceFrom: false, method: "meta" }];
+}
+
+/** Magento: data-price-amount am Endpreis (strukturiertes Attribut der Shop-Software). */
+export function extractMagento(html) {
+  const m = /data-price-amount=["']([\d.]+)["'][^>]*data-price-type=["']finalPrice["']|data-price-type=["']finalPrice["'][^>]*data-price-amount=["']([\d.]+)["']/i.exec(html);
+  const price = m ? normalizePrice(m[1] ?? m[2]) : null;
+  if (!price) return [];
+  return [{ name: pageTitle(html), sku: null, price, currency: null, vat: null, unit: null, priceFrom: false, method: "magento" }];
 }
 
 export function pageTitle(html) {
@@ -181,20 +193,47 @@ export function extractOffers(html) {
   let offers = extractJsonLd(html);
   if (!offers.length) offers = extractMicrodata(html);
   if (!offers.length) offers = extractMeta(html);
+  if (!offers.length) offers = extractMagento(html);
   if (!offers.length) return { offers: [], loginOrRequest: LOGIN_HINT.test(html) };
   const text = visibleText(html);
   const vat = vatHint(text);
   const title = pageTitle(html);
-  // Gleiche Preise (z. B. mehrfach eingebettete Angaben) zusammenfassen
+  // Namen säubern ("Artikel | Shopname" → "Artikel"), gleiche Angaben zusammenfassen
+  const clean = (n) => (n ? n.replace(/\s+[|–-]\s+[^|–-]*\b(GmbH|KG|AG|Shop|Onlineshop|Metallmarkt|s\.r\.o\.)(\b|$)[^|]*$/, "").trim() : n);
   const seen = new Set();
-  const res = [];
+  const list = [];
   for (const o of offers) {
-    const k = `${o.name}|${o.price}|${o.currency}`;
+    const name = clean(o.name) || title;
+    const k = `${name}|${o.price}|${o.currency}`;
     if (seen.has(k)) continue;
     seen.add(k);
-    res.push({ ...o, name: o.name || title, vat: o.vat ?? vat ?? "unknown", unit: o.unit ?? unitNear(text, o.price) ?? "unknown", currency: o.currency ?? null });
+    list.push({ ...o, name });
   }
-  return { offers: res.slice(0, 20), loginOrRequest: false };
+  // Varianten ohne unterscheidbaren Namen → ein "ab"-Preis (niedrigster), statt vieler gleich benannter Karten
+  const byName = new Map();
+  for (const o of list) byName.set(o.name, [...(byName.get(o.name) ?? []), o]);
+  const res = [];
+  for (const [, group] of byName) {
+    const pick = group.length > 1 ? { ...group.reduce((a, b) => (Number(b.price) < Number(a.price) ? b : a)), priceFrom: true, variants: group.length } : group[0];
+    const currency = pick.currency ?? currencyNear(text, pick.price);
+    res.push({ ...pick, vat: pick.vat ?? vat ?? "unknown", unit: pick.unit ?? unitNear(text, pick.price) ?? "unknown", currency });
+  }
+  return { offers: res.slice(0, 25), loginOrRequest: false };
+}
+
+function deFormat(price) {
+  const [a, b = ""] = price.split(".");
+  return `${Number(a).toLocaleString("de-DE")}${b ? "," + b.padEnd(2, "0") : ""}`;
+}
+
+/** Währung nur, wenn direkt am Preis ein Währungszeichen steht. */
+export function currencyNear(text, price) {
+  for (const p of [deFormat(price), deFormat(price).replace(/\./g, ""), price]) {
+    const re = new RegExp(`${p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*(€|EUR|Kč|CZK)|(€|EUR)\\s*${p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "i");
+    const m = re.exec(text);
+    if (m) return /kč|czk/i.test(m[0]) ? "CZK" : "EUR";
+  }
+  return null;
 }
 
 /** <loc>-Einträge einer Sitemap (oder eines Sitemap-Index). */
