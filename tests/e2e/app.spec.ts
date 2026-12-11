@@ -248,7 +248,10 @@ test("Shop-Preise: Suche, Filter, Einheit/MwSt. ehrlich, Bestellen beim Händler
   await page.route("**/prices/latest.json", (r) => r.fulfill({ status: 200, contentType: "application/json", body: fixture }));
   await page.goto("/preise");
   await expect(page.getByRole("heading", { name: "Shop-Preise" })).toBeVisible();
-  await expect(page.getByTestId("price-card")).toHaveCount(3);
+  await expect(page.getByTestId("price-card")).toHaveCount(4);
+  // Gleicher Artikel (Rund Ø40, €/kg netto) bei zwei Shops → günstigster markiert
+  await expect(page.getByTestId("price-best")).toHaveCount(1);
+  await expect(page.getByTestId("price-card").filter({ has: page.getByTestId("price-best") })).toContainText("2,90");
   // Unbekannte Einheit/MwSt. bleiben sichtbar unbekannt
   const flat = page.getByTestId("price-card").filter({ hasText: "Flachstahl" });
   await expect(flat).toContainText("Einheit ?");
@@ -259,8 +262,7 @@ test("Shop-Preise: Suche, Filter, Einheit/MwSt. ehrlich, Bestellen beim Händler
   await expect(order).toHaveAttribute("rel", /noopener/);
   // Suche mit Materialangabe
   await page.getByTestId("prices-search").fill("rund 40 S235");
-  await expect(page.getByTestId("price-card")).toHaveCount(1);
-  await expect(page.getByTestId("price-card")).toContainText("Ø40");
+  await expect(page.getByTestId("price-card")).toHaveCount(2);
   await page.getByTestId("prices-search").fill("");
   // Werkstoff-Filter
   await page.getByRole("button", { name: "Aluminium" }).click();
@@ -270,6 +272,7 @@ test("Shop-Preise: Suche, Filter, Einheit/MwSt. ehrlich, Bestellen beim Händler
   await page.getByRole("button", { name: "Karte" }).click();
   await expect(page.getByRole("region", { name: "Karte: Shops mit Preisen" })).toBeVisible();
   await expect(page.locator(".mp-pin-pill").first()).toContainText("3");
+  await page.getByRole("button", { name: "Liste" }).click();
   // Quellen
   await page.getByTestId("prices-sources").locator("summary").click();
   await expect(page.getByTestId("prices-sources")).toContainText("robots.txt");

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import {
   Search, Clock, ExternalLink, Map as MapIcon, LayoutGrid, LocateFixed, MapPin, CheckCircle2, Ban, Hand, Info, X,
-  ArrowUpDown, Store, RefreshCw, SearchX,
+  ArrowUpDown, Store, RefreshCw, SearchX, Trophy,
 } from "lucide-react";
 import { asset } from "../paths";
 import { AssetIcon, Badge, cx } from "../ui";
@@ -171,6 +171,21 @@ export function PricesView() {
     return Number(a.price) - Number(b.price);
   });
 
+  // Bestpreis: nur bei gleicher Form, gleichem Hauptmaß, bekannter gleicher Einheit, Währung und MwSt.-Basis und ≥ 2 Shops
+  const best = new Set<string>();
+  {
+    const groups = new Map<string, ClassifiedOffer[]>();
+    for (const o of filtered) {
+      if (o.mainMm === null || o.unit === "unknown" || o.vat === "unknown" || o.shape === "OTHER" || o.priceFrom) continue;
+      const k = `${o.shape}|${o.mainMm}|${o.unit}|${o.currency}|${o.vat}`;
+      groups.set(k, [...(groups.get(k) ?? []), o]);
+    }
+    for (const g of groups.values()) {
+      if (new Set(g.map((o) => o.shopId)).size < 2) continue;
+      best.add(g.reduce((a, b) => (Number(b.price) < Number(a.price) ? b : a)).id);
+    }
+  }
+
   const shopsWithHits = new Map<string, number>();
   for (const o of base) shopsWithHits.set(o.shopId, (shopsWithHits.get(o.shopId) ?? 0) + 1);
   const mapPoints: MapPoint[] = [...places.entries()].map(([id, p]) => {
@@ -336,7 +351,8 @@ export function PricesView() {
         {sorted.slice(0, limit).map((o) => {
           const d = dist(o.shopId);
           return (
-            <li key={o.id} className="flex flex-col gap-2 rounded-xl bg-white p-4 shadow-sm ring-1 ring-line" data-testid="price-card">
+            <li key={o.id} className={cx("relative flex flex-col gap-2 rounded-xl bg-white p-4 shadow-sm ring-1", best.has(o.id) ? "ring-2 ring-ok" : "ring-line")} data-testid="price-card">
+              {best.has(o.id) && <span className="absolute -top-2.5 left-3 inline-flex items-center gap-1 rounded-full bg-ok px-2 py-0.5 text-[11px] font-bold text-white" data-testid="price-best"><Trophy size={12} aria-hidden /> Günstigster</span>}
               <div className="flex items-center gap-2 text-xs">
                 <button type="button" onClick={() => setShop(o.shopId)} className="inline-flex min-w-0 items-center gap-1 rounded-full bg-paper px-2 py-0.5 font-semibold text-graphite hover:bg-petrol/10" title="Nur diesen Shop">
                   <Store size={13} aria-hidden /> <span className="truncate">{shopName.get(o.shopId) ?? o.shopId}</span>
@@ -356,6 +372,7 @@ export function PricesView() {
                   <span className="mt-1 block">
                     <Badge tone={o.vat === "unknown" ? "warn" : "neutral"}>{VAT_LABEL[o.vat]}</Badge>
                     {o.currency && o.currency !== "EUR" && <Badge tone="warn" className="ml-1">{o.currency}</Badge>}
+                    {o.variants && <Badge tone="info" className="ml-1" title="Mehrere Maße/Längen – Preis ist der niedrigste">{o.variants} Varianten</Badge>}
                   </span>
                 </p>
                 <a href={o.url} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-petrol px-4 py-2.5 text-sm font-semibold text-white hover:bg-petrol-dark" data-testid="price-order">

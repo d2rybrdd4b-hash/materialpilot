@@ -17,6 +17,8 @@ export const ShopOfferSchema = z.object({
   vat: z.enum(["net", "gross", "unknown"]),
   unit: z.enum(["kg", "m", "piece", "cm", "t", "m2", "unknown"]),
   priceFrom: z.boolean().optional(),
+  /** Anzahl Varianten (Maße/Längen) hinter einem "ab"-Preis */
+  variants: z.number().int().positive().optional(),
   method: z.string(),
   fetchedAt: z.string(),
 });
@@ -121,12 +123,35 @@ const SHAPE_WORDS: Array<[OfferShape, RegExp]> = [
   ["ROUND", /rund|round|ronde|welle|kruh|Ø|ø|\bd\s?\d/i],
 ];
 
+/** Shop-Artikelnamen (DE/EN/CZ) in die Schreibweise bringen, die der Anfrage-Parser versteht. */
+export function normalizeOfferName(n: string): string {
+  return n
+    .replace(/(\d)\s*[xX×]\s*(?=\d)/g, "$1x")
+    .replace(/\bMM\b/g, "mm")
+    .replace(/\b(diameter|dia\.?|průměr|Durchmesser)\s*/gi, "Ø")
+    .replace(/\b(round\s+(bar|steel)|tyč\s+kruhová)\b/gi, "rund")
+    .replace(/\bflat\s+bar\b/gi, "flach")
+    .replace(/\bsquare\s+bar\b/gi, "vierkant")
+    .replace(/\bhexagon(al)?\s+bar\b/gi, "sechskant")
+    .replace(/\b(sheet\s+metal\s+blank|sheet\s+metal|plate)\b/gi, "Platte")
+    .replace(/\bthickness\b/gi, "");
+}
+
 export function classifyOffer(o: ShopOffer): ClassifiedOffer {
-  const text = `${o.name ?? ""} ${decodeURIComponent(new URL(o.url).pathname).replace(/[-_/]/g, " ")}`;
-  const parsed = parseLine(o.name ?? "", o.id);
+  const name = normalizeOfferName(o.name ?? "");
+  let path = "";
+  try {
+    path = decodeURIComponent(new URL(o.url).pathname).replace(/[-_/]/g, " ");
+  } catch {
+    /* ungültige URL: nur Name verwenden */
+  }
+  const text = `${name} ${path}`;
+  const parsed = name ? parseLine(name, o.id) : null;
   const group: OfferGroup = (GROUP_WORDS.find(([, re]) => re.test(text))?.[0] ?? parsed?.group ?? "OTHER") as OfferGroup;
-  const shape: OfferShape = (parsed?.shape ?? SHAPE_WORDS.find(([, re]) => re.test(text))?.[0] ?? "OTHER") as OfferShape;
-  const dims = parsed?.dims ?? {};
+  // Schlüsselwort im Namen (z. B. "Quadratrohr") hat Vorrang; Maße nur übernehmen, wenn der Parser dieselbe Form erkannt hat
+  const kw = SHAPE_WORDS.find(([, re]) => re.test(name))?.[0] ?? null;
+  const shape: OfferShape = (kw ?? parsed?.shape ?? SHAPE_WORDS.find(([, re]) => re.test(path))?.[0] ?? "OTHER") as OfferShape;
+  const dims: Dims = parsed?.shape === shape ? parsed.dims : {};
   const mainMm = dims.d ?? dims.a ?? dims.sw ?? dims.b ?? dims.t ?? null;
   return { ...o, group, shape, dims, gradeId: parsed?.gradeId ?? null, mainMm: typeof mainMm === "number" ? mainMm : null };
 }

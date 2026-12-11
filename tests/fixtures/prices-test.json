@@ -4,13 +4,106 @@
  "note": "TESTDATEN für automatisierte Tests – keine echten Preise.",
  "userAgent": "test",
  "shops": [
-  { "id": "jabimetal", "name": "Jabimetal", "base": "https://www.jabimetal.at", "auto": true, "reason": "Test", "checkedAt": "2026-12-11T12:00:00.000Z", "state": "ok", "robots": 200, "pagesFetched": 3, "productsWithPrice": 2, "stoppedBy": null,
-    "location": { "street": "Teststraße 1", "zip": "1010", "city": "Teststadt", "country": "AT", "lat": 48.2, "lon": 16.37, "precision": "city", "sourceUrl": "https://example.org/impressum", "geocoder": "test", "checkedAt": "2026-12-11T12:00:00.000Z" } },
-  { "id": "ehg", "name": "EHG Stahlzentrum", "base": "https://shop.ehg-stahl.com", "auto": false, "reason": "Test", "checkedAt": "2026-12-11T12:00:00.000Z", "state": "manual", "robots": null, "pagesFetched": 0, "productsWithPrice": 0, "stoppedBy": null }
+  {
+   "id": "jabimetal",
+   "name": "Jabimetal",
+   "base": "https://www.jabimetal.at",
+   "auto": true,
+   "reason": "Test",
+   "checkedAt": "2026-12-11T12:00:00.000Z",
+   "state": "ok",
+   "robots": 200,
+   "pagesFetched": 3,
+   "productsWithPrice": 2,
+   "stoppedBy": null,
+   "location": {
+    "street": "Teststraße 1",
+    "zip": "1010",
+    "city": "Teststadt",
+    "country": "AT",
+    "lat": 48.2,
+    "lon": 16.37,
+    "precision": "city",
+    "sourceUrl": "https://example.org/impressum",
+    "geocoder": "test",
+    "checkedAt": "2026-12-11T12:00:00.000Z"
+   }
+  },
+  {
+   "id": "ehg",
+   "name": "EHG Stahlzentrum",
+   "base": "https://shop.ehg-stahl.com",
+   "auto": false,
+   "reason": "Test",
+   "checkedAt": "2026-12-11T12:00:00.000Z",
+   "state": "manual",
+   "robots": null,
+   "pagesFetched": 0,
+   "productsWithPrice": 0,
+   "stoppedBy": null
+  },
+  {
+   "id": "dobrosteel",
+   "name": "Dobrosteel",
+   "base": "https://www.dobrosteel.eu",
+   "auto": true,
+   "reason": "Test",
+   "checkedAt": "2026-12-11T12:00:00.000Z",
+   "state": "ok",
+   "robots": 200,
+   "pagesFetched": 1,
+   "productsWithPrice": 1,
+   "stoppedBy": null
+  }
  ],
  "offers": [
-  { "id": "t1", "shopId": "jabimetal", "url": "https://example.org/rundstahl-40", "name": "TEST Rundstahl S235JR Ø40 mm", "price": "3.10", "currency": "EUR", "vat": "net", "unit": "kg", "method": "json-ld", "fetchedAt": "2026-12-11T12:00:00.000Z" },
-  { "id": "t2", "shopId": "jabimetal", "url": "https://example.org/flach-50x10", "name": "TEST Flachstahl 50x10 S235", "price": "7.08", "currency": "EUR", "vat": "unknown", "unit": "unknown", "method": "json-ld", "fetchedAt": "2026-12-11T12:00:00.000Z" },
-  { "id": "t3", "shopId": "jabimetal", "url": "https://example.org/alu-rund-30", "name": "TEST Aluminium Rundstange AW-6082 Ø30", "price": "12.5", "currency": "EUR", "vat": "gross", "unit": "m", "method": "json-ld", "fetchedAt": "2026-12-11T12:00:00.000Z" }
+  {
+   "id": "t1",
+   "shopId": "jabimetal",
+   "url": "https://example.org/rundstahl-40",
+   "name": "TEST Rundstahl S235JR Ø40 mm",
+   "price": "3.10",
+   "currency": "EUR",
+   "vat": "net",
+   "unit": "kg",
+   "method": "json-ld",
+   "fetchedAt": "2026-12-11T12:00:00.000Z"
+  },
+  {
+   "id": "t2",
+   "shopId": "jabimetal",
+   "url": "https://example.org/flach-50x10",
+   "name": "TEST Flachstahl 50x10 S235",
+   "price": "7.08",
+   "currency": "EUR",
+   "vat": "unknown",
+   "unit": "unknown",
+   "method": "json-ld",
+   "fetchedAt": "2026-12-11T12:00:00.000Z"
+  },
+  {
+   "id": "t3",
+   "shopId": "jabimetal",
+   "url": "https://example.org/alu-rund-30",
+   "name": "TEST Aluminium Rundstange AW-6082 Ø30",
+   "price": "12.5",
+   "currency": "EUR",
+   "vat": "gross",
+   "unit": "m",
+   "method": "json-ld",
+   "fetchedAt": "2026-12-11T12:00:00.000Z"
+  },
+  {
+   "id": "t4",
+   "shopId": "dobrosteel",
+   "url": "https://example.org/rund-40-b",
+   "name": "TEST Round bar S235JR diameter 40 mm",
+   "price": "2.90",
+   "currency": "EUR",
+   "vat": "net",
+   "unit": "kg",
+   "method": "json-ld",
+   "fetchedAt": "2026-12-11T12:00:00.000Z"
+  }
  ]
 }

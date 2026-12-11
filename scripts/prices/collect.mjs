@@ -207,6 +207,7 @@ async function runShop(shop, previous, prevStatus) {
         vat: o.vat,
         unit: o.unit,
         priceFrom: o.priceFrom,
+        variants: o.variants,
         method: o.method,
         fetchedAt: now(),
       }),
