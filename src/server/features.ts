@@ -1,4 +1,4 @@
-import "server-only";
+import "@/server/server-guard";
 
 /**
  * Feature-Flags. Pro ist im MVP nur vorbereitet: keine Logins, keine Abrechnung, keine Paywall.

@@ -1,7 +1,6 @@
-import "server-only";
-import { randomUUID } from "node:crypto";
+import "@/server/server-guard";
 import { and, desc, eq } from "drizzle-orm";
-import { db } from "./db/client";
+import { db } from "@/server/db/client";
 import * as t from "./db/tables";
 import { SupplierSchema, type Supplier } from "@/domain/supplier";
 import { GeoLocationSchema, type GeoLocation } from "@/domain/geo";
@@ -54,7 +53,7 @@ export function setSupplierLocation(id: string, loc: GeoLocation | null): Suppli
 export function createCustomSupplier(input: { name: string; country: string; url: string | null }): Supplier {
   const slug = input.name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "lieferant";
   let id = `custom-${slug}`;
-  if (getSupplier(id)) id = `${id}-${randomUUID().slice(0, 6)}`;
+  if (getSupplier(id)) id = `${id}-${crypto.randomUUID().slice(0, 6)}`;
   const s = SupplierSchema.parse({
     id, name: input.name, country: input.country, url: input.url, type: "CUSTOM", groups: [],
     adapterStatus: "MANUAL_ONLY", approvalStatus: "NOT_APPLICABLE", notes: "Vom Nutzer angelegt – nur manuelle Angebote.",
@@ -86,7 +85,7 @@ export function getRequest(id: string): DemandRequest | null {
 }
 
 export function createRequest(input: RequestInput): DemandRequest {
-  const id = randomUUID();
+  const id = crypto.randomUUID();
   const ts = now();
   db().insert(t.requests).values({ id, name: input.name, dataMode: input.dataMode, delivery: input.delivery, lines: input.lines, createdAt: ts, updatedAt: ts }).run();
   return getRequest(id)!;
@@ -160,7 +159,7 @@ export function upsertQuote(requestId: string, q: SupplierQuote): SupplierQuote 
 
 // ---------- Suchläufe ----------
 export function createRun(requestId: string, mode: string): { id: string; startedAt: string } {
-  const id = `run-${randomUUID().slice(0, 8)}`;
+  const id = `run-${crypto.randomUUID().slice(0, 8)}`;
   const startedAt = now();
   db().insert(t.searchRuns).values({ id, requestId, mode, status: "RUNNING", startedAt, results: [] }).run();
   return { id, startedAt };

@@ -24,6 +24,7 @@ import { PerPositionView, TableView } from "./views";
 import { AddSupplierDialog, CsvOfferDialog } from "./extra-dialogs";
 import { RadarView } from "../radar/radar-view";
 import type { GeoLocation } from "@/domain/geo";
+import { compareHref } from "../paths";
 
 interface RunState {
   runId: string | null;
@@ -120,7 +121,7 @@ export function CompareView(props: {
     if (props.autoStart && !started.current && mode === "DEMO" && !props.runs.DEMO) {
       started.current = true;
       startRun("DEMO");
-      router.replace(`/vergleiche/${request.id}`, { scroll: false });
+      router.replace(compareHref(request.id), { scroll: false });
     }
   }, [props.autoStart, props.runs.DEMO, mode, startRun, router, request.id]);
 

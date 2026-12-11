@@ -1,4 +1,4 @@
-import "server-only";
+import "@/server/server-guard";
 import { openDb, type Db } from "./open";
 
 declare global {

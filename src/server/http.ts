@@ -1,5 +1,4 @@
-import "server-only";
-import { NextResponse } from "next/server";
+import "@/server/server-guard";
 import { ZodError } from "zod";
 
 /** Einfaches In-Memory-Rate-Limit je Client und Bereich (lokaler Einzelbetrieb). */
@@ -21,7 +20,7 @@ export function rateLimit(req: Request, scope: string, perMinute: number): boole
 }
 
 export function json(data: unknown, status = 200) {
-  return NextResponse.json(data, { status, headers: { "Cache-Control": "no-store" } });
+  return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
 }
 
 export function error(message: string, status = 400, details?: unknown) {

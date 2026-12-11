@@ -14,6 +14,18 @@ export function SettingsForm({ initial, flags, stats }: { initial: Settings; fla
   const [msg, setMsg] = useState<string | null>(null);
   const [confirmText, setConfirmText] = useState("");
 
+  /** Download per fetch → Blob: funktioniert in Server- und Browser-Version gleich. */
+  async function exportData() {
+    const res = await fetch("/api/data");
+    if (!res.ok) return setMsg("Export fehlgeschlagen.");
+    const url = URL.createObjectURL(await res.blob());
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `materialpilot-export-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   async function save() {
     const res = await fetch("/api/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(s) });
     setMsg(res.ok ? "Einstellungen gespeichert." : "Speichern fehlgeschlagen – bitte Eingaben prüfen.");
@@ -80,9 +92,9 @@ export function SettingsForm({ initial, flags, stats }: { initial: Settings; fla
         <p className="text-sm text-muted">
           Gespeichert: {stats.requests} Anfrage(n), {stats.observations} Preisbeobachtung(en). Alles liegt in der lokalen SQLite-Datei; hochgeladene Fotos/PDFs verlassen den Browser nicht. Keine Konten, keine Tracker.
         </p>
-        <a href="/api/data" className="inline-flex min-h-10 items-center gap-2 rounded-md border border-line bg-white px-3.5 text-sm font-medium hover:border-petrol">
+        <Button variant="secondary" onClick={exportData} className="self-start">
           <Download size={15} aria-hidden /> Alle Daten exportieren (JSON)
-        </a>
+        </Button>
         <div className="space-y-2 rounded-md border border-err/30 bg-err-soft p-3">
           <p className="text-sm font-medium text-err">Alle Nutzerdaten löschen (Anfragen, Angebote, Beobachtungen, eigene Lieferanten, Einstellungen)</p>
           <Field label="Zur Bestätigung LÖSCHEN eingeben" htmlFor="wipe">

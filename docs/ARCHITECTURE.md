@@ -58,14 +58,30 @@ Alle Beträge sind `Decimal` (decimal.js, 40 Stellen); Speicherung als Dezimal-S
   Lieferung an den Lieferort) und **Abholung** (= Material + Verpackung + Zuschläge + Mindermengenzuschlag, ohne Fracht,
   nur bei `pickup = CONFIRMED`). Unvollständiges wird nur als Untergrenze „≥“ gezeigt.
 - Standorte: Lieferort in `Delivery.location` (Anfrage bzw. Einstellungen; PLZ-/Länderwechsel verwirft ihn);
-  Händler: Registry (`Supplier.location`, nur fiktive Demo-Standorte) + Tabelle `supplier_locations` (vom Nutzer, hat
+  Händler: Registry (`Supplier.sites` = recherchierte Standorte mit Quelle, Radar nimmt den nächstgelegenen; `Supplier.location` nur für fiktive Demo-Standorte) + Tabelle `supplier_locations` (vom Nutzer, hat
   Vorrang, wird von der Registry-Synchronisierung nicht überschrieben). API: `PUT/DELETE /api/suppliers/[id]/location`.
 - UI: `components/radar/radar-view.tsx` (SVG, tastaturbedienbar, Abtastanimation nur ohne „reduzierte Bewegung“),
   `location-dialog.tsx` (Browser-Standort über `Permissions-Policy: geolocation=(self)`).
 
+## Browser-Version (statisch, `MP_STATIC=1`)
+
+- `next.config.ts` setzt bei `MP_STATIC=1`: `output: "export"`, `pageExtensions: ["static.tsx"]` (damit entfallen
+  `route.ts` und `proxy.ts`), `basePath` aus `MP_BASE_PATH` und `trailingSlash`. Dazu kommen Turbopack-Aliase:
+  `@/server/db/client` → `src/static/db-client.ts` (sql.js), `@/server/net/safe-fetch` → Stub ohne Netzabruf,
+  `@/server/server-guard` → leer.
+- `src/static/static-runtime.tsx` lädt SQLite-WASM und die gespeicherte Datenbank aus IndexedDB. Es führt dieselbe
+  Migration und Registry-Synchronisierung aus, legt beim ersten Start die Demo-Vergleiche an (`server/seed.ts`) und
+  installiert `api-router.ts`: `fetch("/api/…")` wird an **dieselben Route-Handler** geleitet. Validierung, Preislogik
+  und Demo-Suchlauf sind damit identisch. Nach schreibenden Aufrufen wird die Datenbank nach IndexedDB gesichert.
+- Seiten: `*.static.tsx` rendern dieselben Komponenten wie die Server-Seiten (`components/pages/*`). `/vergleiche/[id]`
+  wird zu `/vergleiche/ansicht?id=` (`components/paths.ts → compareHref`), Bild- und Iconpfade laufen über `asset()`.
+- CSP als Meta-Tag (`'wasm-unsafe-eval'` nur für SQLite-WASM). Tests: `tests/e2e-static`.
+
 ## Betrieb
 
 - `src/proxy.ts`: optionaler Basic-Auth-Schutz (`APP_PASSWORD`), ausgenommen `/api/health`.
+- Kostenlos: GitHub Pages (`.github/workflows/pages.yml`, nur manuell oder mit `PAGES_AUTO_DEPLOY`), Cloudflare
+  Pages/Netlify (Browser-Version) oder Codespaces (`.devcontainer/`, volle Version). Siehe `docs/KOSTENLOS_BETREIBEN.md`.
 - `Dockerfile` (zweistufig, `npm ci --ignore-scripts`, da better-sqlite3 vorkompilierte Treiber mitbringt),
   `render.yaml` als Hoster-Vorlage. Die Datenbank wird beim ersten Zugriff angelegt und migriert.
 

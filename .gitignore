@@ -17,3 +17,6 @@ playwright-report/
 test-results/
 coverage/
 .DS_Store
+
+# Browser-Version (scripts/build-static.sh)
+public/sqljs/

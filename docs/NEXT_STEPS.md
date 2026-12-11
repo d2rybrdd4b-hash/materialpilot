@@ -22,7 +22,9 @@ Ehrliche Liste, priorisiert. „Blocker“ = ohne Klärung nicht sinnvoll umsetz
 | robots.txt | **keine automatische Prüfung** (derzeit irrelevant, da kein Abruf stattfindet) | vor dem ersten freigegebenen Adapter robots.txt-Prüfung + Crawl-Delay in safeFetch/Runner |
 | Lieferradar: PLZ → Koordinaten | Standort per Browser, Koordinaten oder Kartenlink; **keine PLZ-Suche** (kein frei lizenzierter Datensatz in der Entwicklungsumgebung erreichbar) | Offline-PLZ-Datensatz mit geklärter Lizenz (z. B. GeoNames, CC BY 4.0) einbinden |
 | Lieferradar: Entfernung | Luftlinie; Fracht nach Entfernung wird **nicht** geschätzt | Straßenentfernung (z. B. eigener OSRM-Server) und Frachttarife je Händler/Zone – nur mit Quelle |
-| Hosting | Dockerfile, `render.yaml`, Basic-Auth, Healthcheck vorhanden; **nicht deployt** (kein Hoster-Konto) | Hoster wählen, `APP_PASSWORD` setzen, persistenten Datenträger einbinden; Backups der SQLite-Datei |
+| Hosting | Kostenlos vorbereitet: Browser-Version für GitHub Pages/Cloudflare Pages (Workflow, lokal getestet), Codespaces-Konfiguration; dazu Dockerfile, `render.yaml`, Basic-Auth. **Noch nichts veröffentlicht** (Repository fehlt, Freigabe nötig) | siehe `docs/KOSTENLOS_BETREIBEN.md` |
+| Browser-Version | Daten nur im jeweiligen Browser, kein Abgleich zwischen Geräten; keine Händlerabfragen | Import der JSON-Exportdatei (bisher nur Export); optional Abgleich über eine Datei |
+| Recherchierte Händler | 11 Firmen mit Quellen; Adressen aus Suchergebnissen, Händlerseiten nicht direkt abrufbar; thyssenkrupp-Schulte-Niederlassungen nur als Orte | Standortlisten der Händler direkt prüfen, Koordinaten genau eintragen, weitere regionale Händler (Allgäu/Schwaben) ergänzen |
 | Lieferzeiten/Bestand | nur aus eigenen Angaben, nie erfunden | bei Adaptern nur übernehmen, wenn die Quelle sie liefert |
 | Fremdwährung | nur mit manuell eingegebenem Kurs + Quelle | optional EZB-Referenzkurse mit Datum (amtliche Quelle) |
 | Anfrage-E-Mail an Händler | nicht vorhanden | Export „Anfrage als Text/PDF“ je Händler, Versand durch Nutzer |

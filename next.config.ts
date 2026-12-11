@@ -18,7 +18,17 @@ const csp = [
   "frame-ancestors 'none'",
 ].join("; ");
 
-const nextConfig: NextConfig = {
+/**
+ * MP_STATIC=1 → Browser-Version für kostenloses statisches Hosting (GitHub Pages, Cloudflare Pages, Netlify):
+ * - nur *.static.tsx-Dateien sind Seiten/Layouts (route.ts und proxy.ts entfallen),
+ * - API-Handler laufen im Browser, Datenbank = SQLite-WASM in IndexedDB,
+ * - MP_BASE_PATH z. B. "/materialpilot" für https://<name>.github.io/materialpilot/.
+ */
+const isStatic = process.env.MP_STATIC === "1";
+const basePath = process.env.MP_BASE_PATH ?? "";
+if (basePath && !/^\/[A-Za-z0-9._-]+$/.test(basePath)) throw new Error(`MP_BASE_PATH ungültig: ${basePath}`);
+
+const serverConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   serverExternalPackages: ["better-sqlite3"],
@@ -38,4 +48,22 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const staticConfig: NextConfig = {
+  reactStrictMode: true,
+  output: "export",
+  distDir: "out",
+  trailingSlash: true,
+  basePath: basePath || undefined,
+  images: { unoptimized: true },
+  pageExtensions: ["static.tsx"],
+  env: { NEXT_PUBLIC_STATIC: "1", NEXT_PUBLIC_BASE_PATH: basePath },
+  turbopack: {
+    resolveAlias: {
+      "@/server/server-guard": "./src/static/empty.ts",
+      "@/server/db/client": "./src/static/db-client.ts",
+      "@/server/net/safe-fetch": "./src/static/safe-fetch.ts",
+    },
+  },
+};
+
+export default isStatic ? staticConfig : serverConfig;

@@ -1,0 +1,17 @@
+{
+  // GitHub Codespaces: volle Server-Version (SQLite-Datei, API, Lieferradar) – auch aus einem PRIVATEN Repository.
+  // Kostenlos im monatlichen Codespaces-Kontingent deines GitHub-Kontos; 2-Kern-Maschine wählen und Codespace nach Gebrauch stoppen.
+  "name": "MaterialPilot",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "hostRequirements": { "cpus": 2 },
+  "postCreateCommand": "npm ci && npm run db:setup && npm run seed:demo",
+  "postAttachCommand": { "app": "npm run dev" },
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "MaterialPilot", "onAutoForward": "openBrowser" }
+  },
+  "containerEnv": { "NEXT_TELEMETRY_DISABLED": "1" },
+  "customizations": {
+    "codespaces": { "openFiles": ["docs/KOSTENLOS_BETREIBEN.md"] }
+  }
+}

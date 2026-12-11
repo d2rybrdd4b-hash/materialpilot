@@ -1,6 +1,6 @@
 # Lieferanten und Datenquellen
 
-**Prüfdatum: 11.12.2026.** Stammdaten in `src/server/suppliers-registry.ts` (29 Einträge: 23 reale, 6 Demo).
+**Prüfdatum: 11.12.2026.** Stammdaten in `src/server/suppliers-registry.ts` (39 Einträge: 33 reale, 6 Demo).
 
 ## Zusammenfassung
 
@@ -9,7 +9,7 @@
 | Funktionierende **echte** Adapter (automatischer Preisabruf) | **0** | Keiner freigegeben, `APPROVED_SOURCES = {}` |
 | Referenz (EHG) | 1 | Immer sichtbar, Preise **manuell** (eigene Angebote/CSV) |
 | Adapter vorbereitet, nicht freigegeben | 3 | Jabimetal, Dobrosteel, Metallstore – Anbindung technisch skizziert, deaktiviert |
-| Nicht integriert | 19 | Nur Stammdaten + Shop-Link; Preise ausschließlich manuell |
+| Nicht integriert / nur manuell | 29 | Nur Stammdaten + Link; Preise ausschließlich manuell. Davon 11 per Websuche recherchiert (Standorte + Quellen, siehe unten), 4 davon Hersteller |
 | Demo-Händler (fiktiv) | 6 | Synthetische Werte, eindeutig gekennzeichnet |
 
 **Was tatsächlich funktioniert:** Demo-Adapter (synthetisch) und manuelle Angebote je Händler (Eingabe oder CSV) –
@@ -41,17 +41,52 @@ für alle realen Händler inklusive selbst angelegter.
 
 Metall-Express (DE), Nagler/normalien.de (DE), MARKS (DE), IBL (DE), Gemmel Metalle (DE), FixMetall (Land ungeprüft),
 Metall-Fachhandel (DE), ProKilo (DE), Stahl-Shop24 (DE), Wilms Metall (DE), Ferona (CZ), CB Ocel (CZ),
-Günther + Schramm (DE), Kicherer (DE), SRS (DE), Kloeckner (DE), MK Strangguss (DE), HAVO Strangguss (DE).
+Günther + Schramm (DE), Kicherer (DE), SRS (DE), MK Strangguss (DE), HAVO Strangguss (DE).
 
 Für alle gilt: Quelle/Zugang, Preisbasis, Versand und Rechte **nicht geprüft**; Prüfdatum 11.12.2026 (nur Aufnahme in
 die Registry, kein Abruf). Länderangaben aus dem Briefing, wo unsicher als „Land ungeprüft“ markiert.
 
+## Recherchierte Händler und Hersteller (Websuche 11.12.2026)
+
+Methode: Websuche nach Firmen-, Standort- und Lieferangaben. Die Händlerseiten selbst ließen sich in der
+Entwicklungsumgebung nicht abrufen, deshalb stammen die Angaben aus Suchergebnissen: Firmen-PDFs, Zertifikate,
+Pressemitteilungen, Branchenverzeichnisse. Jede Adresse hat im Code eine Quelle (`sites[].sourceUrl`) und ein
+Datum. **Keine Preise, Lieferzeiten oder Bestände.** Die Koordinaten sind die ungefähre **Ortsmitte**, nicht die
+geokodierte Hausnummer.
+
+**Händler oder Hersteller:** Stahlwerke (thyssenkrupp Steel, voestalpine, Salzgitter, Lech-Stahlwerke, GMH) verkaufen
+in Werksmengen. Einzelstangen und Zuschnitte gibt es über den Lagerhandel, oft eine Konzerntochter. Die App führt
+Werke deshalb als „Hersteller (Werk)“.
+
+| Eintrag | Art | Standorte (Adresse laut Quelle) | Liefer-/Versandangabe | Quellen |
+| --- | --- | --- | --- | --- |
+| EHG Stahlzentrum (Referenz) | Lagerhändler | Dornbirn, Wallenmahd 54 · Baienfurt, Eisenbahnstraße 6 · Aichach, Joseph-von-Fraunhoferstraße 6 · Heubach, Benzstraße 13 · Bad Oeynhausen, Mindener Straße 14 | eigener Fuhrpark Süddeutschland, Spedition Norddeutschland | [Logistik](https://www.ehg-stahl.com/en/services/logistics), [Leistungsübersicht](https://www.ehg-stahl.com/files/EHG-Leistungsuebersicht_D.pdf), [Gruppe](https://www.ehg-stahl.com/files/EHG-Folder-Gruppe_D.pdf), [Aichach](https://www.ehg-stahl.com/en/news/ehg-group-establishes-new-location-in-bavaria) |
+| Kloeckner Metals Germany | Lagerhändler, Online-Shop | Nürnberg, Mülheimer Straße 1-9 · Regensburg, Auweg 40 · Würzburg, Winterhäuser Straße 106 | Niederlassungsnetz; Konditionen je Angebot | [ISO 45001](https://kloeckner.de/dam/kcd/nachhaltigkeit/Zertifikat_ISO_45001_2018_deutsch.pdf), [ISO 50001](https://a.storyblok.com/f/333230/x/54c881fd53/zertifikat_iso_50001_2018_deutsch.pdf), [Shop](https://shop.kloeckner.de/) |
+| thyssenkrupp Schulte | Lagerhändler (Werkstoffhandel thyssenkrupp) | Essen (Sitz); Stuttgart, Ulm, Augsburg **nur Orte aus Stellenanzeigen, Adressen ungeprüft** | rund 40 Niederlassungen (Unternehmensangabe) | [Pressemitteilung](https://www.thyssenkrupp-materials-services.com/en/newsroom/press-releases/thyssenkrupp-creates-further-synergies-and-reorganizes-its-materials-services-operations-in-germany--319.html), [Stellen Stuttgart](https://www.stepstone.de/cmp/de/thyssenkrupp-schulte-gmbh-19979/jobs/in-stuttgart) |
+| Salzgitter Mannesmann Stahlhandel | Lagerhändler (Salzgitter AG) | Mülheim an der Ruhr, Wiesenstraße 36 | – | [Salzgitter Handel](https://www.salzgitter-ag.com/en/company/business-units/trading.html) |
+| BÖHLER – voestalpine HPM Deutschland | Edelstahl-/Werkzeugstahlhandel | Düsseldorf, Hansaallee 321 | – (Webshop-Link auf internationaler Seite) | [Messe-Eintrag](https://messe-intec.de/exhibitors-products/exhibitor/intec/boehler-voestalpine-high-performance-metals-deutschland-gmbh/427756), [voestalpine HPM](https://voestalpine.com/highperformancemetals/international/en) |
+| Batzer Stahl- u. Metallhandel | regionaler Händler | Gräfelfing, Seeholzenstraße 1 | Großraum München (Eigenangabe) | [Branchenbuch](https://www.in-muenchen.de/branchenbuch/stahl-stahlhandel) |
+| Eisen Braun | Schrott-/Metallgroßhandel, **Stahlsortiment unbestätigt** | Memmingen, Alpenstraße 15 | regionaler Lieferservice (Verzeichnis) | [11880](https://www.11880.com/suche/eisen/memmingen) |
+| stürmsfs | Stahlhandel/Service-Center | Klaus (Vorarlberg), Treietstraße 4 | Kunden in Vorarlberg, Tirol, Süddeutschland, Schweiz | [Herold](https://www.herold.at/gelbe-seiten/klaus/bpzQn/stuermsfs-gmbh/), [Profil](https://metalltechnischeindustrie.at/en/firms-products/details/stuermsfs-gmbh) |
+| Lech-Stahlwerke | Hersteller (Werk) | Meitingen, Industriestraße 1 | Werksmengen | [Unternehmen](https://lech-stahlwerke.de/en/company.html), [Übersicht](https://wikiwand.com/de/articles/Lech-Stahlwerke) |
+| Georgsmarienhütte (GMH) | Hersteller (Werk) | Georgsmarienhütte, Neue Hüttenstraße 1 | Werksmengen | [GMH](https://www.gmh-gruppe.de/en/locations/georgsmarienhuette-gmbh/) |
+| Stahl Judenburg (GMH) | Hersteller (Werk), Blankstahl | Judenburg, Gussstahlwerkstraße 21 | Werksmengen; deutscher Vertrieb unbestätigt | [GMH](https://www.gmh-gruppe.de/en/locations/stahl-judenburg-gmbh/) |
+| Swiss Steel Group / Deutsche Edelstahlwerke | Hersteller | kein Standort recherchiert | Werksmengen | [Swiss Steel](https://swisssteel-group.com/en/group/about-swiss-steel-group) |
+
+Geprüft, aber **nicht aufgenommen**: ArWey Stahl (Weer, Tirol), laut Firmenbuch Stahl*verarbeitung*, kein Handel
+belegt. Konrad Kleiner (Kempten), Stahlsortiment nicht bestätigt. Baierl & Demmelhuber (Töging), Innenausbau, kein
+Stahlhandel.
+
+Vor einer Bestellung beim Händler selbst prüfen: aktuelle Adresse, Abholung, Liefergebiet, Mindestmengen.
+
 ## Standorte (Lieferradar)
 
-Für reale Händler sind **keine Standorte hinterlegt**: Adressen/Lager konnten nicht verifiziert werden, und ein falscher
-Standort würde Entfernungen und Abholoptionen verfälschen. Standorte trägt der Nutzer ein (Quelle „vom Nutzer
-eingetragen“). Demo-Händler haben fiktive Standorte in den Räumen Kassel, Innsbruck, Pilsen, Stuttgart, München und Krakau;
-es handelt sich nicht um reale Firmen oder Adressen.
+- **Recherchierte Standorte** (`Supplier.sites`) haben Adresse, Quelle und Datum. Der Radar nimmt den **nächstgelegenen**
+  Standort zum Lieferort und zeigt die Adresse mit Quellenlink („recherchierte Adresse, Koordinate ≈ Ortsmitte“).
+- **Eigene Standorte** („vom Nutzer eingetragen“, z. B. das Abhollager aus dem Angebot) haben Vorrang.
+- Händler ohne recherchierten Standort stehen unter „Ohne Standort“. Es gibt keine geschätzten Adressen.
+- Demo-Händler haben fiktive Standorte in den Räumen Kassel, Innsbruck, Pilsen, Stuttgart, München und Krakau. Das
+  sind keine realen Firmen oder Adressen.
 
 ## Demo-Händler (fiktiv)
 

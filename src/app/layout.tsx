@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AppShell } from "@/components/app-shell";
+import { asset } from "@/components/paths";
 
 export const metadata: Metadata = {
   title: { default: "MaterialPilot – Dein Material. Dein Preisvorteil.", template: "%s · MaterialPilot" },
   description: "Vergleich von Metallhalbzeugen (Stahl, Edelstahl, Aluminium, Guss) über mehrere Händler – Kauf direkt beim Originalhändler.",
-  icons: { icon: "/assets/brand/favicon.svg" },
+  icons: { icon: asset("/assets/brand/favicon.svg") },
   robots: { index: false, follow: false },
 };
 

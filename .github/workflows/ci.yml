@@ -26,9 +26,12 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Browser-Version (statisch) bauen
+        run: MP_BASE_PATH=/materialpilot ./scripts/build-static.sh
       - name: Playwright-Browser installieren
         run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - run: npm run test:e2e:static
       - name: Playwright-Report bei Fehlern
         if: failure()
         uses: actions/upload-artifact@v4

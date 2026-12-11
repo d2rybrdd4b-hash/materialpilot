@@ -104,14 +104,26 @@ src/server/      DB, Repository, Lieferanten-Registry, Adapter-Runner, SSRF-gesc
 src/app/         Next.js-Seiten und API-Routen
 src/components/  UI (Designsystem in ui.tsx, Tokens in app/globals.css)
 src/fixtures/    Demo-Verhalten der fiktiven Händler
-tests/unit, tests/e2e
+src/static/       Browser-Version: SQLite-WASM, API-Router im Browser, statische Seiten (*.static.tsx)
+tests/unit, tests/e2e, tests/e2e-static
 docs/            PLAN, ARCHITECTURE, SUPPLIERS, VALIDATION, NEXT_STEPS, screenshots/
 ```
 
 ## Betrieb unter einer Adresse (Hosting)
 
-Die App braucht einen Node-Server mit beschreibbarem Speicher (SQLite) – eine rein statische Seite (z. B. GitHub Pages)
-reicht nicht. Mitgeliefert:
+### Kostenlos: Browser-Version oder Codespaces
+
+Schritt-für-Schritt in **[docs/KOSTENLOS_BETREIBEN.md](docs/KOSTENLOS_BETREIBEN.md)**:
+
+- **GitHub Pages / Cloudflare Pages** – `npm run build:static` baut eine statische Browser-Version nach `out/`.
+  Dieselben API-Handler und Rechenregeln laufen im Browser, die Datenbank ist SQLite-WASM in IndexedDB.
+  Workflow: `.github/workflows/pages.yml`. Er veröffentlicht nur, wenn er manuell gestartet wird oder
+  `PAGES_AUTO_DEPLOY` gesetzt ist.
+- **GitHub Codespaces** – `.devcontainer/` startet die volle Server-Version, auch aus einem privaten Repository.
+
+### Eigener Server (Docker)
+
+Die volle Version braucht einen Node-Server mit beschreibbarem Speicher (SQLite). Mitgeliefert:
 
 - `Dockerfile` – Produktions-Image; Datenbank unter `/app/data` (als Volume/Datenträger einbinden).
 - `render.yaml` – Vorlage für Render („New → Blueprint“). Persistenter Datenträger ist dort kostenpflichtig.

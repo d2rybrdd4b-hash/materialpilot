@@ -1,0 +1,38 @@
+import { expect, test } from "@playwright/test";
+
+test("Browser-Version: Demo-Vergleich, Radar, Persistenz, recherchierte Standorte – ohne Server", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+
+  await page.goto("./");
+  await expect(page.getByTestId("static-banner")).toContainText("Alle Daten liegen nur in diesem Browser");
+  expect(await page.evaluate(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0))).toBe(true);
+
+  // Beim ersten Start werden zwei Demo-Vergleiche angelegt
+  await page.goto("./vergleiche/");
+  await expect(page.getByTestId("request-item")).toHaveCount(2);
+  await page.getByText("Beispiel mit Einzellängen (Demo)").click();
+  await expect(page).toHaveURL(/vergleiche\/ansicht\/\?id=/);
+  await page.getByRole("button", { name: /Suchlauf starten/ }).click();
+  await expect(page.getByTestId("run-panel")).toContainText("abgeschlossen", { timeout: 20_000 });
+  await page.getByRole("tab", { name: "Radar" }).click();
+  await expect(page.getByTestId("radar")).toContainText("Demo-Händler Alpen · 77 km Luftlinie");
+
+  // Daten überstehen einen Reload (IndexedDB)
+  await page.waitForTimeout(300);
+  await page.reload();
+  await expect(page.getByTestId("run-panel")).toContainText("abgeschlossen");
+
+  // Recherchierte Standorte mit Quelle
+  await page.goto("./lieferanten/");
+  await page.getByRole("tab", { name: "Radar" }).click();
+  await expect(page.getByTestId("radar-row-ehg")).toContainText("Wallenmahd 54, 6850 Dornbirn");
+
+  // Export als Datei
+  await page.goto("./einstellungen/");
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: /Alle Daten exportieren/ }).click()]);
+  expect(download.suggestedFilename()).toMatch(/^materialpilot-export-.*\.json$/);
+
+  expect(errors).toEqual([]);
+});

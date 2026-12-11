@@ -1,0 +1,53 @@
+name: GitHub Pages (Browser-Version)
+
+# Veröffentlicht NUR, wenn du es auslöst:
+#  - manuell: Actions → "GitHub Pages (Browser-Version)" → "Run workflow", oder
+#  - automatisch bei jedem Push auf main, wenn die Repository-Variable PAGES_AUTO_DEPLOY = true gesetzt ist.
+# Voraussetzung: Settings → Pages → Source = "GitHub Actions".
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || vars.PAGES_AUTO_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Browser-Version bauen
+        run: |
+          REPO="${{ github.event.repository.name }}"
+          # Nutzer-Seite (<name>.github.io) liegt im Root, Projekt-Seiten unter /<repo>.
+          if [[ "$REPO" == *.github.io ]]; then export MP_BASE_PATH=""; else export MP_BASE_PATH="/$REPO"; fi
+          ./scripts/build-static.sh
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

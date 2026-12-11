@@ -2,6 +2,7 @@
 
 import { forwardRef, useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { X } from "lucide-react";
+import { asset } from "./paths";
 
 export function cx(...c: Array<string | false | null | undefined>): string {
   return c.filter(Boolean).join(" ");
@@ -180,7 +181,7 @@ export function Dialog({ open, onClose, title, children, wide }: { open: boolean
 
 /** Icon aus public/assets/icons (färbbar über currentColor). */
 export function AssetIcon({ name, size = 20, className, label }: { name: string; size?: number; className?: string; label?: string }) {
-  const url = `url(/assets/icons/${name}.svg)`;
+  const url = `url(${asset(`/assets/icons/${name}.svg`)})`;
   return (
     <span
       role={label ? "img" : undefined}

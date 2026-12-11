@@ -6,7 +6,8 @@ import * as tables from "./tables";
 import { ALL_REGISTRY } from "../suppliers-registry";
 import { SCHEMA_SQL } from "./schema-sql";
 
-export const SCHEMA_VERSION = "1";
+import { SCHEMA_VERSION } from "./schema-version";
+export { SCHEMA_VERSION };
 
 export function dbPath(): string {
   return path.resolve(/* turbopackIgnore: true */ process.cwd(), process.env.DATABASE_PATH || "data/materialpilot.sqlite");

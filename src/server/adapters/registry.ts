@@ -1,7 +1,7 @@
 import type { DemandLine } from "@/domain/material/types";
 import type { Supplier } from "@/domain/supplier";
 import { DEMO_BEHAVIOUR } from "@/fixtures/demo";
-import { safeFetch } from "../net/safe-fetch";
+import { safeFetch } from "@/server/net/safe-fetch";
 import { parseJsonLdProducts } from "./jsonld";
 import { AdapterError, type ProductVerification, type SearchContext, type SupplierAdapter } from "./types";
 

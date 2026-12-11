@@ -18,12 +18,13 @@ import { IssueList, LineEditor, RecognitionBadge } from "./line-editor";
 import { lineTitle, newId, qtyLabel, toDecString } from "./format";
 import { DeliveryFields, ModePicker } from "./request-options";
 import { appendDraft } from "./draft";
+import { asset, compareHref } from "./paths";
 
 const CATEGORIES: Array<{ group: MaterialGroup; img: string }> = [
-  { group: "STEEL", img: "/assets/photos/steel.webp" },
-  { group: "STAINLESS", img: "/assets/photos/stainless.webp" },
-  { group: "ALUMINIUM", img: "/assets/photos/aluminium.webp" },
-  { group: "CAST", img: "/assets/photos/cast-iron.webp" },
+  { group: "STEEL", img: asset("/assets/photos/steel.webp") },
+  { group: "STAINLESS", img: asset("/assets/photos/stainless.webp") },
+  { group: "ALUMINIUM", img: asset("/assets/photos/aluminium.webp") },
+  { group: "CAST", img: asset("/assets/photos/cast-iron.webp") },
 ];
 const SHAPE_ICON: Record<Shape, string> = { ROUND: "round", SQUARE: "square", FLAT: "flat", TUBE: "pipe", HEX: "hex", PLATE: "plate" };
 
@@ -80,7 +81,7 @@ export function SearchHome({ settings }: { settings: Settings }) {
           }),
         });
       }
-      router.push(`/vergleiche/${body.id}${mode === "DEMO" ? "?start=1" : ""}`);
+      router.push(compareHref(body.id, mode === "DEMO"));
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Fehler");
       setBusy(false);
@@ -96,7 +97,7 @@ export function SearchHome({ settings }: { settings: Settings }) {
   return (
     <div className="space-y-6">
       <section className="relative overflow-hidden rounded-lg bg-night text-white">
-        <Image src="/assets/photos/hero-warehouse.webp" alt="" fill priority sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover object-right opacity-45" />
+        <Image src={asset("/assets/photos/hero-warehouse.webp")} alt="" fill priority sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover object-right opacity-45" />
         <div className="absolute inset-0 bg-gradient-to-r from-night via-night/85 to-night/30" aria-hidden />
         <div className="relative space-y-4 px-5 py-6 sm:px-8 sm:py-8">
           <div>

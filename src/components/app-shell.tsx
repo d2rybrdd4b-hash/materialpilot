@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Search, ListChecks, Scale, Building2, Settings } from "lucide-react";
 import type { ReactNode } from "react";
 import { cx } from "./ui";
+import { asset } from "./paths";
 
 const NAV = [
   { href: "/", label: "Materialsuche", short: "Suche", icon: Search },
@@ -29,7 +30,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Desktop-Navigation */}
       <aside className="no-print sticky top-0 hidden h-dvh flex-col bg-night text-white lg:flex">
         <Link href="/" className="flex items-center gap-2.5 px-5 py-5" aria-label="MaterialPilot Startseite">
-          <Image src="/assets/brand/logo-mark.svg" alt="" width={34} height={34} priority />
+          <Image src={asset("/assets/brand/logo-mark.svg")} alt="" width={34} height={34} priority />
           <span className="text-lg font-bold tracking-tight">
             Material<span className="text-[#9BCBC7]">Pilot</span>
           </span>
@@ -62,7 +63,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {/* Mobile-Kopfzeile */}
         <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-line bg-white/95 px-4 py-2.5 backdrop-blur lg:hidden">
           <Link href="/" className="flex items-center gap-2" aria-label="MaterialPilot Startseite">
-            <Image src="/assets/brand/logo-mark.svg" alt="" width={28} height={28} priority />
+            <Image src={asset("/assets/brand/logo-mark.svg")} alt="" width={28} height={28} priority />
             <span className="font-bold tracking-tight">
               Material<span className="text-petrol">Pilot</span>
             </span>

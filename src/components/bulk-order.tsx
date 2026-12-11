@@ -14,6 +14,7 @@ import { IssueList, LineEditor, RecognitionBadge } from "./line-editor";
 import { lineTitle, newId, qtyLabel } from "./format";
 import { clearDraft, loadDraft, saveDraft } from "./draft";
 import { DeliveryFields, ModePicker } from "./request-options";
+import { compareHref } from "./paths";
 
 const MAX_UPLOAD = 10 * 1024 * 1024;
 const IMG_TYPES = ["image/png", "image/jpeg"];
@@ -110,7 +111,7 @@ export function BulkOrder({ settings, editId }: { settings: Settings; editId: st
       const b = await res.json();
       if (!res.ok) throw new Error(b.error ?? "Speichern fehlgeschlagen");
       if (!editId) clearDraft();
-      router.push(`/vergleiche/${b.id}${mode === "DEMO" ? "?start=1" : ""}`);
+      router.push(compareHref(b.id, mode === "DEMO"));
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Fehler");
       setBusy(false);

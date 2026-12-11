@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { OfferSchema } from "@/domain/offer/types";
 import { offersFromCsv } from "@/domain/csv";
@@ -24,13 +23,13 @@ export function POST(req: Request, { params }: Ctx) {
       if (!request.lines.some((l) => l.id === o.demandLineId)) return error("Position gehört nicht zu dieser Anfrage", 422);
       if (!suppliers.some((s) => s.id === o.supplierId)) return error("Lieferant unbekannt oder Demo-Lieferant", 422);
       if (o.url && !safeExternalUrl(o.url)) return error("Link ungültig: nur https-Adressen ohne Zugangsdaten", 422);
-      return json(upsertManualOffer(id, { ...o, id: o.id || randomUUID(), source: "MANUAL", verification: "VERIFIED_BY_USER" }), 201);
+      return json(upsertManualOffer(id, { ...o, id: o.id || crypto.randomUUID(), source: "MANUAL", verification: "VERIFIED_BY_USER" }), 201);
     }
     const resolve = (s: string) => {
       const k = s.trim().toLowerCase();
       return suppliers.find((x) => x.id === k || x.name.toLowerCase() === k)?.id ?? null;
     };
-    const res = offersFromCsv(body.csv, request.lines, resolve, () => randomUUID(), new Date().toISOString());
+    const res = offersFromCsv(body.csv, request.lines, resolve, () => crypto.randomUUID(), new Date().toISOString());
     const saved = res.offers.map((o) => upsertManualOffer(id, o));
     return json({ imported: saved.length, errors: res.errors });
   });
