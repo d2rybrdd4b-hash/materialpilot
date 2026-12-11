@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { ArrowRight, ListPlus, Pencil } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ListPlus, Pencil, Tags, Map as MapIcon, ListChecks } from "lucide-react";
 import { parseLine } from "@/domain/material/parse";
 import { confirmLine, validateLine } from "@/domain/material/validate";
 import { emptyLine, GROUP_LABEL, SHAPE_LABEL, SHAPES, type DemandLine, type MaterialGroup, type Shape } from "@/domain/material/types";
@@ -101,10 +102,8 @@ export function SearchHome({ settings }: { settings: Settings }) {
         <div className="absolute inset-0 bg-gradient-to-r from-night via-night/85 to-night/30" aria-hidden />
         <div className="relative space-y-4 px-5 py-6 sm:px-8 sm:py-8">
           <div>
-            <h1 className="text-2xl font-bold text-white sm:text-3xl">Dein Material. Dein Preisvorteil.</h1>
-            <p className="mt-1 max-w-2xl text-sm text-white/80">
-              Halbzeuge aus Stahl, Edelstahl, Aluminium und Guss bei mehreren Händlern gegenüberstellen – nachvollziehbar gerechnet. Gekauft wird immer direkt beim Originalhändler.
-            </p>
+            <h1 className="text-xl font-bold text-white sm:text-3xl">Dein Material. Dein Preisvorteil.</h1>
+            <p className="mt-1 max-w-2xl text-sm text-white/80">Vergleichen. Beim Händler bestellen.</p>
           </div>
           <form
             onSubmit={(e) => {
@@ -134,20 +133,37 @@ export function SearchHome({ settings }: { settings: Settings }) {
             </Button>
           </form>
           <p className="text-xs text-white/70">
-            Beispiele:{" "}
+            <span className="hidden sm:inline">Beispiele:{" "}
             {["16MnCr5 rund 80, 6 m", "42CrMo4+QT Ø30 4 x 3 m", "GG25 Ø160 2,4 m", "Flach 50x10 S235JR 4x 2000mm"].map((ex, i) => (
               <button key={ex} type="button" className="mx-0.5 underline decoration-white/40 hover:text-white" onClick={() => { setText(ex); setLine(null); setChecked(false); }}>
                 {ex}
                 {i < 3 ? "," : ""}
               </button>
             ))}
-            {" "}·{" "}
+            {" "}·{" "}</span>
             <button type="button" className="underline decoration-white/40 hover:text-white" onClick={() => startStructured()}>
               strukturiert eingeben
             </button>
           </p>
         </div>
       </section>
+
+      {/* Schnellzugriff: Icons statt Text */}
+      <nav aria-label="Schnellzugriff" className="grid grid-cols-3 gap-2 sm:gap-3">
+        {[
+          { href: text.trim() ? `/preise?q=${encodeURIComponent(text.trim())}` : "/preise", icon: Tags, label: "Shop-Preise", sub: "lesen & bestellen" },
+          { href: "/preise#karte", icon: MapIcon, label: "Karte", sub: "Händler in der Nähe" },
+          { href: "/sammelbestellung", icon: ListChecks, label: "Liste", sub: "mehrere Positionen" },
+        ].map((t) => (
+          <Link key={t.label} href={t.href} className="group flex flex-col items-center gap-1 rounded-xl bg-white p-3 text-center ring-1 ring-line hover:ring-petrol sm:flex-row sm:gap-3 sm:p-4 sm:text-left" data-testid={`tile-${t.label}`}>
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-petrol-soft text-petrol group-hover:bg-petrol group-hover:text-white"><t.icon size={22} aria-hidden /></span>
+            <span>
+              <span className="block text-sm font-semibold sm:text-base">{t.label}</span>
+              <span className="hidden text-xs text-muted sm:block">{t.sub}</span>
+            </span>
+          </Link>
+        ))}
+      </nav>
 
       {current && (
         <Card className="p-4 sm:p-5" aria-label="Erkannte Position" data-testid="parse-preview">

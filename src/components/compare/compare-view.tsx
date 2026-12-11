@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CircleStop, Download, FileUp, Loader2, Pencil, Play, Plus, Printer, RefreshCw, Trash2 } from "lucide-react";
+import { CircleStop, Download, FileUp, Loader2, Pencil, Play, Plus, Printer, RefreshCw, Tags, Trash2 } from "lucide-react";
 import type { DemandRequest, Settings } from "@/domain/request";
 import type { DataMode, Offer, SupplierQuote } from "@/domain/offer/types";
 import { DATA_MODE_LABEL, MATCH_LABEL, STOCK_LABEL } from "@/domain/offer/types";
@@ -291,8 +291,11 @@ export function CompareView(props: {
 
       <ol className="flex flex-wrap gap-2 text-sm" aria-label="Positionen">
         {lines.map((l, i) => (
-          <li key={l.id} className="rounded-md border border-line bg-white px-2.5 py-1">
-            <span className="text-muted">{i + 1}.</span> {lineTitle(l)} <span className="text-muted">· {qtyLabel(l)}</span>
+          <li key={l.id} className="flex items-center gap-1.5 rounded-md border border-line bg-white py-1 pl-2.5 pr-1">
+            <span><span className="text-muted">{i + 1}.</span> {lineTitle(l)} <span className="text-muted">· {qtyLabel(l)}</span></span>
+            <Link href={`/preise?q=${encodeURIComponent(lineTitle(l).replace(/Werkstoff \?/, "").trim())}`} className="no-print inline-flex items-center gap-1 rounded-full bg-petrol-soft px-2 py-0.5 text-xs font-semibold text-petrol hover:bg-petrol hover:text-white" title="Öffentliche Shop-Preise zu dieser Position">
+              <Tags size={13} aria-hidden /> Shop-Preise
+            </Link>
           </li>
         ))}
       </ol>

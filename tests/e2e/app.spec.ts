@@ -241,3 +241,36 @@ test("Lieferantenseite: Radar ohne Preise, reale Händler nur mit recherchierten
   await page.getByText("Fiktive Demo-Händler einblenden").click();
   await expect(page.getByTestId("radar-row-demo-alpen")).toContainText("fiktiver Demo-Standort");
 });
+
+test("Shop-Preise: Suche, Filter, Einheit/MwSt. ehrlich, Bestellen beim Händler, Karte", async ({ page }) => {
+  // Test-Preisdatei (eindeutig TESTDATEN) statt der echten Sammler-Datei
+  const fixture = await import("node:fs").then((fs) => fs.readFileSync(path.join(__dirname, "../fixtures/prices-test.json"), "utf8"));
+  await page.route("**/prices/latest.json", (r) => r.fulfill({ status: 200, contentType: "application/json", body: fixture }));
+  await page.goto("/preise");
+  await expect(page.getByRole("heading", { name: "Shop-Preise" })).toBeVisible();
+  await expect(page.getByTestId("price-card")).toHaveCount(3);
+  // Unbekannte Einheit/MwSt. bleiben sichtbar unbekannt
+  const flat = page.getByTestId("price-card").filter({ hasText: "Flachstahl" });
+  await expect(flat).toContainText("Einheit ?");
+  await expect(flat).toContainText("MwSt. ?");
+  // Bestellen = Link zum Händler, neuer Tab, ohne Referrer
+  const order = flat.getByTestId("price-order");
+  await expect(order).toHaveAttribute("href", "https://example.org/flach-50x10");
+  await expect(order).toHaveAttribute("rel", /noopener/);
+  // Suche mit Materialangabe
+  await page.getByTestId("prices-search").fill("rund 40 S235");
+  await expect(page.getByTestId("price-card")).toHaveCount(1);
+  await expect(page.getByTestId("price-card")).toContainText("Ø40");
+  await page.getByTestId("prices-search").fill("");
+  // Werkstoff-Filter
+  await page.getByRole("button", { name: "Aluminium" }).click();
+  await expect(page.getByTestId("price-card")).toHaveCount(1);
+  await page.getByRole("button", { name: "Aluminium" }).click();
+  // Karte
+  await page.getByRole("button", { name: "Karte" }).click();
+  await expect(page.getByRole("region", { name: "Karte: Shops mit Preisen" })).toBeVisible();
+  await expect(page.locator(".mp-pin-pill").first()).toContainText("3");
+  // Quellen
+  await page.getByTestId("prices-sources").locator("summary").click();
+  await expect(page.getByTestId("prices-sources")).toContainText("robots.txt");
+});

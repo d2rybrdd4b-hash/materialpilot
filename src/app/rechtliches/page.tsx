@@ -30,6 +30,13 @@ export default function Page() {
         <ul className="list-disc space-y-1 pl-5">
           <li>MaterialPilot ist kein Verkäufer und wickelt keine Bestellungen oder Zahlungen ab. Gekauft wird direkt beim Originalhändler.</li>
           <li>Keine Werberangfolge, keine Provisionen. EHG ist fester Referenzlieferant, wird aber nicht bevorzugt gerankt.</li>
+          <li>
+            Shop-Preise: Ein Programm (MaterialPilotBot, 2× täglich über GitHub Actions) liest öffentlich ausgewiesene Preise von
+            Produktseiten ausgewählter Shops – nur, wo robots.txt und AGB dem nicht entgegenstehen, höchstens ein Abruf je 2 Sekunden,
+            ohne Login. Angezeigt werden Preis, Einheit und MwSt.-Basis so, wie der Shop sie angibt, mit Zeitstempel und Link.
+            Kein Live-Preis, keine Bestands- oder Lieferzeitangabe; verbindlich ist ausschließlich der Shop. Händler, die das nicht
+            wünschen, werden auf Hinweis sofort ausgenommen (robots.txt-Sperre für „MaterialPilotBot“ wird automatisch beachtet).
+          </li>
           <li>Demo-Werte sind synthetisch. Rechte an Händler-, Preis- und Materialdaten sowie Marken („MaterialPilot“ – Markenstatus ungeprüft) vor kommerziellem Einsatz prüfen.</li>
           <li>[AGB – noch zu erstellen]</li>
         </ul>

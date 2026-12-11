@@ -62,3 +62,15 @@ describe("Preis-Extraktion (nur strukturierte Shop-Angaben)", () => {
     expect(robotsAllows(g, ua, "/checkout/x")).toBe(false);
   });
 });
+
+describe("Anschrift aus Impressum", () => {
+  it("JSON-LD PostalAddress und Freitext", async () => {
+    // @ts-expect-error – reines JS-Modul
+    const { addressFromJsonLd, addressFromText } = await import("../../scripts/prices/extract.mjs");
+    const ld = { "@type": "Organization", address: { "@type": "PostalAddress", streetAddress: "Hauptstraße 5", postalCode: "12345", addressLocality: "Musterstadt", addressCountry: "DE" } };
+    expect(addressFromJsonLd(`<script type="application/ld+json">${JSON.stringify(ld)}</script>`)).toEqual({ street: "Hauptstraße 5", zip: "12345", city: "Musterstadt", country: "DE" });
+    expect(addressFromText("Impressum Beispiel GmbH Industriestraße 12 a, 2345 Brunn am Gebirge Telefon: 0")).toMatchObject({ street: "Industriestraße 12 a", zip: "2345", city: "Brunn am Gebirge" });
+    expect(addressFromText("Muster GmbH · Am Hafen 3 · D-47119 Duisburg · Tel.")).toMatchObject({ zip: "47119", city: "Duisburg" });
+    expect(addressFromText("keine Adresse")).toBeNull();
+  });
+});

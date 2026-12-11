@@ -15,7 +15,7 @@ import zlib from "node:zlib";
 import crypto from "node:crypto";
 import { SHOPS, UA } from "./shops.mjs";
 import { parseRobots, robotsAllows, crawlDelay } from "./robots.mjs";
-import { extractOffers, sitemapLocs, looksLikeMaterial } from "./extract.mjs";
+import { extractOffers, sitemapLocs, looksLikeMaterial, addressFromJsonLd, addressFromText, visibleText } from "./extract.mjs";
 
 const OUT = path.resolve(process.argv[2] ?? "public/prices/latest.json");
 const MAX_PAGES = Number(process.env.MAX_PAGES ?? 30); // Produktseiten je Shop und Lauf
@@ -56,7 +56,30 @@ function readPrevious() {
 }
 
 /** Ein Shop-Lauf. Gibt Statuszeile und gefundene Angebote zurück. */
-async function runShop(shop, previous) {
+/**
+ * Koordinate einer Anschrift über OpenStreetMap Nominatim (Nutzungsrichtlinie: eigener User-Agent, max. 1 Anfrage/s,
+ * Ergebnis zwischenspeichern). Nur einmal je Shop und 30 Tage.
+ */
+async function geocode(addr, countryHint) {
+  const qs = [addr.street ? `${addr.street}, ${addr.zip} ${addr.city}` : null, `${addr.zip} ${addr.city}`].filter(Boolean);
+  for (const q of qs) {
+    await sleep(1500);
+    const cc = (addr.country && /^[A-Z]{2}$/i.test(addr.country) ? addr.country : countryHint)?.toLowerCase();
+    const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=0&q=${encodeURIComponent(q)}${cc ? `&countrycodes=${cc}` : ""}`;
+    const r = await get(url);
+    try {
+      const hit = JSON.parse(r.text)[0];
+      if (hit) return { lat: Number(Number(hit.lat).toFixed(5)), lon: Number(Number(hit.lon).toFixed(5)), precision: q === qs[0] && addr.street ? "address" : "city" };
+    } catch {
+      /* kein Treffer */
+    }
+  }
+  return null;
+}
+
+const COUNTRY_OF = (base) => (/\.at\b/.test(base) ? "at" : /\.cz\b/.test(base) ? "cz" : /\.sk\b/.test(base) ? "sk" : /\.de\b/.test(base) ? "de" : null);
+
+async function runShop(shop, previous, prevStatus) {
   const status = { id: shop.id, name: shop.name, base: shop.base, auto: shop.auto, reason: shop.reason, checkedAt: now(), robots: null, pagesFetched: 0, productsWithPrice: 0, stoppedBy: null };
   if (!shop.auto) return { status: { ...status, state: "manual" }, offers: [] };
 
@@ -88,6 +111,27 @@ async function runShop(shop, previous) {
     if ([401, 403, 429].includes(r.status) || r.status >= 500) stop = `HTTP ${r.status} – Abruf für diesen Lauf beendet`;
     return r.status === 200 ? r : null;
   };
+
+  // 0) Standort laut Impressum (für die Karte), höchstens alle 30 Tage neu
+  const oldLoc = prevStatus?.location;
+  if (oldLoc && Date.now() - Date.parse(oldLoc.checkedAt) < 30 * 86400000) status.location = oldLoc;
+  else if (!stop) {
+    const home = await fetchPage("/");
+    let addr = home ? addressFromJsonLd(home.text) : null;
+    let src = home?.url ?? null;
+    if (!addr && home) {
+      const imp = [...home.text.matchAll(/href=["']([^"'#]+)["']/gi)].map((m) => m[1]).find((h) => /impressum|imprint|kontakt/i.test(h));
+      const r = imp ? await fetchPage(new URL(imp, home.url).href) : null;
+      if (r) {
+        addr = addressFromJsonLd(r.text) ?? addressFromText(visibleText(r.text));
+        src = r.url;
+      }
+    }
+    if (addr) {
+      const geo = await geocode(addr, COUNTRY_OF(shop.base));
+      status.location = { ...addr, ...(geo ?? { lat: null, lon: null, precision: null }), sourceUrl: src, geocoder: geo ? "OpenStreetMap Nominatim" : null, checkedAt: now() };
+    } else status.location = oldLoc ?? null;
+  }
 
   // 1) Produkt-URLs finden: Sitemaps aus robots.txt (oder Standardorte), sonst Links der Startseite/Kategorien
   const candidates = new Set();
@@ -175,7 +219,7 @@ for (const shop of SHOPS) {
     if (old) shopsOut.push(old);
     continue;
   }
-  const { status, offers } = await runShop(shop, prev.offers ?? []);
+  const { status, offers } = await runShop(shop, prev.offers ?? [], prev.shops?.find((x) => x.id === shop.id));
   touched.add(shop.id);
   // Seiten, die in diesem Lauf geprüft wurden, ersetzen ihre alten Einträge (auch wenn der Preis verschwunden ist)
   const replaced = new Set(status.checkedUrls ?? []);
@@ -183,7 +227,7 @@ for (const shop of SHOPS) {
   offersOut.push(...offers);
   delete status.checkedUrls;
   shopsOut.push(status);
-  console.log(JSON.stringify({ shop: shop.id, state: status.state, robots: status.robots, candidates: status.candidates ?? 0, fetched: status.pagesFetched, withPrice: status.productsWithPrice, offers: offers.length, stop: status.stoppedBy, login: status.loginOrRequest ?? 0 }));
+  console.log(JSON.stringify({ shop: shop.id, loc: status.location ? `${status.location.zip} ${status.location.city} (${status.location.precision ?? "ohne Koordinate"})` : null, state: status.state, robots: status.robots, candidates: status.candidates ?? 0, fetched: status.pagesFetched, withPrice: status.productsWithPrice, offers: offers.length, stop: status.stoppedBy, login: status.loginOrRequest ?? 0 }));
   for (const o of offers.slice(0, 3)) console.log(`   ${o.price} ${o.currency ?? "?"} ${o.vat}/${o.unit} ${o.method} · ${String(o.name).slice(0, 70)} · ${o.url}`);
 }
 for (const o of prev.offers ?? []) if (!touched.has(o.shopId)) offersOut.push(o);

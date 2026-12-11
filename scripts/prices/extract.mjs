@@ -217,3 +217,49 @@ export function looksLikeMaterial(url) {
   if (/(blog|news|aktuelles|karriere|jobs|impressum|datenschutz|agb|kontakt|login|account|warenkorb|cart|checkout|tag\/|author\/)/.test(p)) return false;
   return MATERIAL_WORDS.test(p);
 }
+
+/** Postanschrift aus JSON-LD (PostalAddress) – bevorzugt, weil vom Shop selbst strukturiert angegeben. */
+export function addressFromJsonLd(html) {
+  for (const m of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    let data;
+    try {
+      data = JSON.parse(m[1].trim());
+    } catch {
+      continue;
+    }
+    const stack = [data];
+    while (stack.length) {
+      const n = stack.pop();
+      if (!n || typeof n !== "object") continue;
+      if (Array.isArray(n)) {
+        stack.push(...n);
+        continue;
+      }
+      if (typeIs(n, "PostalAddress") && n.postalCode && n.addressLocality) {
+        return { street: n.streetAddress ? decode(n.streetAddress) : null, zip: decode(n.postalCode), city: decode(n.addressLocality), country: n.addressCountry ? decode(typeof n.addressCountry === "object" ? n.addressCountry.name : n.addressCountry) : null };
+      }
+      stack.push(...Object.values(n).filter((v) => typeof v === "object"));
+    }
+  }
+  return null;
+}
+
+const STREET = "([A-ZÄÖÜ][A-Za-zÄÖÜäöüß.\\- ]{1,40}?(?:straße|strasse|str\\.|weg|gasse|platz|allee|ring|damm|ufer|feld|park|zeile|hof|chaussee|steig|berg|markt|[A-ZÄÖÜ][a-zäöüß]+)\\s*\\d+(?:\\s?[a-zA-Z]\\b)?(?:\\s*[-/]\\s*\\d+[a-zA-Z]?)?)";
+const ZIPCITY = "(?:(?:D|A|AT|DE|CZ|SK|CH)\\s*[- ]\\s*)?(\\d{5}|\\d{4}|\\d{3}\\s\\d{2})\\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß.\\-]+(?:\\s(?:am|an|im|bei|ob|in|der|[A-ZÄÖÜ][A-Za-zäöüß.\\-]+)){0,3})";
+
+function trimStreet(st) {
+  const m = /^(.*?)(\d+.*)$/.exec(st);
+  if (!m) return st;
+  const words = m[1].trim().split(/\s+/);
+  let i = words.findLastIndex((w) => /(straße|strasse|str\.|weg|gasse|platz|allee|ring|damm|ufer|chaussee|zeile)$/i.test(w));
+  if (i < 0) i = Math.max(0, words.length - 2);
+  while (i > 0 && /^(am|an|im|in|auf|der|dem|den|zum|zur|unter|ober|obere|untere|alte|neue|große|kleine)$/i.test(words[i - 1])) i--;
+  return `${words.slice(i).join(" ")} ${m[2]}`.trim();
+}
+
+/** Erste Anschrift "Straße Nr, PLZ Ort" im Impressumstext. */
+export function addressFromText(text) {
+  const m = new RegExp(`${STREET}\\s*[,|·]?\\s*${ZIPCITY}`).exec(text);
+  if (!m) return null;
+  return { street: trimStreet(m[1].trim()), zip: m[2].replace(/\s/g, " "), city: m[3].replace(/\s+(Telefon|Tel|Fax|E-Mail|Email|Deutschland|Österreich|Germany|Austria|Geschäftsführer|GF|Registergericht).*$/i, "").trim(), country: null };
+}

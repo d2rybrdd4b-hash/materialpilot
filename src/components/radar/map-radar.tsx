@@ -37,6 +37,9 @@ export function MapRadar({
   radius,
   selected,
   onSelect,
+  onMapClick,
+  label = "Lieferradar-Karte: Händler nach Entfernung vom Lieferort",
+  testId = "radar-map",
 }: {
   origin: { lat: number; lon: number; label: string } | null;
   points: MapPoint[];
@@ -44,6 +47,10 @@ export function MapRadar({
   radius: number | null;
   selected: string | null;
   onSelect: (id: string) => void;
+  /** Klick auf die Karte (z. B. Lieferort setzen) */
+  onMapClick?: (lat: number, lon: number) => void;
+  label?: string;
+  testId?: string;
 }) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<Leaflet.Map | null>(null);
@@ -51,9 +58,11 @@ export function MapRadar({
   const L = useRef<typeof Leaflet | null>(null);
   const lastFit = useRef("");
   const onSelectRef = useRef(onSelect);
+  const onMapClickRef = useRef(onMapClick);
   useEffect(() => {
     onSelectRef.current = onSelect;
-  }, [onSelect]);
+    onMapClickRef.current = onMapClick;
+  }, [onSelect, onMapClick]);
 
   // Karte einmalig anlegen
   useEffect(() => {
@@ -70,7 +79,10 @@ export function MapRadar({
         referrerPolicy: "strict-origin-when-cross-origin",
       }).addTo(m);
       // Mausrad-Zoom erst nach Klick in die Karte (sonst bleibt man beim Scrollen hängen)
-      m.on("click", () => m.scrollWheelZoom.enable());
+      m.on("click", (e: Leaflet.LeafletMouseEvent) => {
+        m.scrollWheelZoom.enable();
+        onMapClickRef.current?.(e.latlng.lat, e.latlng.lng);
+      });
       m.on("mouseout", () => m.scrollWheelZoom.disable());
       layer.current = lf.layerGroup().addTo(m);
       map.current = m;
@@ -160,9 +172,9 @@ export function MapRadar({
     <div
       ref={el}
       role="region"
-      aria-label="Lieferradar-Karte: Händler nach Entfernung vom Lieferort"
+      aria-label={label}
       className="mp-map h-[420px] w-full overflow-hidden rounded-lg sm:h-[520px]"
-      data-testid="radar-map"
+      data-testid={testId}
     />
   );
 }

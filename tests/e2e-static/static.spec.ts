@@ -35,6 +35,12 @@ test("Browser-Version: Demo-Vergleich, Radar, Persistenz, recherchierte Standort
   await page.getByRole("tab", { name: "Radar" }).click();
   await expect(page.getByTestId("radar-row-ehg")).toContainText("Wallenmahd 54, 6850 Dornbirn");
 
+  // Shop-Preise: echte Sammler-Datei wird unter dem Basispfad geladen (Liste oder leerer Zustand, nie Ladefehler)
+  await page.goto("./preise/");
+  await expect(page.getByRole("heading", { name: "Shop-Preise" })).toBeVisible();
+  await expect(page.getByTestId("prices-count")).toBeVisible();
+  await expect(page.getByText("Preisdatei nicht ladbar")).toHaveCount(0);
+
   // Export als Datei
   await page.goto("./einstellungen/");
   const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: /Alle Daten exportieren/ }).click()]);

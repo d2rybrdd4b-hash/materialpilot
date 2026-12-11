@@ -3,13 +3,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Search, ListChecks, Scale, Building2, Settings } from "lucide-react";
+import { Search, ListChecks, Scale, Building2, Settings, Tags } from "lucide-react";
 import type { ReactNode } from "react";
 import { cx } from "./ui";
 import { asset } from "./paths";
 
 const NAV = [
-  { href: "/", label: "Materialsuche", short: "Suche", icon: Search },
+  { href: "/preise", label: "Shop-Preise", short: "Preise", icon: Tags },
+  { href: "/", label: "Anfrage & Vergleich", short: "Anfrage", icon: Search },
   { href: "/sammelbestellung", label: "Sammelbestellung", short: "Sammel", icon: ListChecks },
   { href: "/vergleiche", label: "Vergleiche", short: "Vergleiche", icon: Scale },
   { href: "/lieferanten", label: "Lieferanten", short: "Lieferanten", icon: Building2 },
@@ -77,9 +78,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           {children}
         </main>
 
-        {/* Mobile-Navigation unten (4 Ziele) */}
-        <nav aria-label="Hauptnavigation mobil" className="no-print fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
-          {NAV.slice(0, 4).map((n) => (
+        {/* Mobile-Navigation unten (5 Ziele) */}
+        <nav aria-label="Hauptnavigation mobil" className="no-print fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
+          {NAV.slice(0, 5).map((n) => (
             <Link
               key={n.href}
               href={n.href}
