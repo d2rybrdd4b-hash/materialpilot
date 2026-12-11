@@ -4,10 +4,10 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 # lokale Daten, Datenbanken, Uploads
-data/
+/data/
 *.sqlite
 *.sqlite-*
-uploads/
+/uploads/
 # Secrets
 .env
 .env.*
