@@ -13,7 +13,8 @@ test("Browser-Version: Demo-Vergleich, Radar, Persistenz, recherchierte Standort
 
   await page.goto("./");
   await expect(page.getByTestId("static-banner")).toContainText("Alle Daten liegen nur in diesem Browser");
-  expect(await page.evaluate(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0))).toBe(true);
+  // Alle sichtbar geladenen Bilder müssen unter dem Basispfad auflösen (warten, bis sie fertig geladen sind)
+  await expect.poll(() => page.evaluate(() => [...document.images].filter((i) => i.loading !== "lazy").every((i) => i.complete && i.naturalWidth > 0)), { timeout: 10_000 }).toBe(true);
 
   // Beim ersten Start werden zwei Demo-Vergleiche angelegt
   await page.goto("./vergleiche/");
