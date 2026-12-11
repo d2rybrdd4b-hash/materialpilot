@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* MaterialPilot Design-Tokens (Master-Prompt Abschnitt 3) */
+@theme {
+  --color-paper: #f6f7f5;
+  --color-white: #ffffff;
+  --color-graphite: #203034;
+  --color-night: #17282b;
+  --color-petrol: #256d70;
+  --color-petrol-dark: #1c5558;
+  --color-petrol-soft: #e6f0ef;
+  --color-line: #dde3e2;
+  --color-muted: #5d6a6d;
+  --color-ok: #16734f;
+  --color-ok-soft: #e5f2ec;
+  --color-warn: #9a5a10;
+  --color-warn-soft: #f8efe3;
+  --color-err: #a63434;
+  --color-err-soft: #f7e6e6;
+  --color-demo: #6b4e9b;
+  --color-demo-soft: #efeaf6;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-graphite);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-petrol);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  h1, h2, h3 {
+    color: var(--color-graphite);
+    line-height: 1.25;
+    font-weight: 650;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  dialog::backdrop {
+    background: rgb(23 40 43 / 0.55);
+  }
+}
+
+/* Asset-Icons (currentColor über CSS-Maske) */
+.mp-icon {
+  display: inline-block;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  flex-shrink: 0;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    font-size: 11px;
+  }
+  .print-break {
+    break-inside: avoid;
+  }
+  a[href^="https://"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9px;
+    color: #5d6a6d;
+    word-break: break-all;
+  }
+}

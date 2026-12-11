@@ -9,7 +9,7 @@ import { SCHEMA_SQL } from "./schema-sql";
 export const SCHEMA_VERSION = "1";
 
 export function dbPath(): string {
-  return path.resolve(process.cwd(), process.env.DATABASE_PATH || "data/materialpilot.sqlite");
+  return path.resolve(/* turbopackIgnore: true */ process.cwd(), process.env.DATABASE_PATH || "data/materialpilot.sqlite");
 }
 
 export function openDb(file = dbPath()) {

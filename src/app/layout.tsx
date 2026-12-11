@@ -1,0 +1,22 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+import { AppShell } from "@/components/app-shell";
+
+export const metadata: Metadata = {
+  title: { default: "MaterialPilot – Dein Material. Dein Preisvorteil.", template: "%s · MaterialPilot" },
+  description: "Vergleich von Metallhalbzeugen (Stahl, Edelstahl, Aluminium, Guss) über mehrere Händler – Kauf direkt beim Originalhändler.",
+  icons: { icon: "/assets/brand/favicon.svg" },
+  robots: { index: false, follow: false },
+};
+
+export const viewport: Viewport = { themeColor: "#17282B", width: "device-width", initialScale: 1 };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="de">
+      <body>
+        <AppShell>{children}</AppShell>
+      </body>
+    </html>
+  );
+}
