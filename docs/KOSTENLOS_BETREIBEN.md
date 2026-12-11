@@ -53,6 +53,10 @@ Neu veröffentlichen geht auch per Hand: Actions → „GitHub Pages (Browser-Ve
 **Handy, iPad, Laptop:** Die Oberfläche passt sich an (Handy mit Leiste unten, ab Tablet mit Seitenleiste).
 Als App-Symbol: iPhone/iPad Safari → Teilen → **Zum Home-Bildschirm**; Android Chrome → ⋮ → **App installieren**.
 
+**Shop-Preise:** `.github/workflows/prices.yml` läuft kostenlos in GitHub Actions (öffentliches Repository) um 04:17 und
+13:17 UTC, schreibt `public/prices/latest.json` und baut die Seite neu. Manuell: Actions → „Shop-Preise einsammeln“ →
+Run workflow. Regeln und Shop-Liste: `docs/PREISE.md`.
+
 **Wichtig:** Die Adresse ist öffentlich erreichbar. Es gibt dort aber keine gemeinsamen Daten: Jedes Gerät sieht nur,
 was im eigenen Browser gespeichert ist. Beim ersten Öffnen legt die App zwei Demo-Vergleiche an.
 

@@ -6,7 +6,8 @@
 
 | Kategorie | Anzahl | Bedeutung |
 | --- | --- | --- |
-| Funktionierende **echte** Adapter (automatischer Preisabruf) | **0** | Keiner freigegeben, `APPROVED_SOURCES = {}` |
+| Shops mit automatisch gelesenen **Shop-Preisen** (öffentlich, robots.txt/AGB geprüft) | **19 freigegeben** | Sammler in GitHub Actions, Ergebnis auf der Seite „Shop-Preise“ – Details und Begründung je Shop: `docs/PREISE.md` |
+| Echte Adapter im **Vergleich** (Suchlauf) | **0** | Im Vergleich weiterhin nur eigene Angebote; Shop-Preise sind separat sichtbar |
 | Referenz (EHG) | 1 | Immer sichtbar, Preise **manuell** (eigene Angebote/CSV) |
 | Adapter vorbereitet, nicht freigegeben | 3 | Jabimetal, Dobrosteel, Metallstore – Anbindung technisch skizziert, deaktiviert |
 | Nicht integriert / nur manuell | 29 | Nur Stammdaten + Link; Preise ausschließlich manuell. Davon 11 per Websuche recherchiert (Standorte + Quellen, siehe unten), 4 davon Hersteller |
@@ -15,7 +16,12 @@
 **Was tatsächlich funktioniert:** Demo-Adapter (synthetisch) und manuelle Angebote je Händler (Eingabe oder CSV) –
 für alle realen Händler inklusive selbst angelegter.
 
-## Warum keine echten Adapter
+## Warum keine echten Adapter im Vergleich
+
+> **Nachtrag 11.12.2026:** Die Shops wurden inzwischen über GitHub Actions direkt geprüft (robots.txt, AGB,
+> Seitenaufbau). Wo nichts dagegen spricht, werden öffentliche Preise automatisch gelesen und auf der Seite
+> „Shop-Preise“ gezeigt – siehe `docs/PREISE.md`. Der folgende Abschnitt beschreibt den Stand davor und gilt weiter für
+> den Suchlauf im Vergleich.
 
 1. **Rechtlich:** Für keinen Händler liegt eine dokumentierte Erlaubnis zum automatisierten Abruf vor
    (AGB/Nutzungsbedingungen, robots.txt, ggf. Datenbankherstellerrecht §§ 87a ff. UrhG). Die Prüfung und ggf. eine
