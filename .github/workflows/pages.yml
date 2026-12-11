@@ -21,9 +21,6 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     timeout-minutes: 15
     env:
       NEXT_TELEMETRY_DISABLED: "1"
@@ -52,8 +49,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
-      - name: Über GitHub Actions veröffentlichen
-        id: deployment
+
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    # Bei Source "Deploy from a branch" schlägt dieser Job fehl – dann liefert GitHub den Branch gh-pages aus.
+    continue-on-error: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
         uses: actions/deploy-pages@v4
-        # Bei Source "Deploy from a branch" schlägt dieser Schritt fehl – dann liefert GitHub den Branch gh-pages aus.
-        continue-on-error: true
