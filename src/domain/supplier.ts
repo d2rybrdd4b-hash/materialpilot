@@ -61,6 +61,7 @@ export const COUNTRY_LABEL: Record<string, string> = {
   NL: "Niederlande",
   FR: "Frankreich",
   XX: "fiktiv",
+  ZZ: "Land ungeprüft",
 };
 
 export function countryLabel(code: string): string {

@@ -14,7 +14,7 @@ Grundlage: `MASTER_PROMPT.md` (verbindlich). Designbilder in `design-reference/`
 |---|---|---|
 | Framework | Next.js 16 (App Router), React 19, TypeScript strict | Vorgabe |
 | Styling | Tailwind CSS 4 mit Design-Tokens in `globals.css` | Vorgabe; shadcn-CLI braucht Registry-Netz → eigene schlanke, zugängliche Komponenten im shadcn-Stil |
-| ORM/DB | Drizzle ORM + better-sqlite3 (SQLite lokal) | genau ein ORM; kein Engine-Download nötig; Schema-SQL versioniert in `src/server/db/schema.sql` |
+| ORM/DB | Drizzle ORM + better-sqlite3 (SQLite lokal) | genau ein ORM; kein Engine-Download nötig; Schema-SQL versioniert in `src/server/db/schema-sql.ts` |
 | Geld | decimal.js | keine Float-Akkumulation |
 | Validierung | Zod 4 | Eingaben, API, Importe |
 | Tests | Vitest (Domäne), Playwright (E2E, Desktop + Mobile) | Vorgabe |
