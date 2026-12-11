@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
 
+// Kartenkacheln in Tests nicht von OpenStreetMap laden (Nutzungsrichtlinie, kein Netz in CI nötig).
+const TILE_PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=", "base64");
+test.beforeEach(async ({ page }) => {
+  await page.route("https://tile.openstreetmap.org/**", (r) => r.fulfill({ status: 200, contentType: "image/png", body: TILE_PNG }));
+});
+
 test("Browser-Version: Demo-Vergleich, Radar, Persistenz, recherchierte Standorte – ohne Server", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));

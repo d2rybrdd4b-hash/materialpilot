@@ -1,6 +1,12 @@
 import { expect, test, type APIRequestContext } from "@playwright/test";
 import path from "node:path";
 
+// Kartenkacheln in Tests nicht von OpenStreetMap laden (Nutzungsrichtlinie, kein Netz in CI nötig).
+const TILE_PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=", "base64");
+test.beforeEach(async ({ page }) => {
+  await page.route("https://tile.openstreetmap.org/**", (r) => r.fulfill({ status: 200, contentType: "image/png", body: TILE_PNG }));
+});
+
 async function createRequest(request: APIRequestContext, lines: string[], dataMode = "MANUAL") {
   // Positionen über den echten Parser im Browser-Bundle zu erzeugen wäre umständlich; die API validiert serverseitig.
   const { parseLines } = await import("../../src/domain/material/parse");
