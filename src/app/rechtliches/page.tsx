@@ -21,6 +21,9 @@ export default function Page() {
           <li>Fotos und PDFs zur Sammelbestellung werden nur im Browser angezeigt und nicht hochgeladen.</li>
           <li>Keine Tracker, keine externen Schriften oder Skripte, keine KI-Dienste.</li>
           <li>Karte: Kartenbilder werden von OpenStreetMap (tile.openstreetmap.org, OpenStreetMap Foundation) geladen. Dabei werden IP-Adresse und Herkunftsseite an deren Server übertragen.</li>
+          <li>Ortssuche: Nur wenn Sie eine PLZ oder einen Ort eingeben und auf Suchen tippen, wird dieser Suchbegriff an OpenStreetMap Nominatim (nominatim.openstreetmap.org) gesendet.</li>
+          <li>Anfragen, Absenderdaten, Kundennummern und eigene Preise werden nur im Speicher Ihres Browsers abgelegt. MaterialPilot versendet keine E-Mails; Anfragen und Bestellungen öffnen Ihr eigenes E-Mail-Programm.</li>
+          <li>Lieferantendaten (Standorte, Firmen-Sammeladressen wie verkauf@ oder info@, Telefonnummern) stammen aus Impressum und Kontaktseiten der Lieferanten, jeweils mit Quellenlink. Personenbezogene Kontakte werden nicht gesammelt.</li>
           <li>Export und Löschung aller Daten unter Einstellungen.</li>
           <li>[Vollständige Datenschutzerklärung für den Mehrbenutzerbetrieb noch zu erstellen]</li>
         </ul>

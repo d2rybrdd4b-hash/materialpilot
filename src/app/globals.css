@@ -125,3 +125,22 @@
 }
 .mp-pin-dot .mp-pin-demo { position: absolute; inset: 0; margin: auto; width: 10px; height: 10px; font-size: 7px; }
 @media print { .mp-map { display: none; } }
+
+/* Startseite: dekoratives Radar im Hero */
+.mp-hero-radar {
+  border-radius: 9999px;
+  background:
+    repeating-radial-gradient(circle at center, rgb(155 203 199 / 0.18) 0 1px, transparent 1px 70px),
+    radial-gradient(circle at center, rgb(37 109 112 / 0.25), transparent 70%);
+}
+.mp-hero-radar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, rgb(155 203 199 / 0.35), transparent 22%);
+  animation: radar-sweep 6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp-hero-radar::after { animation: none; }
+}

@@ -12,6 +12,7 @@ test("Browser-Version: Demo-Vergleich, Radar, Persistenz, recherchierte Standort
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 
   await page.goto("./");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Alle Lieferanten");
   await expect(page.getByTestId("static-banner")).toContainText("Alle Daten liegen nur in diesem Browser");
   // Alle sichtbar geladenen Bilder müssen unter dem Basispfad auflösen (warten, bis sie fertig geladen sind)
   await expect.poll(() => page.evaluate(() => [...document.images].filter((i) => i.loading !== "lazy").every((i) => i.complete && i.naturalWidth > 0)), { timeout: 10_000 }).toBe(true);
@@ -38,9 +39,20 @@ test("Browser-Version: Demo-Vergleich, Radar, Persistenz, recherchierte Standort
 
   // Shop-Preise: echte Sammler-Datei wird unter dem Basispfad geladen (Liste oder leerer Zustand, nie Ladefehler)
   await page.goto("./preise/");
-  await expect(page.getByRole("heading", { name: "Shop-Preise" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Preisvergleich" })).toBeVisible();
   await expect(page.getByTestId("prices-count")).toBeVisible();
   await expect(page.getByText("Preisdatei nicht ladbar")).toHaveCount(0);
+
+  // Plattform-Seiten laufen ohne Server unter dem Basispfad
+  await page.goto("./radar/");
+  await expect(page.getByRole("heading", { name: "Lieferanten im Umkreis" })).toBeVisible();
+  await expect(page.getByTestId("supplier-radar-map")).toBeVisible();
+  await page.goto("./anfragen/");
+  await expect(page.getByRole("heading", { name: "Material anfragen" })).toBeVisible();
+  await page.goto("./lieferant/?id=ehg");
+  await expect(page.getByTestId("supplier-name")).toContainText("EHG");
+  await page.goto("./projekt/");
+  await expect(page.getByLabel("Material suchen (Freitext)")).toBeVisible();
 
   // Export als Datei
   await page.goto("./einstellungen/");

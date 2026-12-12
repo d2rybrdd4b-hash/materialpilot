@@ -87,13 +87,18 @@ export function MapRadar({
       layer.current = lf.layerGroup().addTo(m);
       map.current = m;
       m.setView([origin?.lat ?? 48.5, origin?.lon ?? 10.5], 6);
-      setTimeout(() => m.invalidateSize(), 50);
+      setTimeout(() => { if (map.current === m) m.invalidateSize({ animate: false }); }, 50);
       draw();
     });
     return () => {
       cancelled = true;
-      map.current?.remove();
+      const m = map.current;
       map.current = null;
+      if (m) {
+        m.stop(); // laufende Zoom-/Schwenk-Animation beenden, sonst Fehler beim Entfernen
+        m.off();
+        m.remove();
+      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -153,12 +158,12 @@ export function MapRadar({
     if (radius && origin) {
       const c = lf.circle([origin.lat, origin.lon], { radius: radius * 1000 });
       c.addTo(m);
-      m.fitBounds(c.getBounds(), { padding: [12, 12] });
+      m.fitBounds(c.getBounds(), { padding: [12, 12], animate: false });
       c.remove();
     } else if (bounds.length > 1) {
-      m.fitBounds(bounds, { padding: [36, 36], maxZoom: 10 });
+      m.fitBounds(bounds, { padding: [36, 36], maxZoom: 10, animate: false });
     } else if (bounds.length === 1) {
-      m.setView(bounds[0]!, 9);
+      m.setView(bounds[0]!, 9, { animate: false });
     }
   }
 

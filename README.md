@@ -5,7 +5,13 @@ Materialsuche und Sammelbestellung, nachvollziehbare Gewichts- und Preisberechnu
 Beschaffungsvarianten mit EHG als Referenzlieferant. **Gekauft wird immer direkt beim Originalhändler** –
 MaterialPilot vermittelt keine Bestellungen und wickelt keine Zahlungen ab.
 
-> **Shop-Preise (neu):** Ein Sammler liest 2× täglich öffentlich ausgewiesene Preise aus Online-Shops – nur wo
+> **Lieferanten-Plattform (neu, `docs/PLATTFORM.md`):** Startseite mit Suche, **Preisvergleich** über öffentliche
+> Shop-Preise, eigene Kundenpreise und „Preis auf Anfrage“, **Lieferanten-Radar** auf OpenStreetMap (Umkreis, Filter,
+> Kontakt), **Lieferantenprofile** mit Quellen sowie ein **Anfrage-Assistent** mit Vorlagen (Preisanfrage, Eilanfrage,
+> Rahmenvertrag, Bestellung, Kundenkonto). Anfragen gehen über das eigene E-Mail-Programm direkt an den Verkauf,
+> Angebote werden eingetragen und verglichen. Alles läuft im Browser, ohne Server und ohne Konto.
+>
+> **Shop-Preise:** Ein Sammler liest 2× täglich öffentlich ausgewiesene Preise aus Online-Shops – nur wo
 > robots.txt und AGB es zulassen (Entscheidung je Shop: `docs/PREISE.md`). Seite **Shop-Preise** (`/preise`):
 > Suche, Werkstoff-/Form-Icons, Karte, Bestpreis bei gleichem Artikel und „Bestellen“ direkt beim Shop.
 > Jeder Preis mit Zeitstempel und Quelle; Einheit/MwSt. nur, wenn der Shop sie angibt – sonst „?“. Kein Live-Preis,

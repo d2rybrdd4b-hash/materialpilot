@@ -14,7 +14,7 @@ export function VergleichePage({ items }: { items: DemandRequest[] }) {
       </header>
       {items.length === 0 ? (
         <Card className="p-6 text-sm">
-          Noch keine Vergleiche. <Link href="/" className="text-petrol-dark underline">Material suchen</Link> oder eine <Link href="/sammelbestellung" className="text-petrol-dark underline">Sammelbestellung</Link> anlegen.
+          Noch keine Vergleiche. <Link href="/projekt" className="text-petrol-dark underline">Material suchen</Link> oder eine <Link href="/sammelbestellung" className="text-petrol-dark underline">Sammelbestellung</Link> anlegen.
         </Card>
       ) : (
         <ul className="grid gap-3 md:grid-cols-2">

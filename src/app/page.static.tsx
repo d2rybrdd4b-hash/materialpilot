@@ -1,5 +1,5 @@
-import { StaticHome } from "@/static/pages";
+import { PlatformHome } from "@/components/platform/home";
 
 export default function Page() {
-  return <StaticHome />;
+  return <PlatformHome />;
 }

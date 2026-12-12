@@ -12,6 +12,7 @@ import path from "node:path";
 import { CANDIDATES } from "./candidates.mjs";
 import { parseRobots, robotsAllows } from "../prices/robots.mjs";
 import { addressFromJsonLd, addressesFromText, visibleText, roleEmails, phones } from "../prices/extract.mjs";
+import { cleanStreet, cleanCity, cleanSupplier, isPortalLink } from "./clean.mjs";
 
 const UA = "MaterialPilotBot/0.2 (+https://github.com/d2rybrdd4b-hash/materialpilot; Lieferantenverzeichnis, max. 1 Abruf/2 s)";
 const OUT = path.resolve(process.argv[2] ?? "public/suppliers/directory.json");
@@ -106,7 +107,7 @@ async function verify(c) {
   const imp = find(/impressum|imprint|legal-notice/i);
   const kontakt = find(/kontakt|contact/i);
   const standorte = find(/standort|niederlassung|filiale|locations|branches|werke/i);
-  out.portalUrl = links.find((l) => /registrier|kundenportal|kundenkonto|kunden-login|login|anmelden|e-?procurement|oci/i.test(l.text + " " + l.href) && !/logout|admin/i.test(l.href))?.href ?? null;
+  out.portalUrl = links.find((l) => isPortalLink(l.text, l.href))?.href ?? null;
   if (!out.shopUrl) out.shopUrl = links.find((l) => /(^|[/.])shop[./]|webshop|onlineshop|online-shop/i.test(l.href) || /webshop|online-?shop/i.test(l.text))?.href ?? null;
   if (imp) await fetchPage(imp, "impressum");
   if (kontakt) await fetchPage(kontakt, "kontakt");
@@ -123,8 +124,12 @@ async function verify(c) {
   }
   const seen = new Set();
   const host = new URL(home.url).host;
-  for (const a of addrs) {
-    const k = `${a.zip}|${(a.street ?? "").toLowerCase()}`;
+  for (const raw of addrs) {
+    const street = cleanStreet(raw.street);
+    const city = cleanCity(raw.city);
+    if (!city || (raw.street && !street)) continue;
+    const a = { ...raw, street, city };
+    const k = `${a.zip}|${(a.street ?? "").toLowerCase().replace(/stra(ß|ss)e|str\./g, "str").replace(/[\s.-]/g, "")}`;
     if (seen.has(k) || out.sites.length >= 12) continue;
     seen.add(k);
     const g = await geocode(a, host);
@@ -140,8 +145,7 @@ async function verify(c) {
   const rank = (e) => (/verkauf|vertrieb|sales|anfrage|angebot|order|bestell/.test(e) ? 0 : /info|office|kontakt|contact|zentrale|service/.test(e) ? 1 : 2);
   out.emails = [...em.entries()].sort((a, b) => rank(a[0]) - rank(b[0])).slice(0, 5).map(([address, sourceUrl]) => ({ address, sourceUrl }));
   out.phones = [...ph.entries()].slice(0, 3).map(([number, sourceUrl]) => ({ number, sourceUrl }));
-  if (!out.sites.length && !out.emails.length) out.status = "partial";
-  return out;
+  return cleanSupplier(out);
 }
 
 const before = prev();

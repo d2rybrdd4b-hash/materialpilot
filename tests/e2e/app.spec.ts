@@ -20,7 +20,7 @@ async function createRequest(request: APIRequestContext, lines: string[], dataMo
 }
 
 test("Einzelsuche im Demo-Modus: Fortschritt, Kennzeichnung, EHG-Referenz, Fehlerzustände", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/projekt");
   await page.getByLabel("Material suchen (Freitext)").fill("16MnCr5 rund 80, 6 m");
   const preview = page.getByTestId("parse-preview");
   await expect(preview).toContainText("16MnCr5 Rund Ø80");
@@ -184,7 +184,7 @@ test("Lieferanten: Filter und Statusanzeige", async ({ page }) => {
 
 test("Mobile/Responsive: keine horizontale Scrollpflicht", async ({ page, request }) => {
   const { id } = await createRequest(request, ["16MnCr5 Ø80 6 m", "GG25 Ø160 2,4 m"], "DEMO");
-  for (const url of ["/", "/sammelbestellung", "/lieferanten", "/einstellungen", `/vergleiche/${id}`]) {
+  for (const url of ["/", "/radar", "/anfragen", "/lieferant?id=ehg", "/projekt", "/sammelbestellung", "/lieferanten", "/einstellungen", `/vergleiche/${id}`]) {
     await page.goto(url);
     await page.waitForLoadState("networkidle");
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -247,7 +247,7 @@ test("Shop-Preise: Suche, Filter, Einheit/MwSt. ehrlich, Bestellen beim Händler
   const fixture = await import("node:fs").then((fs) => fs.readFileSync(path.join(__dirname, "../fixtures/prices-test.json"), "utf8"));
   await page.route("**/prices/latest.json", (r) => r.fulfill({ status: 200, contentType: "application/json", body: fixture }));
   await page.goto("/preise");
-  await expect(page.getByRole("heading", { name: "Shop-Preise" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Preisvergleich" })).toBeVisible();
   await expect(page.getByTestId("price-card")).toHaveCount(4);
   // Gleicher Artikel (Rund Ø40, €/kg netto) bei zwei Shops → günstigster markiert
   await expect(page.getByTestId("price-best")).toHaveCount(1);
@@ -276,4 +276,113 @@ test("Shop-Preise: Suche, Filter, Einheit/MwSt. ehrlich, Bestellen beim Händler
   // Quellen
   await page.getByTestId("prices-sources").locator("summary").click();
   await expect(page.getByTestId("prices-sources")).toContainText("robots.txt");
+});
+
+async function stubMarket(page: import("@playwright/test").Page) {
+  const fs = await import("node:fs");
+  const prices = fs.readFileSync(path.join(__dirname, "../fixtures/prices-test.json"), "utf8");
+  const dir = fs.readFileSync(path.join(__dirname, "../fixtures/directory-test.json"), "utf8");
+  await page.route("**/prices/latest.json", (r) => r.fulfill({ status: 200, contentType: "application/json", body: prices }));
+  await page.route("**/suppliers/directory.json", (r) => r.fulfill({ status: 200, contentType: "application/json", body: dir }));
+  // Lieferort Kempten vorbelegen (sonst Geolocation/Nominatim nötig)
+  await page.addInitScript(() => localStorage.setItem("mp-price-origin", JSON.stringify({ lat: 47.73, lon: 10.32, label: "87435 Kempten" })));
+}
+
+test("Plattform: Startseite mit echten Zahlen, Radar im Umkreis, Lieferantenprofil", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await stubMarket(page);
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Alle Lieferanten");
+  await expect(page.getByTestId("home-stats")).toContainText("öffentliche Shop-Preise");
+  await expect(page.getByTestId("location-chip").first()).toContainText("87435 Kempten");
+  // Suche führt in den Preisvergleich
+  await page.getByTestId("home-search").fill("rund 40 S235");
+  await page.getByTestId("home-search").press("Enter");
+  await expect(page).toHaveURL(/\/preise\?q=rund/);
+  await expect(page.getByTestId("price-card")).toHaveCount(2);
+  // Lieferanten ohne öffentliche Preise erscheinen als „Preis auf Anfrage“
+  await expect(page.getByTestId("prices-on-request")).toContainText("Testhandel Allgäu (TESTDATEN)");
+
+  // Radar: 25 km um Kempten → nur Allgäu, 200 km → auch Tirol
+  await page.goto("/radar");
+  await expect(page.getByTestId("supplier-radar-map")).toBeVisible();
+  await page.getByRole("button", { name: "25 km" }).click();
+  const list = page.getByTestId("radar-list");
+  await expect(list).toContainText("Testhandel Allgäu");
+  await expect(list).not.toContainText("Testmetall Tirol");
+  await page.getByRole("button", { name: "200 km" }).click();
+  await expect(list).toContainText("Testmetall Tirol");
+  const listToggle = page.getByRole("button", { name: /^Liste \(/ });
+  if (await listToggle.isVisible()) await listToggle.click(); // Handy: Liste statt Karte
+  await list.getByText("Testhandel Allgäu (TESTDATEN)").click();
+  const sel = page.getByTestId("radar-selected");
+  await expect(sel).toContainText("Teststraße 1, 87435 Kempten");
+  await expect(sel.getByRole("link", { name: "Kundenkonto" })).toHaveAttribute("href", "https://allgaeu.example.org/login");
+  await sel.getByRole("link", { name: /Profil/ }).click();
+  await expect(page.getByTestId("supplier-name")).toHaveText("Testhandel Allgäu (TESTDATEN)");
+  await expect(page.getByText("verkauf@allgaeu.example.org")).toBeVisible();
+  // Eigener Kundenpreis bleibt lokal gespeichert
+  await page.getByLabel("Artikel").fill("Rund 40 S235");
+  await page.getByLabel("Preis in Euro netto").fill("2,55");
+  await page.getByRole("button", { name: "Speichern" }).click();
+  await expect(page.getByTestId("customer-prices")).toContainText("2,55 €");
+  expect(errors).toEqual([]);
+});
+
+test("Anfrage-Assistent: Positionen → Lieferanten → Vorlage → Senden → Angebot → Vergleich → Bestellung", async ({ page }) => {
+  await stubMarket(page);
+  // Aus dem Preisvergleich auf die Anfrageliste
+  await page.goto("/preise");
+  await page.getByTestId("price-add-rfq").first().click();
+  await expect(page.getByTestId("cart-bar")).toContainText("1");
+  await page.getByTestId("cart-bar").click();
+  await expect(page).toHaveURL(/\/anfragen/);
+  await expect(page.getByTestId("rfq-items").locator("li")).toHaveCount(1);
+  await page.getByTestId("rfq-item-text").fill("Flachstahl 50x10 S235JR, 6 m");
+  await page.getByTestId("rfq-item-qty").fill("10");
+  await page.getByTestId("rfq-item-add").click();
+  await expect(page.getByTestId("rfq-items").locator("li")).toHaveCount(2);
+  await page.getByTestId("rfq-next").click();
+  // Lieferanten: nach Entfernung, zwei wählen
+  const sup = page.getByTestId("rfq-suppliers");
+  await sup.getByText("Testhandel Allgäu (TESTDATEN)").click();
+  await sup.getByText("Testmetall Tirol (TESTDATEN)").click();
+  await page.getByTestId("rfq-next").click();
+  await page.getByRole("radio", { name: /Eilanfrage/ }).click();
+  await page.getByLabel("Projekt / Betreff").fill("Halle 3");
+  await page.getByTestId("rfq-create").click();
+  // Je Lieferant eine eigene Mail an die öffentliche Firmenadresse
+  const cards = page.getByTestId("mail-card");
+  await expect(cards).toHaveCount(2);
+  const first = cards.filter({ hasText: "Testhandel Allgäu" });
+  await expect(first.getByTestId("mail-open")).toHaveAttribute("href", /^mailto:verkauf@allgaeu\.example\.org\?subject=EILANFRAGE/);
+  await expect(first.getByTestId("mail-body")).toContainText("2. Flachstahl 50x10 S235JR, 6 m");
+  await expect(first.getByTestId("mail-body")).toContainText("Menge: 10 Stk");
+  await first.getByTestId("mail-mark-sent").click();
+  await cards.filter({ hasText: "Testmetall Tirol" }).getByTestId("mail-mark-sent").click();
+  await page.getByRole("button", { name: "Zum Ausgang" }).click();
+  // Angebote eintragen
+  const out = page.getByTestId("outbox");
+  await out.getByTestId("answer-open").first().click();
+  await page.getByTestId("answer-price").nth(1).fill("4,20");
+  await page.getByLabel("Angebotsnummer").fill("AN-1");
+  await page.getByTestId("answer-save").click();
+  await out.getByTestId("answer-open").nth(1).click();
+  await page.getByTestId("answer-price").nth(1).fill("3,95");
+  await page.getByTestId("answer-save").click();
+  const cmp = page.getByTestId("offer-compare");
+  await expect(cmp).toContainText("3,95 €");
+  await expect(cmp.locator("td.text-ok")).toContainText("3,95");
+  await expect(cmp).toContainText("unbekannt"); // Fracht nicht angegeben → unbekannt, nicht 0
+  // Bestellung aus dem Angebot
+  await out.getByTestId("order-open").first().click();
+  await expect(page.getByTestId("mail-body")).toContainText("hiermit bestellen wir");
+  await page.getByTestId("mail-open").evaluate((a) => a.removeAttribute("href"));
+  await page.getByTestId("mail-open").click();
+  await page.keyboard.press("Escape");
+  await expect(out).toContainText("Bestellt");
+  // Kundenpreise aus Angeboten erscheinen im Preisvergleich
+  await page.goto("/preise");
+  await expect(page.getByTestId("prices-mine")).toContainText("Flachstahl 50x10");
 });

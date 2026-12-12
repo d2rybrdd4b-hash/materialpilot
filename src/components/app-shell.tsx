@@ -3,17 +3,21 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Search, ListChecks, Scale, Building2, Settings, Tags } from "lucide-react";
+import { Home, ListChecks, Scale, Building2, Settings, Tags, Radar, Send, Calculator } from "lucide-react";
 import type { ReactNode } from "react";
 import { cx } from "./ui";
 import { asset } from "./paths";
+import { CartBar } from "./platform/bits";
 
 const NAV = [
-  { href: "/preise", label: "Shop-Preise", short: "Preise", icon: Tags },
-  { href: "/", label: "Anfrage & Vergleich", short: "Anfrage", icon: Search },
+  { href: "/", label: "Start", short: "Start", icon: Home },
+  { href: "/preise", label: "Preisvergleich", short: "Preise", icon: Tags },
+  { href: "/radar", label: "Lieferanten-Radar", short: "Radar", icon: Radar },
+  { href: "/anfragen", label: "Anfragen & Bestellen", short: "Anfragen", icon: Send },
+  { href: "/lieferanten", label: "Lieferanten", short: "Lieferanten", icon: Building2 },
+  { href: "/projekt", label: "Projekt-Rechner", short: "Projekt", icon: Calculator },
   { href: "/sammelbestellung", label: "Sammelbestellung", short: "Sammel", icon: ListChecks },
   { href: "/vergleiche", label: "Vergleiche", short: "Vergleiche", icon: Scale },
-  { href: "/lieferanten", label: "Lieferanten", short: "Lieferanten", icon: Building2 },
   { href: "/einstellungen", label: "Einstellungen", short: "Einstellungen", icon: Settings },
 ];
 
@@ -77,6 +81,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <main id="main" className="mx-auto w-full max-w-[1280px] flex-1 px-4 pb-28 pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-8">
           {children}
         </main>
+        <CartBar />
 
         {/* Mobile-Navigation unten (5 Ziele) */}
         <nav aria-label="Hauptnavigation mobil" className="no-print fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">

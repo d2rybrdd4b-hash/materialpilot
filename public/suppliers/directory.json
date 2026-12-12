@@ -18,7 +18,7 @@
    "sites": [
     {
      "label": "Dornbirn",
-     "street": "OG Wallenmahd 54",
+     "street": "Wallenmahd 54",
      "zip": "6850",
      "city": "Dornbirn",
      "lat": 47.3504,
@@ -29,7 +29,7 @@
     },
     {
      "label": "Kirchham",
-     "street": "Kirchham Kirchham 33a",
+     "street": "Kirchham 33a",
      "zip": "4656",
      "city": "Kirchham",
      "lat": 47.97202,
@@ -72,10 +72,10 @@
      "kind": "standorte"
     },
     {
-     "label": "Altstätten Switzerland",
+     "label": "Altstätten",
      "street": "Unterfeldstrasse 8",
      "zip": "9450",
-     "city": "Altstätten Switzerland",
+     "city": "Altstätten",
      "lat": 47.37842,
      "lon": 9.55921,
      "precision": "address",
@@ -83,12 +83,7 @@
      "kind": "standorte"
     }
    ],
-   "emails": [
-    {
-     "address": "info@pader-stahl.de",
-     "sourceUrl": "https://www.ehg-stahl.com/de/kontakt-und-standorte"
-    }
-   ],
+   "emails": [],
    "phones": [
     {
      "number": "+43 5572 391 - 0",
@@ -175,17 +170,6 @@
    "sites": [
     {
      "label": "Mülheim an der Ruhr",
-     "street": "Gebäude 397",
-     "zip": "45473",
-     "city": "Mülheim an der Ruhr",
-     "lat": 51.44352,
-     "lon": 6.88956,
-     "precision": "city",
-     "sourceUrl": "https://www.salzgitter-mannesmann-stahlhandel.de/de/",
-     "kind": "home"
-    },
-    {
-     "label": "Mülheim an der Ruhr",
      "street": "Wiesenstraße 36",
      "zip": "45473",
      "city": "Mülheim an der Ruhr",
@@ -196,12 +180,7 @@
      "kind": "impressum"
     }
    ],
-   "emails": [
-    {
-     "address": "info@szmh-group.com",
-     "sourceUrl": "https://www.salzgitter-mannesmann-stahlhandel.de/de/kontakt/impressum.html"
-    }
-   ],
+   "emails": [],
    "phones": [
     {
      "number": "049208207720",
@@ -254,10 +233,10 @@
      "kind": "home"
     },
     {
-     "label": "Memmingen Kontaktdaten",
+     "label": "Memmingen",
      "street": "Alpenstraße 15",
      "zip": "87700",
-     "city": "Memmingen Kontaktdaten",
+     "city": "Memmingen",
      "lat": null,
      "lon": null,
      "precision": null,
@@ -293,7 +272,7 @@
     "STAINLESS"
    ],
    "website": "https://www.damstahl.de/en/",
-   "status": "partial",
+   "status": "ok",
    "checkedAt": "2026-12-12T10:01:07.954Z",
    "sites": [],
    "emails": [],
@@ -304,7 +283,7 @@
     }
    ],
    "shopUrl": "https://www.damstahl.de/en/about/news/enter-your-own-article-numbers/",
-   "portalUrl": "https://www.damstahl.de/en/about/csr/",
+   "portalUrl": null,
    "note": null
   },
   {
@@ -353,37 +332,15 @@
    "checkedAt": "2026-12-12T10:01:17.977Z",
    "sites": [
     {
-     "label": "Talheim am Neckar in",
-     "street": "Kontakt Schindersgrube 8",
+     "label": "Talheim am Neckar",
+     "street": "Schindersgrube 8",
      "zip": "74388",
-     "city": "Talheim am Neckar in",
+     "city": "Talheim am Neckar",
      "lat": 48.49025,
      "lon": 8.65727,
      "precision": "city",
      "sourceUrl": "https://mastel.de/",
      "kind": "home"
-    },
-    {
-     "label": "Talheim am Neckar",
-     "street": "GmbH Schindersgrube 8",
-     "zip": "74388",
-     "city": "Talheim am Neckar",
-     "lat": 48.48813,
-     "lon": 8.66352,
-     "precision": "city",
-     "sourceUrl": "https://mastel.de/impressum/",
-     "kind": "impressum"
-    },
-    {
-     "label": "Talheim am Neckar",
-     "street": "Ihr Weg zu uns Mastel Metall GmbH Schindersgrube 8",
-     "zip": "74388",
-     "city": "Talheim am Neckar",
-     "lat": 48.48813,
-     "lon": 8.66352,
-     "precision": "city",
-     "sourceUrl": "https://mastel.de/kontakt/",
-     "kind": "kontakt"
     }
    ],
    "emails": [
@@ -445,7 +402,7 @@
     }
    ],
    "shopUrl": null,
-   "portalUrl": "https://swisssteel-group.com/de/nachhaltigkeit/ethik-compliance/corporate-social-responsibility",
+   "portalUrl": null,
    "note": null
   },
   {
@@ -495,33 +452,11 @@
    "sites": [
     {
      "label": "Berlin",
-     "street": "Bessemerstra�e 76 B",
+     "street": "Bessemerstraße 76B",
      "zip": "12103",
      "city": "Berlin",
      "lat": 52.464,
      "lon": 13.37463,
-     "precision": "city",
-     "sourceUrl": "https://www.gemmel-metalle.de/",
-     "kind": "home"
-    },
-    {
-     "label": "Riffelblech Duett-Muster Alle Legierungen",
-     "street": "Alle Legierungen 5083",
-     "zip": "5754",
-     "city": "Riffelblech Duett-Muster Alle Legierungen",
-     "lat": null,
-     "lon": null,
-     "precision": null,
-     "sourceUrl": "https://www.gemmel-metalle.de/",
-     "kind": "home"
-    },
-    {
-     "label": "Rohre",
-     "street": "Alle Legierungen 6060",
-     "zip": "6082",
-     "city": "Rohre",
-     "lat": 51.31638,
-     "lon": 8.00919,
      "precision": "city",
      "sourceUrl": "https://www.gemmel-metalle.de/",
      "kind": "home"
@@ -605,39 +540,6 @@
      "precision": "address",
      "sourceUrl": "https://www.stahl-shop24.de/",
      "kind": "home"
-    },
-    {
-     "label": "Crinitzberg Kontakt in",
-     "street": "GmbH Gewerbepark 6-8",
-     "zip": "08147",
-     "city": "Crinitzberg Kontakt in",
-     "lat": null,
-     "lon": null,
-     "precision": null,
-     "sourceUrl": "https://www.stahl-shop24.de/",
-     "kind": "home"
-    },
-    {
-     "label": "Crinitzberg",
-     "street": "Behr Gewerbepark 6 -8",
-     "zip": "08147",
-     "city": "Crinitzberg",
-     "lat": 50.57094,
-     "lon": 12.50215,
-     "precision": "city",
-     "sourceUrl": "https://www.stahl-shop24.de/Impressum/",
-     "kind": "impressum"
-    },
-    {
-     "label": "Crinitzberg",
-     "street": "GmbH Gewerbepark 6 -8",
-     "zip": "08147",
-     "city": "Crinitzberg",
-     "lat": 50.57094,
-     "lon": 12.50215,
-     "precision": "city",
-     "sourceUrl": "https://www.stahl-shop24.de/Kontaktformular/",
-     "kind": "kontakt"
     }
    ],
    "emails": [
@@ -674,28 +576,6 @@
      "precision": "address",
      "sourceUrl": "https://www.kicherer.de/",
      "kind": "home"
-    },
-    {
-     "label": "Ellwangen",
-     "street": "Ludwig-Lutz-Str. 4",
-     "zip": "73479",
-     "city": "Ellwangen",
-     "lat": 48.94937,
-     "lon": 10.17688,
-     "precision": "address",
-     "sourceUrl": "https://www.kicherer.de/impressum",
-     "kind": "impressum"
-    },
-    {
-     "label": "Ellwangen",
-     "street": "Postfach 1261",
-     "zip": "73479",
-     "city": "Ellwangen",
-     "lat": 48.96398,
-     "lon": 10.18115,
-     "precision": "city",
-     "sourceUrl": "https://www.kicherer.de/kontaktoeffnungszeiten",
-     "kind": "kontakt"
     }
    ],
    "emails": [
@@ -801,21 +681,10 @@
      "kind": "home"
     },
     {
-     "label": "Lüdenscheid Anlieferzeiten Mo-Fr",
-     "street": "Sachsenstrasse 3",
-     "zip": "58509",
-     "city": "Lüdenscheid Anlieferzeiten Mo-Fr",
-     "lat": null,
-     "lon": null,
-     "precision": null,
-     "sourceUrl": "https://normalien.de/services/impressum/",
-     "kind": "impressum"
-    },
-    {
-     "label": "Lüdenscheid Kontakt",
+     "label": "Lüdenscheid",
      "street": "Volmestrasse 57",
      "zip": "58515",
-     "city": "Lüdenscheid Kontakt",
+     "city": "Lüdenscheid",
      "lat": 51.2373,
      "lon": 7.6799,
      "precision": "city",
@@ -850,7 +719,7 @@
    "emails": [],
    "phones": [],
    "shopUrl": null,
-   "portalUrl": "https://www.metall-express.de/epages/63840625.sf/de_DE/?ObjectPath=/Shops/63840625&amp;ViewAction=ViewMyAccount&amp;LastViewAction=ViewMyAccount&amp;HideNotice=1",
+   "portalUrl": null,
    "note": null
   },
   {
@@ -918,10 +787,6 @@
    ],
    "emails": [
     {
-     "address": "info@nnax.de",
-     "sourceUrl": "https://www.wilmsmetall.de/impressum/"
-    },
-    {
      "address": "mail@wilmsmetall.de",
      "sourceUrl": "https://www.wilmsmetall.de/"
     }
@@ -966,17 +831,6 @@
      "lat": 51.07519,
      "lon": 6.99219,
      "precision": "address",
-     "sourceUrl": "https://www.prokilo.de/unternehmen/impressum/",
-     "kind": "impressum"
-    },
-    {
-     "label": "Düsseldorf Verantwortlich",
-     "street": "Halle 8",
-     "zip": "40233",
-     "city": "Düsseldorf Verantwortlich",
-     "lat": null,
-     "lon": null,
-     "precision": null,
      "sourceUrl": "https://www.prokilo.de/unternehmen/impressum/",
      "kind": "impressum"
     }
@@ -1270,10 +1124,10 @@
      "kind": "standorte"
     },
     {
-     "label": "Zemun Srbija",
-     "street": "Novi Sad 194d",
+     "label": "Zemun",
+     "street": "Sad 194d",
      "zip": "11080",
-     "city": "Zemun Srbija",
+     "city": "Zemun",
      "lat": null,
      "lon": null,
      "precision": null,
@@ -1281,10 +1135,10 @@
      "kind": "standorte"
     },
     {
-     "label": "Brunico Italia",
-     "street": "Anello Nord 25",
+     "label": "Brunico",
+     "street": "Nord 25",
      "zip": "39031",
-     "city": "Brunico Italia",
+     "city": "Brunico",
      "lat": null,
      "lon": null,
      "precision": null,
@@ -1298,19 +1152,7 @@
      "sourceUrl": "https://www.schachermayer.at/"
     },
     {
-     "address": "info@schachermayer.cz",
-     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/"
-    },
-    {
      "address": "info@schachermayer.de",
-     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/"
-    },
-    {
-     "address": "info@schachermayer.sk",
-     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/"
-    },
-    {
-     "address": "info@schachermayer.pl",
      "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/"
     }
    ],
@@ -1329,7 +1171,7 @@
     }
    ],
    "shopUrl": "https://webshop.schachermayer.com/cat/de-AT",
-   "portalUrl": "https://www.schachermayer.at/unternehmen/newsletter/",
+   "portalUrl": null,
    "note": null
   },
   {
@@ -1362,7 +1204,7 @@
    "sites": [
     {
      "label": "Praha",
-     "street": "V Celnici 1028/10",
+     "street": "Celnici 1028/10",
      "zip": "117 21",
      "city": "Praha",
      "lat": 50.08819,
@@ -1444,17 +1286,6 @@
      "kind": "home"
     },
     {
-     "label": "Kapfenberg",
-     "street": "Mariazeller-Straße 25",
-     "zip": "8605",
-     "city": "Kapfenberg",
-     "lat": 47.44497,
-     "lon": 15.28295,
-     "precision": "address",
-     "sourceUrl": "https://www.bohler-edelstahl.com/de-at/impressum/",
-     "kind": "impressum"
-    },
-    {
      "label": "Mürzzuschlag",
      "street": "Böhler-Gasse 1",
      "zip": "8680",
@@ -1464,38 +1295,11 @@
      "precision": "address",
      "sourceUrl": "https://www.bohler-edelstahl.com/de-at/impressum/",
      "kind": "impressum"
-    },
-    {
-     "label": "Kapfenberg",
-     "street": "Mariazellerstraße 25",
-     "zip": "8605",
-     "city": "Kapfenberg",
-     "lat": 47.44497,
-     "lon": 15.28295,
-     "precision": "address",
-     "sourceUrl": "https://www.bohler-edelstahl.com/de-at/kontakt/",
-     "kind": "kontakt"
     }
    ],
    "emails": [
     {
-     "address": "sales@bhinnekabajanas.com",
-     "sourceUrl": "https://www.bohler-edelstahl.com/de-at/kontakt/"
-    },
-    {
-     "address": "sales@bohler-bohlasia.com.my",
-     "sourceUrl": "https://www.bohler-edelstahl.com/de-at/kontakt/"
-    },
-    {
-     "address": "sales@specialsteel.info",
-     "sourceUrl": "https://www.bohler-edelstahl.com/de-at/kontakt/"
-    },
-    {
      "address": "verkauf@boehlerstahl.at",
-     "sourceUrl": "https://www.bohler-edelstahl.com/de-at/kontakt/"
-    },
-    {
-     "address": "sales@sten.fi",
      "sourceUrl": "https://www.bohler-edelstahl.com/de-at/kontakt/"
     }
    ],
@@ -1529,19 +1333,7 @@
    "website": "https://www.d-a.ch/da/de/",
    "status": "ok",
    "checkedAt": "2026-12-12T10:06:35.566Z",
-   "sites": [
-    {
-     "label": "Zürich Helsana",
-     "street": "Zürich 80",
-     "zip": "8081",
-     "city": "Zürich Helsana",
-     "lat": 47.37755,
-     "lon": 8.54411,
-     "precision": "city",
-     "sourceUrl": "https://www.d-a.ch/kontaktfinder",
-     "kind": "kontakt"
-    }
-   ],
+   "sites": [],
    "emails": [],
    "phones": [
     {
@@ -1575,28 +1367,6 @@
      "precision": "address",
      "sourceUrl": "https://www.schmobi.ch/",
      "kind": "home"
-    },
-    {
-     "label": "Wil SG Downloads AGB",
-     "street": "Postfach 238",
-     "zip": "9501",
-     "city": "Wil SG Downloads AGB",
-     "lat": null,
-     "lon": null,
-     "precision": null,
-     "sourceUrl": "https://www.schmobi.ch/",
-     "kind": "home"
-    },
-    {
-     "label": "Wil SG",
-     "street": "Schweiz Postfach 238",
-     "zip": "9501",
-     "city": "Wil SG",
-     "lat": 47.45838,
-     "lon": 9.03921,
-     "precision": "city",
-     "sourceUrl": "https://www.schmobi.ch/datenschutz-impressum/",
-     "kind": "impressum"
     }
    ],
    "emails": [
@@ -1656,7 +1426,7 @@
     }
    ],
    "shopUrl": null,
-   "portalUrl": "https://www.prometall.ch/de/blog/zu-besuch-bei-academic-motorsports-association-of-zurich-2",
+   "portalUrl": null,
    "note": null
   },
   {
@@ -1670,19 +1440,7 @@
    "website": "https://www.montanstahl.com/",
    "status": "ok",
    "checkedAt": "2026-12-12T10:07:15.168Z",
-   "sites": [
-    {
-     "label": "Stabio Switzerland Phone Numbers",
-     "street": "Industrial Zone 5",
-     "zip": "6855",
-     "city": "Stabio Switzerland Phone Numbers",
-     "lat": null,
-     "lon": null,
-     "precision": null,
-     "sourceUrl": "https://www.montanstahl.com/",
-     "kind": "home"
-    }
-   ],
+   "sites": [],
    "emails": [],
    "phones": [
     {
@@ -1695,7 +1453,7 @@
     }
    ],
    "shopUrl": null,
-   "portalUrl": "https://www.montanstahl.com/about/social-responsibility/",
+   "portalUrl": null,
    "note": null
   },
   {

@@ -44,11 +44,11 @@ export function StaticRuntime({ children }: { children: React.ReactNode }) {
   if (state === "loading") return <p className="py-10 text-sm text-muted" role="status">Lokale Datenbank wird geladen …</p>;
   return (
     <>
-      <p className="mb-4 rounded-md border border-line bg-white px-3 py-2 text-xs text-muted" data-testid="static-banner">
-        <strong className="text-graphite">Browser-Version:</strong> Alle Daten liegen nur in diesem Browser (IndexedDB). Kein Server, keine Händlerabfragen –
-        Demo-Suchlauf und eigene Angebote funktionieren. Sichern über Einstellungen → Export.
-      </p>
       {children}
+      <p className="mt-10 rounded-md border border-line bg-white px-3 py-2 text-xs text-muted" data-testid="static-banner">
+        <strong className="text-graphite">Browser-Version:</strong> Alle Daten liegen nur in diesem Browser (Anfragen, eigene Preise, Vergleiche). Kein Konto, kein Server –
+        Anfragen gehen über Ihr E-Mail-Programm direkt an die Lieferanten. Sichern über Einstellungen → Export.
+      </p>
     </>
   );
 }

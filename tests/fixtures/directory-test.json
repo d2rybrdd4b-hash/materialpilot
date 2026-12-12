@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-12T00:00:00.000Z",
+ "note": "TESTDATEN – kein echtes Verzeichnis",
+ "suppliers": [
+  { "id": "test-allgaeu", "name": "Testhandel Allgäu (TESTDATEN)", "type": "DISTRIBUTOR", "groups": ["STEEL", "STAINLESS"], "website": "https://allgaeu.example.org/", "status": "ok", "checkedAt": "2026-12-12T00:00:00.000Z",
+    "sites": [{ "label": "Kempten", "street": "Teststraße 1", "zip": "87435", "city": "Kempten", "lat": 47.7267, "lon": 10.3139, "precision": "address", "sourceUrl": "https://allgaeu.example.org/impressum", "kind": "impressum" }],
+    "emails": [{ "address": "verkauf@allgaeu.example.org", "sourceUrl": "https://allgaeu.example.org/kontakt" }],
+    "phones": [{ "number": "+49 831 000000", "sourceUrl": "https://allgaeu.example.org/kontakt" }],
+    "shopUrl": null, "portalUrl": "https://allgaeu.example.org/login", "note": null },
+  { "id": "test-tirol", "name": "Testmetall Tirol (TESTDATEN)", "type": "DISTRIBUTOR", "groups": ["STEEL", "ALUMINIUM"], "website": "https://tirol.example.org/", "status": "ok", "checkedAt": "2026-12-12T00:00:00.000Z",
+    "sites": [{ "label": "Innsbruck", "street": "Testweg 2", "zip": "6020", "city": "Innsbruck", "lat": 47.2692, "lon": 11.4041, "precision": "address", "sourceUrl": "https://tirol.example.org/impressum", "kind": "impressum" }],
+    "emails": [{ "address": "office@tirol.example.org", "sourceUrl": "https://tirol.example.org/kontakt" }],
+    "phones": [], "shopUrl": null, "portalUrl": null, "note": null }
+ ]
+}

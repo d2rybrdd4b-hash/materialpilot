@@ -1,8 +1,5 @@
-import { SearchHome } from "@/components/search-home";
-import { getSettings } from "@/server/repo";
-
-export const dynamic = "force-dynamic";
+import { PlatformHome } from "@/components/platform/home";
 
 export default function Page() {
-  return <SearchHome settings={getSettings()} />;
+  return <PlatformHome />;
 }

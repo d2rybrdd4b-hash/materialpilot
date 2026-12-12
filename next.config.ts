@@ -10,7 +10,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://tile.openstreetmap.org",
   "font-src 'self'",
-  "connect-src 'self'" + (isDev ? " ws:" : ""),
+  "connect-src 'self' https://nominatim.openstreetmap.org" + (isDev ? " ws:" : ""),
   "frame-src 'self' blob:",
   "object-src 'self' blob:",
   "base-uri 'self'",

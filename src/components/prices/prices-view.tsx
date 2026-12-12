@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import {
   Search, Clock, ExternalLink, Map as MapIcon, LayoutGrid, LocateFixed, MapPin, CheckCircle2, Ban, Hand, Info, X,
-  ArrowUpDown, Store, RefreshCw, SearchX, Trophy,
+  ArrowUpDown, Store, RefreshCw, SearchX, Trophy, Plus, KeyRound, MessageSquareText, ArrowRight,
 } from "lucide-react";
 import { asset } from "../paths";
 import { AssetIcon, Badge, cx } from "../ui";
@@ -17,6 +17,11 @@ import { parseLine } from "@/domain/material/parse";
 import { REAL_SUPPLIERS } from "@/server/suppliers-registry";
 import { distanceKm } from "@/domain/geo";
 import { shortName } from "../radar/radar-view";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useOrigin, useCart, useCustomerPrices, uid } from "@/platform/store";
+import { useMarket, useSortedSuppliers } from "@/platform/market";
+import { Monogram, AccessIcons } from "../platform/bits";
 
 const GROUPS: Array<{ id: OfferGroup; photo: string | null }> = [
   { id: "STEEL", photo: "steel" },
@@ -36,12 +41,6 @@ const SHAPES: Array<{ id: OfferShape; icon: string | null }> = [
 ];
 const UNITS: Array<ShopOffer["unit"]> = ["kg", "m", "piece"];
 
-interface Origin {
-  lat: number;
-  lon: number;
-  label: string;
-}
-const ORIGIN_KEY = "mp-price-origin";
 
 function money(price: string, currency: string | null): string {
   const n = Number(price);
@@ -75,7 +74,12 @@ export function PricesView() {
   const [shop, setShop] = useState<string | null>(null);
   const [view, setView] = useState<"list" | "map">("list");
   const [sort, setSort] = useState<"price" | "distance">("price");
-  const [origin, setOrigin] = useState<Origin | null>(null);
+  const [origin, setStoredOrigin] = useOrigin();
+  const [cart, setCart] = useCart();
+  const [customerPrices] = useCustomerPrices();
+  const market = useMarket();
+  const nearSuppliers = useSortedSuppliers(market, origin);
+  const router = useRouter();
   const [picking, setPicking] = useState(false);
   const [limit, setLimit] = useState(60);
   const [geoMsg, setGeoMsg] = useState<string | null>(null);
@@ -96,25 +100,22 @@ export function PricesView() {
   useEffect(() => {
     // Einmalig nach dem Mount: gespeicherten Lieferort lesen, Preisdatei laden
     void (async () => {
-      try {
-        const o = JSON.parse(localStorage.getItem(ORIGIN_KEY) ?? "null") as Origin | null;
-        if (o && typeof o.lat === "number" && typeof o.lon === "number") setOrigin(o);
-      } catch {
-        /* ignorieren */
-      }
       // Direktaufruf mit Suchbegriff (?q=…) oder Karte (#karte)
       const sp = new URLSearchParams(window.location.search);
       if (sp.get("q")) setQ(sp.get("q")!.slice(0, 80));
+      if (sp.get("shop")) setShop(sp.get("shop")!.slice(0, 60));
       if (window.location.hash === "#karte") setView("map");
       await load();
     })();
   }, [load]);
 
-  const saveOrigin = (o: Origin | null) => {
-    setOrigin(o);
-    if (o) localStorage.setItem(ORIGIN_KEY, JSON.stringify(o));
-    else localStorage.removeItem(ORIGIN_KEY);
+  const saveOrigin = (o: { lat: number; lon: number; label: string } | null) => {
+    setStoredOrigin(o);
     if (o) setSort("distance");
+  };
+  const inCart = (text: string) => cart.some((c) => c.text === text);
+  const addToCart = (text: string, refUrl: string | null) => {
+    if (!inCart(text)) setCart((c) => [...c, { id: uid(), text, qty: "", unit: "Stk", note: "", refUrl }]);
   };
 
   const locate = () => {
@@ -213,13 +214,16 @@ export function PricesView() {
     setQ("");
   };
   const okShops = (file?.shops ?? []).filter((s) => s.auto && s.state !== "skipped");
+  const myPrices = customerPrices.filter((p) => !q.trim() || words.every((w) => `${p.text} ${p.supplierName}`.toLowerCase().includes(w)));
+  const wantGroup: OfferGroup | null = group ?? (parsedQ?.group as OfferGroup | undefined) ?? null;
+  const requestSuppliers = nearSuppliers.filter(({ s }) => s.priceCount === 0 && (s.emails.length > 0 || s.phones.length > 0 || !!s.website) && (!wantGroup || s.groups.includes(wantGroup))).slice(0, 6);
 
   return (
     <div className="space-y-4">
       {/* Kopf: Titel, Stand, Ansicht */}
       <div className="flex flex-wrap items-center gap-2">
         <h1 className="mr-auto flex items-center gap-2 text-2xl font-bold tracking-tight">
-          <AssetIcon name="price" size={26} className="text-petrol" /> Shop-Preise
+          <AssetIcon name="price" size={26} className="text-petrol" /> Preisvergleich
         </h1>
         {file?.generatedAt && (
           <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs text-muted ring-1 ring-line" title={`Letzter Abruf: ${new Date(file.generatedAt).toLocaleString("de-DE")}`} data-testid="prices-stand">
@@ -375,9 +379,14 @@ export function PricesView() {
                     {o.variants && <Badge tone="info" className="ml-1" title="Mehrere Maße/Längen – Preis ist der niedrigste">{o.variants} Varianten</Badge>}
                   </span>
                 </p>
-                <a href={o.url} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-petrol px-4 py-2.5 text-sm font-semibold text-white hover:bg-petrol-dark" data-testid="price-order">
-                  Bestellen <ExternalLink size={15} aria-hidden />
-                </a>
+                <span className="flex shrink-0 flex-col items-end gap-1.5">
+                  <a href={o.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-petrol px-4 py-2.5 text-sm font-semibold text-white hover:bg-petrol-dark" data-testid="price-order">
+                    Bestellen <ExternalLink size={15} aria-hidden />
+                  </a>
+                  <button type="button" onClick={() => addToCart(o.name ?? o.url, o.url)} disabled={inCart(o.name ?? o.url)} className="inline-flex items-center gap-1 text-xs font-semibold text-petrol disabled:text-muted" data-testid="price-add-rfq">
+                    {inCart(o.name ?? o.url) ? <><CheckCircle2 size={13} aria-hidden /> auf der Anfrageliste</> : <><Plus size={13} aria-hidden /> Zur Anfrage</>}
+                  </button>
+                </span>
               </div>
             </li>
           );
@@ -387,6 +396,49 @@ export function PricesView() {
         <div className="text-center">
           <button type="button" onClick={() => setLimit(limit + 60)} className="rounded-full bg-white px-5 py-2 text-sm font-semibold ring-1 ring-line hover:ring-petrol">Mehr anzeigen ({sorted.length - limit})</button>
         </div>
+      )}
+
+      {/* Ihre Kundenpreise (aus Angeboten/Kundenportal, nur lokal) */}
+      {myPrices.length > 0 && (
+        <section aria-labelledby="my-prices" className="rounded-2xl bg-petrol-soft/60 p-4 ring-1 ring-petrol/20" data-testid="prices-mine">
+          <h2 id="my-prices" className="flex items-center gap-2 font-bold"><KeyRound size={18} className="text-petrol" aria-hidden /> Ihre Kundenpreise</h2>
+          <p className="text-xs text-muted">Aus Ihren Angeboten und Kundenportalen. Nur in diesem Browser gespeichert, mit Datum.</p>
+          <ul className="mt-2 divide-y divide-petrol/10">
+            {myPrices.slice(0, 8).map((p) => (
+              <li key={p.id} className="flex items-center gap-3 py-2 text-sm">
+                <Link href={`/lieferant?id=${encodeURIComponent(p.supplierId)}`} className="w-40 shrink-0 truncate font-semibold hover:underline">{p.supplierName}</Link>
+                <span className="min-w-0 flex-1 truncate">{p.text}</span>
+                <span className="font-bold tabular-nums">{money(p.price, "EUR")} / {p.unit}</span>
+                <span className="hidden text-xs text-muted sm:inline">{new Date(p.date).toLocaleDateString("de-DE")}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Preis auf Anfrage: Lieferanten ohne öffentliche Preise, die das Material führen */}
+      {requestSuppliers.length > 0 && (
+        <section aria-labelledby="on-request" className="rounded-2xl bg-white p-4 ring-1 ring-line sm:p-5" data-testid="prices-on-request">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2 id="on-request" className="flex items-center gap-2 font-bold"><MessageSquareText size={18} className="text-warn" aria-hidden /> Weitere Lieferanten – Preis auf Anfrage</h2>
+              <p className="text-xs text-muted">Kein öffentlicher Preis. Ihren Preis bekommen Sie per Anfrage oder im Kundenkonto.{origin ? ` Sortiert nach Nähe zu ${origin.label}.` : ""}</p>
+            </div>
+            <Link href="/radar" className="inline-flex items-center gap-1 text-sm font-semibold text-petrol">Alle auf der Karte <ArrowRight size={14} aria-hidden /></Link>
+          </div>
+          <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+            {requestSuppliers.map(({ s, km }) => (
+              <li key={s.id} className="flex min-w-0 items-center gap-3 rounded-xl bg-paper/60 p-3 ring-1 ring-line">
+                <Monogram name={s.name} size={36} reference={s.reference} />
+                <span className="min-w-0 flex-1">
+                  <Link href={`/lieferant?id=${encodeURIComponent(s.id)}`} className="block truncate text-sm font-semibold hover:underline">{s.name}</Link>
+                  <span className="mt-1 flex items-center gap-1.5 text-xs text-muted"><AccessIcons s={s} compact />{km !== null && <span>{Math.round(km)} km</span>}</span>
+                </span>
+                <button type="button" onClick={() => { if (q.trim()) addToCart(q.trim(), null); router.push(`/anfragen?s=${encodeURIComponent(s.id)}`); }} className="shrink-0 rounded-full bg-petrol px-3 py-1.5 text-xs font-semibold text-white" data-testid="request-supplier">Anfragen</button>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {/* Quellen */}
