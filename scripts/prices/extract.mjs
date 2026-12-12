@@ -287,8 +287,8 @@ export function addressFromJsonLd(html) {
   return null;
 }
 
-const STREET = "([A-ZÄÖÜ][A-Za-zÄÖÜäöüß.\\- ]{1,40}?(?:[Ss]traße|[Ss]trasse|[Ss]tr\\.|[Ww]eg|[Gg]asse|[Pp]latz|[Aa]llee|[Rr]ing|[Dd]amm|ufer|feld|park|zeile|hof|chaussee|steig|berg|markt|[A-ZÄÖÜ][a-zäöüß]+)\\s*\\d{1,4}(?!\\d)(?:\\s?[a-zA-Z]\\b)?(?:\\s*[-/]\\s*\\d{1,4}[a-zA-Z]?)?)";
-const ZIPCITY = "(?:(?:D|A|AT|DE|CZ|SK|CH)\\s*[- ]\\s*)?(?<!\\d)(\\d{5}|\\d{4}|\\d{3}\\s\\d{2})(?!\\d)\\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß.\\-]+(?:\\s(?:am|an|im|bei|ob|in|der|[A-ZÄÖÜ][A-Za-zäöüß.\\-]+)){0,3})";
+const STREET = "([A-ZÄÖÜ](?:[a-zäöüß]{3,30}|[A-Za-zÄÖÜäöüß.\\- ]{1,40}?(?:[Ss]traße|[Ss]trasse|[Ss]tr\\.|[Ww]eg|[Gg]asse|[Pp]latz|[Aa]llee|[Rr]ing|[Dd]amm|ufer|feld|park|zeile|hof|chaussee|steig|berg|markt|[A-ZÄÖÜ][a-zäöüß]+))\\s*\\d{1,4}(?!\\d)(?:\\s?[a-zA-Z]\\b)?(?:\\s*[-/]\\s*\\d{1,4}[a-zA-Z]?)?)";
+const ZIPCITY = "(?:(?:D|A|AT|DE|CZ|SK|CH)\\s*[- ]\\s*)?(?<!\\d)(\\d{5}|\\d{4}|\\d{3}\\s\\d{2})(?!\\d)\\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß.\\-]+(?:\\s(?:am|an|im|bei|ob|in|der|(?!Tel|Fax|E-?Mail|Telefon|Mobil|www|Germany|Deutschland|Österreich|Schweiz)[A-ZÄÖÜ][A-Za-zäöüß.\\-]+)){0,3})";
 
 function trimStreet(st) {
   const m = /^(.*?)(\d+.*)$/.exec(st);
@@ -306,4 +306,44 @@ export function addressFromText(text) {
   const m = new RegExp(`${STREET}\\s*[,|·]?\\s*${ZIPCITY}`).exec(text);
   if (!m) return null;
   return { street: trimStreet(m[1].trim()), zip: m[2].replace(/\s/g, " "), city: m[3].replace(/\s+(Telefon|Tel|Fax|E-Mail|Email|Deutschland|Österreich|Germany|Austria|Česk\w*|Geschäftsführer|GF|Registergericht|Postadresse|Postfach|Inhaber|Vertreten|USt\w*|Amtsgericht|Handelsregister|Sitz).*$/i, "").trim(), country: null };
+}
+
+/** Alle Anschriften "Straße Nr, PLZ Ort" eines Textes (z. B. Standortseite), ohne Dubletten. */
+export function addressesFromText(text, max = 20) {
+  const re = new RegExp(`${STREET}\\s*[,|·]?\\s*${ZIPCITY}`, "g");
+  const out = [];
+  const seen = new Set();
+  for (const m of text.matchAll(re)) {
+    const a = addressFromText(m[0]);
+    if (!a) continue;
+    const k = `${a.zip}|${a.street}`;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(a);
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+/** Öffentliche Funktions-E-Mail-Adressen (keine Personennamen) aus HTML. */
+const ROLE = /^(info|office|verkauf|vertrieb|sales|anfrage|anfragen|angebot|kontakt|contact|mail|service|order|orders|bestellung|bestellungen|einkauf|purchasing|stahl|edelstahl|aluminium|alu|metall|technik|zentrale|post|shop|webshop|kundenservice|innendienst|dispo|disposition|logistik|vertrieb\.[a-z]+|verkauf\.[a-z]+|[a-z]{2,12}\.(info|verkauf|vertrieb|office))$/i;
+export function roleEmails(html) {
+  const found = new Set();
+  const text = html.replace(/&#64;|&#x40;|\[at\]|\(at\)| at /gi, "@").replace(/&#46;|\[dot\]|\(dot\)/gi, ".");
+  for (const m of text.matchAll(/(?:mailto:)?([A-Za-z0-9._%+-]{2,40})@([A-Za-z0-9.-]+\.[A-Za-z]{2,6})/g)) {
+    const local = m[1].toLowerCase();
+    const dom = m[2].toLowerCase();
+    if (/\.(png|jpe?g|gif|svg|webp)$/.test(dom) || /sentry|wixpress|example|domain\.|godaddy|schema\.org/.test(dom)) continue;
+    if (/datenschutz|privacy|dsb|bewerb|jobs?|karriere|career|hr|personal|presse|press|noreply|no-reply|webmaster|abuse/.test(local)) continue;
+    if (!ROLE.test(local)) continue; // nur Funktionsadressen, keine Personen
+    found.add(`${local}@${dom}`);
+  }
+  return [...found];
+}
+
+/** Telefonnummern aus tel:-Links (öffentliche Firmennummern). */
+export function phones(html) {
+  const out = new Set();
+  for (const m of html.matchAll(/href=["']tel:([+\d\s()/.-]{6,25})["']/gi)) out.add(m[1].replace(/\s+/g, " ").trim());
+  return [...out].slice(0, 4);
 }
