@@ -1,0 +1,1736 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-12T10:07:36.849Z",
+ "note": "Öffentliche Firmenangaben von den Websites der Unternehmen (Impressum/Kontakt/Standorte), je Angabe mit Quelle. Koordinaten: © OpenStreetMap-Mitwirkende (Nominatim).",
+ "suppliers": [
+  {
+   "id": "ehg",
+   "name": "EHG Stahlzentrum",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL",
+    "STAINLESS",
+    "ALUMINIUM"
+   ],
+   "website": "https://www.ehg-stahl.com/de",
+   "status": "ok",
+   "checkedAt": "2026-12-12T09:59:34.735Z",
+   "sites": [
+    {
+     "label": "Dornbirn",
+     "street": "OG Wallenmahd 54",
+     "zip": "6850",
+     "city": "Dornbirn",
+     "lat": 47.3504,
+     "lon": 9.74286,
+     "precision": "city",
+     "sourceUrl": "https://www.ehg-stahl.com/de",
+     "kind": "home"
+    },
+    {
+     "label": "Kirchham",
+     "street": "Kirchham Kirchham 33a",
+     "zip": "4656",
+     "city": "Kirchham",
+     "lat": 47.97202,
+     "lon": 13.89852,
+     "precision": "address",
+     "sourceUrl": "https://www.ehg-stahl.com/de/kontakt-und-standorte",
+     "kind": "kontakt"
+    },
+    {
+     "label": "Heubach",
+     "street": "Benzstraße 13",
+     "zip": "73540",
+     "city": "Heubach",
+     "lat": 48.79873,
+     "lon": 9.92434,
+     "precision": "address",
+     "sourceUrl": "https://www.ehg-stahl.com/en/contacts-and-locations",
+     "kind": "standorte"
+    },
+    {
+     "label": "Aichach",
+     "street": "Joseph-von-Fraunhoferstrasse 6",
+     "zip": "86551",
+     "city": "Aichach",
+     "lat": 48.40196,
+     "lon": 11.0901,
+     "precision": "address",
+     "sourceUrl": "https://www.ehg-stahl.com/en/contacts-and-locations",
+     "kind": "standorte"
+    },
+    {
+     "label": "Bad Oeynhausen",
+     "street": "Mindener Strasse 14",
+     "zip": "32547",
+     "city": "Bad Oeynhausen",
+     "lat": 52.21012,
+     "lon": 8.80973,
+     "precision": "address",
+     "sourceUrl": "https://www.ehg-stahl.com/en/contacts-and-locations",
+     "kind": "standorte"
+    },
+    {
+     "label": "Altstätten Switzerland",
+     "street": "Unterfeldstrasse 8",
+     "zip": "9450",
+     "city": "Altstätten Switzerland",
+     "lat": 47.37842,
+     "lon": 9.55921,
+     "precision": "address",
+     "sourceUrl": "https://www.ehg-stahl.com/en/contacts-and-locations",
+     "kind": "standorte"
+    }
+   ],
+   "emails": [
+    {
+     "address": "info@pader-stahl.de",
+     "sourceUrl": "https://www.ehg-stahl.com/de/kontakt-und-standorte"
+    }
+   ],
+   "phones": [
+    {
+     "number": "+43 5572 391 - 0",
+     "sourceUrl": "https://www.ehg-stahl.com/de"
+    },
+    {
+     "number": "+43 1 203 31 51-2640",
+     "sourceUrl": "https://www.ehg-stahl.com/de/kontakt-und-standorte"
+    },
+    {
+     "number": "+43 7619 270 75-2620",
+     "sourceUrl": "https://www.ehg-stahl.com/de/kontakt-und-standorte"
+    }
+   ],
+   "shopUrl": "https://shop.ehg-stahl.com/de",
+   "portalUrl": "https://www.ehg-stahl.com/de/services/e-procurement",
+   "note": null
+  },
+  {
+   "id": "kloeckner",
+   "name": "Kloeckner Metals Germany",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL",
+    "STAINLESS",
+    "ALUMINIUM"
+   ],
+   "website": "https://www.kloeckner.de/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T09:59:59.968Z",
+   "sites": [
+    {
+     "label": "Düsseldorf",
+     "street": "Peter-Müller-Straße 24",
+     "zip": "40468",
+     "city": "Düsseldorf",
+     "lat": 51.27487,
+     "lon": 6.76816,
+     "precision": "address",
+     "sourceUrl": "https://www.kloeckner.de/impressum/",
+     "kind": "impressum"
+    }
+   ],
+   "emails": [
+    {
+     "address": "kontakt@kloeckner.com",
+     "sourceUrl": "https://www.kloeckner.de/impressum/"
+    }
+   ],
+   "phones": [],
+   "shopUrl": "https://shop.kloeckner.de/",
+   "portalUrl": null,
+   "note": null
+  },
+  {
+   "id": "tk-schulte",
+   "name": "thyssenkrupp Schulte",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL",
+    "STAINLESS",
+    "ALUMINIUM"
+   ],
+   "website": "https://www.tkaccelis-materials.com/europe/de-de",
+   "status": "partial",
+   "checkedAt": "2026-12-12T10:00:13.633Z",
+   "sites": [],
+   "emails": [],
+   "phones": [],
+   "shopUrl": null,
+   "portalUrl": null,
+   "note": null
+  },
+  {
+   "id": "salzgitter-msh",
+   "name": "Salzgitter Mannesmann Stahlhandel",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL"
+   ],
+   "website": "https://www.salzgitter-mannesmann-stahlhandel.de/de/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:00:31.759Z",
+   "sites": [
+    {
+     "label": "Mülheim an der Ruhr",
+     "street": "Gebäude 397",
+     "zip": "45473",
+     "city": "Mülheim an der Ruhr",
+     "lat": 51.44352,
+     "lon": 6.88956,
+     "precision": "city",
+     "sourceUrl": "https://www.salzgitter-mannesmann-stahlhandel.de/de/",
+     "kind": "home"
+    },
+    {
+     "label": "Mülheim an der Ruhr",
+     "street": "Wiesenstraße 36",
+     "zip": "45473",
+     "city": "Mülheim an der Ruhr",
+     "lat": 51.43927,
+     "lon": 6.87921,
+     "precision": "address",
+     "sourceUrl": "https://www.salzgitter-mannesmann-stahlhandel.de/de/kontakt/impressum.html",
+     "kind": "impressum"
+    }
+   ],
+   "emails": [
+    {
+     "address": "info@szmh-group.com",
+     "sourceUrl": "https://www.salzgitter-mannesmann-stahlhandel.de/de/kontakt/impressum.html"
+    }
+   ],
+   "phones": [
+    {
+     "number": "049208207720",
+     "sourceUrl": "https://www.salzgitter-mannesmann-stahlhandel.de/de/kontakt.html"
+    }
+   ],
+   "shopUrl": null,
+   "portalUrl": null,
+   "note": null
+  },
+  {
+   "id": "batzer",
+   "name": "Batzer Stahl- u. Metallhandel",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL",
+    "STAINLESS",
+    "ALUMINIUM"
+   ],
+   "website": "https://www.batzer-stahl.de",
+   "status": "unreachable",
+   "checkedAt": "2026-12-12T10:00:49.774Z",
+   "sites": [],
+   "emails": [],
+   "phones": [],
+   "shopUrl": null,
+   "portalUrl": null,
+   "note": "robots.txt nicht abrufbar (TypeError: fetch failed)"
+  },
+  {
+   "id": "eisen-braun",
+   "name": "Eisen Braun",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL"
+   ],
+   "website": "https://eisen-braun.de/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:00:49.921Z",
+   "sites": [
+    {
+     "label": "Leipzig",
+     "street": "Frickestraße 2",
+     "zip": "04105",
+     "city": "Leipzig",
+     "lat": 51.3558,
+     "lon": 12.37598,
+     "precision": "address",
+     "sourceUrl": "https://eisen-braun.de/",
+     "kind": "home"
+    },
+    {
+     "label": "Memmingen Kontaktdaten",
+     "street": "Alpenstraße 15",
+     "zip": "87700",
+     "city": "Memmingen Kontaktdaten",
+     "lat": null,
+     "lon": null,
+     "precision": null,
+     "sourceUrl": "https://eisen-braun.de/",
+     "kind": "home"
+    }
+   ],
+   "emails": [
+    {
+     "address": "info@eisen-braun.de",
+     "sourceUrl": "https://eisen-braun.de/"
+    }
+   ],
+   "phones": [
+    {
+     "number": "+49833195250",
+     "sourceUrl": "https://eisen-braun.de/"
+    },
+    {
+     "number": "+498331952527",
+     "sourceUrl": "https://eisen-braun.de/impressum/"
+    }
+   ],
+   "shopUrl": null,
+   "portalUrl": null,
+   "note": null
+  },
+  {
+   "id": "damstahl",
+   "name": "Damstahl",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STAINLESS"
+   ],
+   "website": "https://www.damstahl.de/en/",
+   "status": "partial",
+   "checkedAt": "2026-12-12T10:01:07.954Z",
+   "sites": [],
+   "emails": [],
+   "phones": [
+    {
+     "number": "004587944000",
+     "sourceUrl": "https://www.damstahl.de/en/"
+    }
+   ],
+   "shopUrl": "https://www.damstahl.de/en/about/news/enter-your-own-article-numbers/",
+   "portalUrl": "https://www.damstahl.de/en/about/csr/",
+   "note": null
+  },
+  {
+   "id": "blume-stahlservice",
+   "name": "Blume Stahlservice",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL"
+   ],
+   "website": "https://www.blume-stahlservice.de",
+   "status": "unreachable",
+   "checkedAt": "2026-12-12T10:01:16.580Z",
+   "sites": [],
+   "emails": [],
+   "phones": [],
+   "shopUrl": null,
+   "portalUrl": null,
+   "note": "Startseite nicht abrufbar oder durch robots.txt gesperrt"
+  },
+  {
+   "id": "dehlinger",
+   "name": "Dehlinger Edelstahlhandel",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STAINLESS"
+   ],
+   "website": "https://www.dehlinger.de",
+   "status": "unreachable",
+   "checkedAt": "2026-12-12T10:01:17.390Z",
+   "sites": [],
+   "emails": [],
+   "phones": [],
+   "shopUrl": null,
+   "portalUrl": null,
+   "note": "robots.txt nicht abrufbar (TypeError: fetch failed)"
+  },
+  {
+   "id": "mastel",
+   "name": "Mastel Aluminium-Halbzeuge",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "ALUMINIUM"
+   ],
+   "website": "https://mastel.de/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:01:17.977Z",
+   "sites": [
+    {
+     "label": "Talheim am Neckar in",
+     "street": "Kontakt Schindersgrube 8",
+     "zip": "74388",
+     "city": "Talheim am Neckar in",
+     "lat": 48.49025,
+     "lon": 8.65727,
+     "precision": "city",
+     "sourceUrl": "https://mastel.de/",
+     "kind": "home"
+    },
+    {
+     "label": "Talheim am Neckar",
+     "street": "GmbH Schindersgrube 8",
+     "zip": "74388",
+     "city": "Talheim am Neckar",
+     "lat": 48.48813,
+     "lon": 8.66352,
+     "precision": "city",
+     "sourceUrl": "https://mastel.de/impressum/",
+     "kind": "impressum"
+    },
+    {
+     "label": "Talheim am Neckar",
+     "street": "Ihr Weg zu uns Mastel Metall GmbH Schindersgrube 8",
+     "zip": "74388",
+     "city": "Talheim am Neckar",
+     "lat": 48.48813,
+     "lon": 8.66352,
+     "precision": "city",
+     "sourceUrl": "https://mastel.de/kontakt/",
+     "kind": "kontakt"
+    }
+   ],
+   "emails": [
+    {
+     "address": "info@mastel.de",
+     "sourceUrl": "https://mastel.de/"
+    }
+   ],
+   "phones": [],
+   "shopUrl": "https://www.mastel-shop.de/",
+   "portalUrl": "https://mastel-shop.de/account/login",
+   "note": null
+  },
+  {
+   "id": "dew",
+   "name": "Deutsche Edelstahlwerke (Swiss Steel Group)",
+   "type": "PRODUCER",
+   "groups": [
+    "STEEL",
+    "STAINLESS"
+   ],
+   "website": "https://swisssteel-group.com/de",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:01:43.153Z",
+   "sites": [
+    {
+     "label": "Emmenbrücke",
+     "street": "Emmenweidstrasse 90",
+     "zip": "6020",
+     "city": "Emmenbrücke",
+     "lat": 47.0695,
+     "lon": 8.26677,
+     "precision": "address",
+     "sourceUrl": "https://swisssteel-group.com/de",
+     "kind": "home"
+    },
+    {
+     "label": "Luzern",
+     "street": "Werkstrasse 7",
+     "zip": "6014",
+     "city": "Luzern",
+     "lat": 47.0682,
+     "lon": 8.26741,
+     "precision": "address",
+     "sourceUrl": "https://swisssteel-group.com/de/impressum",
+     "kind": "impressum"
+    }
+   ],
+   "emails": [
+    {
+     "address": "info@swisssteelgroup.com",
+     "sourceUrl": "https://swisssteel-group.com/de"
+    }
+   ],
+   "phones": [
+    {
+     "number": "+41415814000",
+     "sourceUrl": "https://swisssteel-group.com/de"
+    }
+   ],
+   "shopUrl": null,
+   "portalUrl": "https://swisssteel-group.com/de/nachhaltigkeit/ethik-compliance/corporate-social-responsibility",
+   "note": null
+  },
+  {
+   "id": "lech-stahlwerke",
+   "name": "Lech-Stahlwerke",
+   "type": "PRODUCER",
+   "groups": [
+    "STEEL"
+   ],
+   "website": "https://www.lech-stahlwerke.de/de/",
+   "status": "partial",
+   "checkedAt": "2026-12-12T10:01:57.777Z",
+   "sites": [],
+   "emails": [],
+   "phones": [],
+   "shopUrl": null,
+   "portalUrl": null,
+   "note": null
+  },
+  {
+   "id": "max-aicher",
+   "name": "Max Aicher (Stahlwerk Annahütte)",
+   "type": "PRODUCER",
+   "groups": [
+    "STEEL"
+   ],
+   "website": "https://www.annahuette.com/",
+   "status": "partial",
+   "checkedAt": "2026-12-12T10:02:12.410Z",
+   "sites": [],
+   "emails": [],
+   "phones": [],
+   "shopUrl": null,
+   "portalUrl": null,
+   "note": null
+  },
+  {
+   "id": "gemmel",
+   "name": "Gemmel Metalle",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "ALUMINIUM"
+   ],
+   "website": "https://www.gemmel-metalle.de/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:02:23.670Z",
+   "sites": [
+    {
+     "label": "Berlin",
+     "street": "Bessemerstra�e 76 B",
+     "zip": "12103",
+     "city": "Berlin",
+     "lat": 52.464,
+     "lon": 13.37463,
+     "precision": "city",
+     "sourceUrl": "https://www.gemmel-metalle.de/",
+     "kind": "home"
+    },
+    {
+     "label": "Riffelblech Duett-Muster Alle Legierungen",
+     "street": "Alle Legierungen 5083",
+     "zip": "5754",
+     "city": "Riffelblech Duett-Muster Alle Legierungen",
+     "lat": null,
+     "lon": null,
+     "precision": null,
+     "sourceUrl": "https://www.gemmel-metalle.de/",
+     "kind": "home"
+    },
+    {
+     "label": "Rohre",
+     "street": "Alle Legierungen 6060",
+     "zip": "6082",
+     "city": "Rohre",
+     "lat": 51.31638,
+     "lon": 8.00919,
+     "precision": "city",
+     "sourceUrl": "https://www.gemmel-metalle.de/",
+     "kind": "home"
+    }
+   ],
+   "emails": [
+    {
+     "address": "info@gemmel-metalle.de",
+     "sourceUrl": "https://www.gemmel-metalle.de/impressum.html"
+    }
+   ],
+   "phones": [],
+   "shopUrl": null,
+   "portalUrl": "https://www.gemmel-metalle.de/anmeldung.html",
+   "note": null
+  },
+  {
+   "id": "metallstore",
+   "name": "Metallstore",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "CAST",
+    "STEEL",
+    "ALUMINIUM"
+   ],
+   "website": "https://www.metallstore.de/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:02:44.600Z",
+   "sites": [
+    {
+     "label": "Dornburg",
+     "street": "Waldstraße 23",
+     "zip": "65599",
+     "city": "Dornburg",
+     "lat": 50.50842,
+     "lon": 8.03038,
+     "precision": "address",
+     "sourceUrl": "https://www.metallstore.de/impressum",
+     "kind": "impressum"
+    }
+   ],
+   "emails": [
+    {
+     "address": "anfrage@metallstore.de",
+     "sourceUrl": "https://www.metallstore.de/impressum"
+    },
+    {
+     "address": "info@metallstore.de",
+     "sourceUrl": "https://www.metallstore.de/impressum"
+    }
+   ],
+   "phones": [
+    {
+     "number": "+496997824189",
+     "sourceUrl": "https://www.metallstore.de/"
+    }
+   ],
+   "shopUrl": null,
+   "portalUrl": null,
+   "note": null
+  },
+  {
+   "id": "stahl-shop24",
+   "name": "Stahl-Shop24",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL",
+    "ALUMINIUM"
+   ],
+   "website": "https://www.stahl-shop24.de/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:02:55.612Z",
+   "sites": [
+    {
+     "label": "Crinitzberg",
+     "street": "Gewerbepark 6-8",
+     "zip": "08147",
+     "city": "Crinitzberg",
+     "lat": 50.56161,
+     "lon": 12.48922,
+     "precision": "address",
+     "sourceUrl": "https://www.stahl-shop24.de/",
+     "kind": "home"
+    },
+    {
+     "label": "Crinitzberg Kontakt in",
+     "street": "GmbH Gewerbepark 6-8",
+     "zip": "08147",
+     "city": "Crinitzberg Kontakt in",
+     "lat": null,
+     "lon": null,
+     "precision": null,
+     "sourceUrl": "https://www.stahl-shop24.de/",
+     "kind": "home"
+    },
+    {
+     "label": "Crinitzberg",
+     "street": "Behr Gewerbepark 6 -8",
+     "zip": "08147",
+     "city": "Crinitzberg",
+     "lat": 50.57094,
+     "lon": 12.50215,
+     "precision": "city",
+     "sourceUrl": "https://www.stahl-shop24.de/Impressum/",
+     "kind": "impressum"
+    },
+    {
+     "label": "Crinitzberg",
+     "street": "GmbH Gewerbepark 6 -8",
+     "zip": "08147",
+     "city": "Crinitzberg",
+     "lat": 50.57094,
+     "lon": 12.50215,
+     "precision": "city",
+     "sourceUrl": "https://www.stahl-shop24.de/Kontaktformular/",
+     "kind": "kontakt"
+    }
+   ],
+   "emails": [
+    {
+     "address": "info@stahl-shop24.de",
+     "sourceUrl": "https://www.stahl-shop24.de/"
+    }
+   ],
+   "phones": [],
+   "shopUrl": null,
+   "portalUrl": "https://www.stahl-shop24.de/account/login",
+   "note": null
+  },
+  {
+   "id": "kicherer",
+   "name": "Kicherer",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL",
+    "STAINLESS",
+    "ALUMINIUM"
+   ],
+   "website": "https://www.kicherer.de/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:03:16.760Z",
+   "sites": [
+    {
+     "label": "Ellwangen",
+     "street": "Ludwig-Lutz-Straße 4",
+     "zip": "73479",
+     "city": "Ellwangen",
+     "lat": 48.94937,
+     "lon": 10.17688,
+     "precision": "address",
+     "sourceUrl": "https://www.kicherer.de/",
+     "kind": "home"
+    },
+    {
+     "label": "Ellwangen",
+     "street": "Ludwig-Lutz-Str. 4",
+     "zip": "73479",
+     "city": "Ellwangen",
+     "lat": 48.94937,
+     "lon": 10.17688,
+     "precision": "address",
+     "sourceUrl": "https://www.kicherer.de/impressum",
+     "kind": "impressum"
+    },
+    {
+     "label": "Ellwangen",
+     "street": "Postfach 1261",
+     "zip": "73479",
+     "city": "Ellwangen",
+     "lat": 48.96398,
+     "lon": 10.18115,
+     "precision": "city",
+     "sourceUrl": "https://www.kicherer.de/kontaktoeffnungszeiten",
+     "kind": "kontakt"
+    }
+   ],
+   "emails": [
+    {
+     "address": "info@kicherer.de",
+     "sourceUrl": "https://www.kicherer.de/impressum"
+    }
+   ],
+   "phones": [],
+   "shopUrl": "https://shop.kicherer.de/",
+   "portalUrl": null,
+   "note": null
+  },
+  {
+   "id": "metall-fachhandel",
+   "name": "Metall-Fachhandel",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "ALUMINIUM"
+   ],
+   "website": "https://metall-fachhandel.de/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:03:31.814Z",
+   "sites": [
+    {
+     "label": "Hasselroth",
+     "street": "Max-Planck-Straße 3",
+     "zip": "63594",
+     "city": "Hasselroth",
+     "lat": 50.16335,
+     "lon": 9.07981,
+     "precision": "address",
+     "sourceUrl": "https://metall-fachhandel.de/impressum/",
+     "kind": "impressum"
+    }
+   ],
+   "emails": [
+    {
+     "address": "info@metall-fachhandel.de",
+     "sourceUrl": "https://metall-fachhandel.de/impressum/"
+    }
+   ],
+   "phones": [],
+   "shopUrl": "https://metall-fachhandel.de/shop/",
+   "portalUrl": "https://metall-fachhandel.de/mein-konto/",
+   "note": null
+  },
+  {
+   "id": "ibl",
+   "name": "IBL",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STAINLESS",
+    "ALUMINIUM"
+   ],
+   "website": "https://www.ibl-raimund.de/ueber-ibl.html",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:03:41.201Z",
+   "sites": [
+    {
+     "label": "Dossenheim",
+     "street": "Benzstr. 5",
+     "zip": "69221",
+     "city": "Dossenheim",
+     "lat": 49.4408,
+     "lon": 8.66405,
+     "precision": "address",
+     "sourceUrl": "https://www.ibl-raimund.de/impressum.html",
+     "kind": "impressum"
+    }
+   ],
+   "emails": [
+    {
+     "address": "info@ibl-raimund.de",
+     "sourceUrl": "https://www.ibl-raimund.de/ueber-ibl.html"
+    }
+   ],
+   "phones": [],
+   "shopUrl": "https://shop.ibl-raimund.de/",
+   "portalUrl": null,
+   "note": null
+  },
+  {
+   "id": "nagler",
+   "name": "Nagler (normalien.de)",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL"
+   ],
+   "website": "https://normalien.de/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:03:50.659Z",
+   "sites": [
+    {
+     "label": "Lüdenscheid",
+     "street": "Sachsenstraße 3",
+     "zip": "58509",
+     "city": "Lüdenscheid",
+     "lat": 51.21841,
+     "lon": 7.61629,
+     "precision": "address",
+     "sourceUrl": "https://normalien.de/",
+     "kind": "home"
+    },
+    {
+     "label": "Lüdenscheid Anlieferzeiten Mo-Fr",
+     "street": "Sachsenstrasse 3",
+     "zip": "58509",
+     "city": "Lüdenscheid Anlieferzeiten Mo-Fr",
+     "lat": null,
+     "lon": null,
+     "precision": null,
+     "sourceUrl": "https://normalien.de/services/impressum/",
+     "kind": "impressum"
+    },
+    {
+     "label": "Lüdenscheid Kontakt",
+     "street": "Volmestrasse 57",
+     "zip": "58515",
+     "city": "Lüdenscheid Kontakt",
+     "lat": 51.2373,
+     "lon": 7.6799,
+     "precision": "city",
+     "sourceUrl": "https://normalien.de/services/impressum/",
+     "kind": "impressum"
+    }
+   ],
+   "emails": [],
+   "phones": [
+    {
+     "number": "+4923536699330",
+     "sourceUrl": "https://normalien.de/"
+    }
+   ],
+   "shopUrl": null,
+   "portalUrl": "https://normalien.de/account/login",
+   "note": null
+  },
+  {
+   "id": "metall-express",
+   "name": "Metall-Express",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STAINLESS",
+    "STEEL",
+    "ALUMINIUM"
+   ],
+   "website": "https://www.metall-express.de/",
+   "status": "partial",
+   "checkedAt": "2026-12-12T10:04:07.406Z",
+   "sites": [],
+   "emails": [],
+   "phones": [],
+   "shopUrl": null,
+   "portalUrl": "https://www.metall-express.de/epages/63840625.sf/de_DE/?ObjectPath=/Shops/63840625&amp;ViewAction=ViewMyAccount&amp;LastViewAction=ViewMyAccount&amp;HideNotice=1",
+   "note": null
+  },
+  {
+   "id": "stauber",
+   "name": "Stauber Stahl",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL"
+   ],
+   "website": "https://www.stauberstahl.com/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:04:14.589Z",
+   "sites": [
+    {
+     "label": "Meckesheim",
+     "street": "Daimlerstraße 14",
+     "zip": "74909",
+     "city": "Meckesheim",
+     "lat": 49.32459,
+     "lon": 8.80536,
+     "precision": "address",
+     "sourceUrl": "https://www.stauberstahl.com/",
+     "kind": "home"
+    }
+   ],
+   "emails": [
+    {
+     "address": "verkauf@stauberstahl.com",
+     "sourceUrl": "https://www.stauberstahl.com/"
+    }
+   ],
+   "phones": [
+    {
+     "number": "+496226933330",
+     "sourceUrl": "https://www.stauberstahl.com/"
+    }
+   ],
+   "shopUrl": "https://www.stauberstahl.com/online-shop/",
+   "portalUrl": null,
+   "note": null
+  },
+  {
+   "id": "wilms",
+   "name": "Wilms Metall",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "ALUMINIUM",
+    "STAINLESS"
+   ],
+   "website": "https://www.wilmsmetall.de/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:04:23.801Z",
+   "sites": [
+    {
+     "label": "Köln",
+     "street": "Widdersdorfer Str. 215",
+     "zip": "50825",
+     "city": "Köln",
+     "lat": 50.94574,
+     "lon": 6.90039,
+     "precision": "address",
+     "sourceUrl": "https://www.wilmsmetall.de/",
+     "kind": "home"
+    }
+   ],
+   "emails": [
+    {
+     "address": "info@nnax.de",
+     "sourceUrl": "https://www.wilmsmetall.de/impressum/"
+    },
+    {
+     "address": "mail@wilmsmetall.de",
+     "sourceUrl": "https://www.wilmsmetall.de/"
+    }
+   ],
+   "phones": [
+    {
+     "number": "+49221546680",
+     "sourceUrl": "https://www.wilmsmetall.de/"
+    }
+   ],
+   "shopUrl": "https://www.wilmsmetall.de/online-shop/",
+   "portalUrl": null,
+   "note": null
+  },
+  {
+   "id": "prokilo",
+   "name": "ProKilo",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL"
+   ],
+   "website": "https://www.prokilo.de/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:04:35.365Z",
+   "sites": [
+    {
+     "label": "Düsseldorf",
+     "street": "Ronsdorfer Str. 74",
+     "zip": "40233",
+     "city": "Düsseldorf",
+     "lat": 51.21923,
+     "lon": 6.82363,
+     "precision": "address",
+     "sourceUrl": "https://www.prokilo.de/",
+     "kind": "home"
+    },
+    {
+     "label": "Leverkusen",
+     "street": "Nordstr. 9",
+     "zip": "51379",
+     "city": "Leverkusen",
+     "lat": 51.07519,
+     "lon": 6.99219,
+     "precision": "address",
+     "sourceUrl": "https://www.prokilo.de/unternehmen/impressum/",
+     "kind": "impressum"
+    },
+    {
+     "label": "Düsseldorf Verantwortlich",
+     "street": "Halle 8",
+     "zip": "40233",
+     "city": "Düsseldorf Verantwortlich",
+     "lat": null,
+     "lon": null,
+     "precision": null,
+     "sourceUrl": "https://www.prokilo.de/unternehmen/impressum/",
+     "kind": "impressum"
+    }
+   ],
+   "emails": [
+    {
+     "address": "info@prokilo.de",
+     "sourceUrl": "https://www.prokilo.de/"
+    },
+    {
+     "address": "shop@prokilo.de",
+     "sourceUrl": "https://www.prokilo.de/unternehmen/impressum/"
+    }
+   ],
+   "phones": [
+    {
+     "number": "+492117302121",
+     "sourceUrl": "https://www.prokilo.de/unternehmen/impressum/"
+    }
+   ],
+   "shopUrl": null,
+   "portalUrl": "https://www.prokilo.de/service/fuer-profiklub-registrieren/",
+   "note": null
+  },
+  {
+   "id": "marks",
+   "name": "MARKS",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL"
+   ],
+   "website": "https://www.marks-gmbh.de/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:04:50.703Z",
+   "sites": [
+    {
+     "label": "Eisenberg",
+     "street": "Borgfeldtstraße 15",
+     "zip": "07607",
+     "city": "Eisenberg",
+     "lat": 50.98147,
+     "lon": 11.89429,
+     "precision": "address",
+     "sourceUrl": "https://www.marks-gmbh.de/impressum",
+     "kind": "impressum"
+    }
+   ],
+   "emails": [
+    {
+     "address": "verkauf@marks-gmbh.de",
+     "sourceUrl": "https://www.marks-gmbh.de/"
+    }
+   ],
+   "phones": [
+    {
+     "number": "0366916430",
+     "sourceUrl": "https://www.marks-gmbh.de/"
+    }
+   ],
+   "shopUrl": "https://www.marks-gmbh.de/shop/halbzeuge/praezisionsflachstahl/katalogabmessungen",
+   "portalUrl": "https://www.marks-gmbh.de/login",
+   "note": null
+  },
+  {
+   "id": "mk-strangguss",
+   "name": "MK Strangguss",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "CAST"
+   ],
+   "website": "https://mk-strangguss.de/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:04:57.478Z",
+   "sites": [
+    {
+     "label": "Plettenberg",
+     "street": "Am Wasserwerk 13",
+     "zip": "58840",
+     "city": "Plettenberg",
+     "lat": 51.22116,
+     "lon": 7.90383,
+     "precision": "address",
+     "sourceUrl": "https://mk-strangguss.de/",
+     "kind": "home"
+    }
+   ],
+   "emails": [
+    {
+     "address": "info@mk-strangguss.de",
+     "sourceUrl": "https://mk-strangguss.de/"
+    }
+   ],
+   "phones": [
+    {
+     "number": "+492391607744-0",
+     "sourceUrl": "https://mk-strangguss.de/"
+    },
+    {
+     "number": "+49239160774411",
+     "sourceUrl": "https://mk-strangguss.de/"
+    },
+    {
+     "number": "+49239160774413",
+     "sourceUrl": "https://mk-strangguss.de/"
+    }
+   ],
+   "shopUrl": null,
+   "portalUrl": null,
+   "note": null
+  },
+  {
+   "id": "havo",
+   "name": "HAVO Strangguss",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "CAST"
+   ],
+   "website": "https://www.havo-strangguss.de/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:05:07.260Z",
+   "sites": [
+    {
+     "label": "Kaiserslautern",
+     "street": "Am Gusswerk 8",
+     "zip": "67663",
+     "city": "Kaiserslautern",
+     "lat": 49.43315,
+     "lon": 7.74885,
+     "precision": "address",
+     "sourceUrl": "https://www.havo-strangguss.de/impressum",
+     "kind": "impressum"
+    }
+   ],
+   "emails": [
+    {
+     "address": "anfragen@havo-strangguss.de",
+     "sourceUrl": "https://www.havo-strangguss.de/"
+    },
+    {
+     "address": "bestellungen@havo-strangguss.de",
+     "sourceUrl": "https://www.havo-strangguss.de/"
+    },
+    {
+     "address": "info@havo-strangguss.de",
+     "sourceUrl": "https://www.havo-strangguss.de/"
+    }
+   ],
+   "phones": [],
+   "shopUrl": null,
+   "portalUrl": null,
+   "note": null
+  },
+  {
+   "id": "stuermsfs",
+   "name": "stürmsfs",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL"
+   ],
+   "website": "https://stuermsfs.shop/de-ch",
+   "status": "partial",
+   "checkedAt": "2026-12-12T10:05:17.241Z",
+   "sites": [],
+   "emails": [],
+   "phones": [],
+   "shopUrl": "https://stuermsfs.shop/de-ch/news/2026-11-11/Betriebsferien_2026/670034",
+   "portalUrl": null,
+   "note": null
+  },
+  {
+   "id": "schachermayer",
+   "name": "Schachermayer",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL",
+    "STAINLESS",
+    "ALUMINIUM"
+   ],
+   "website": "https://www.schachermayer.at/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:05:21.558Z",
+   "sites": [
+    {
+     "label": "Linz",
+     "street": "Schachermayerstraße 2",
+     "zip": "4020",
+     "city": "Linz",
+     "lat": 48.29826,
+     "lon": 14.32228,
+     "precision": "address",
+     "sourceUrl": "https://www.schachermayer.at/",
+     "kind": "home"
+    },
+    {
+     "label": "Linz",
+     "street": "Saxingerstraße 5",
+     "zip": "4020",
+     "city": "Linz",
+     "lat": 48.30876,
+     "lon": 14.32933,
+     "precision": "address",
+     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/",
+     "kind": "standorte"
+    },
+    {
+     "label": "Wien-Inzersdorf",
+     "street": "Richard-Strauss-Straße 29",
+     "zip": "1230",
+     "city": "Wien-Inzersdorf",
+     "lat": 48.14245,
+     "lon": 16.33944,
+     "precision": "address",
+     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/",
+     "kind": "standorte"
+    },
+    {
+     "label": "Seiersberg",
+     "street": "Feldkirchner Straße 15",
+     "zip": "8054",
+     "city": "Seiersberg",
+     "lat": 47.01039,
+     "lon": 15.40245,
+     "precision": "address",
+     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/",
+     "kind": "standorte"
+    },
+    {
+     "label": "Villach",
+     "street": "Prossowitscher Straße 6",
+     "zip": "9500",
+     "city": "Villach",
+     "lat": 46.6031,
+     "lon": 13.8831,
+     "precision": "address",
+     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/",
+     "kind": "standorte"
+    },
+    {
+     "label": "Siezenheim",
+     "street": "Bayernstraße 20",
+     "zip": "5071",
+     "city": "Siezenheim",
+     "lat": 47.81762,
+     "lon": 12.98052,
+     "precision": "address",
+     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/",
+     "kind": "standorte"
+    },
+    {
+     "label": "Innsbruck",
+     "street": "Eduard-Bodem-Gasse 9",
+     "zip": "6020",
+     "city": "Innsbruck",
+     "lat": 47.26631,
+     "lon": 11.43478,
+     "precision": "address",
+     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/",
+     "kind": "standorte"
+    },
+    {
+     "label": "Rankweil",
+     "street": "Grundweg 2",
+     "zip": "6830",
+     "city": "Rankweil",
+     "lat": 47.27349,
+     "lon": 9.62317,
+     "precision": "address",
+     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/",
+     "kind": "standorte"
+    },
+    {
+     "label": "St. Pölten",
+     "street": "Mostviertelstraße 3-5",
+     "zip": "3100",
+     "city": "St. Pölten",
+     "lat": 48.22833,
+     "lon": 15.67848,
+     "precision": "address",
+     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/",
+     "kind": "standorte"
+    },
+    {
+     "label": "Erlangen",
+     "street": "Am Weichselgarten 18",
+     "zip": "91058",
+     "city": "Erlangen",
+     "lat": 49.54351,
+     "lon": 11.02548,
+     "precision": "address",
+     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/",
+     "kind": "standorte"
+    },
+    {
+     "label": "Zemun Srbija",
+     "street": "Novi Sad 194d",
+     "zip": "11080",
+     "city": "Zemun Srbija",
+     "lat": null,
+     "lon": null,
+     "precision": null,
+     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/",
+     "kind": "standorte"
+    },
+    {
+     "label": "Brunico Italia",
+     "street": "Anello Nord 25",
+     "zip": "39031",
+     "city": "Brunico Italia",
+     "lat": null,
+     "lon": null,
+     "precision": null,
+     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/",
+     "kind": "standorte"
+    }
+   ],
+   "emails": [
+    {
+     "address": "info@schachermayer.at",
+     "sourceUrl": "https://www.schachermayer.at/"
+    },
+    {
+     "address": "info@schachermayer.cz",
+     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/"
+    },
+    {
+     "address": "info@schachermayer.de",
+     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/"
+    },
+    {
+     "address": "info@schachermayer.sk",
+     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/"
+    },
+    {
+     "address": "info@schachermayer.pl",
+     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/"
+    }
+   ],
+   "phones": [
+    {
+     "number": "+43 732 6599 0",
+     "sourceUrl": "https://www.schachermayer.at/"
+    },
+    {
+     "number": "+4373265990",
+     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/"
+    },
+    {
+     "number": "+431610000",
+     "sourceUrl": "https://www.schachermayer.at/unternehmen/standorte/"
+    }
+   ],
+   "shopUrl": "https://webshop.schachermayer.com/cat/de-AT",
+   "portalUrl": "https://www.schachermayer.at/unternehmen/newsletter/",
+   "note": null
+  },
+  {
+   "id": "hirnboeck",
+   "name": "Hirnböck Stabau",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL"
+   ],
+   "website": "https://www.stabau.at",
+   "status": "unreachable",
+   "checkedAt": "2026-12-12T10:05:57.477Z",
+   "sites": [],
+   "emails": [],
+   "phones": [],
+   "shopUrl": null,
+   "portalUrl": null,
+   "note": "robots.txt nicht abrufbar (TypeError: fetch failed)"
+  },
+  {
+   "id": "jabimetal",
+   "name": "Jabimetal",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL"
+   ],
+   "website": "https://www.jabimetal.at/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:05:58.487Z",
+   "sites": [
+    {
+     "label": "Praha",
+     "street": "V Celnici 1028/10",
+     "zip": "117 21",
+     "city": "Praha",
+     "lat": 50.08819,
+     "lon": 14.43169,
+     "precision": "address",
+     "sourceUrl": "https://www.jabimetal.at/kontakt",
+     "kind": "kontakt"
+    }
+   ],
+   "emails": [
+    {
+     "address": "info@jabimetal.eu",
+     "sourceUrl": "https://www.jabimetal.at/"
+    }
+   ],
+   "phones": [
+    {
+     "number": "+420602670039",
+     "sourceUrl": "https://www.jabimetal.at/"
+    }
+   ],
+   "shopUrl": null,
+   "portalUrl": "https://www.jabimetal.at/anmeldung",
+   "note": null
+  },
+  {
+   "id": "fixmetall",
+   "name": "FixMetall",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "ALUMINIUM",
+    "STEEL"
+   ],
+   "website": "https://fixmetall.com/de-at",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:06:07.548Z",
+   "sites": [],
+   "emails": [
+    {
+     "address": "office@fixmetall.com",
+     "sourceUrl": "https://fixmetall.com/de-at/imprint"
+    }
+   ],
+   "phones": [
+    {
+     "number": "+437242206780",
+     "sourceUrl": "https://fixmetall.com/de-at"
+    },
+    {
+     "number": "+432236377282",
+     "sourceUrl": "https://fixmetall.com/de-at"
+    }
+   ],
+   "shopUrl": null,
+   "portalUrl": "https://fixmetall.com/de-at/register",
+   "note": null
+  },
+  {
+   "id": "boehler",
+   "name": "voestalpine BÖHLER Edelstahl",
+   "type": "PRODUCER",
+   "groups": [
+    "STEEL",
+    "STAINLESS"
+   ],
+   "website": "https://www.bohler-edelstahl.com/de-at/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:06:16.368Z",
+   "sites": [
+    {
+     "label": "Kapfenberg",
+     "street": "Mariazeller Str. 25",
+     "zip": "8605",
+     "city": "Kapfenberg",
+     "lat": 47.44497,
+     "lon": 15.28295,
+     "precision": "address",
+     "sourceUrl": "https://www.bohler-edelstahl.com/de-at/",
+     "kind": "home"
+    },
+    {
+     "label": "Kapfenberg",
+     "street": "Mariazeller-Straße 25",
+     "zip": "8605",
+     "city": "Kapfenberg",
+     "lat": 47.44497,
+     "lon": 15.28295,
+     "precision": "address",
+     "sourceUrl": "https://www.bohler-edelstahl.com/de-at/impressum/",
+     "kind": "impressum"
+    },
+    {
+     "label": "Mürzzuschlag",
+     "street": "Böhler-Gasse 1",
+     "zip": "8680",
+     "city": "Mürzzuschlag",
+     "lat": 47.44746,
+     "lon": 15.28246,
+     "precision": "address",
+     "sourceUrl": "https://www.bohler-edelstahl.com/de-at/impressum/",
+     "kind": "impressum"
+    },
+    {
+     "label": "Kapfenberg",
+     "street": "Mariazellerstraße 25",
+     "zip": "8605",
+     "city": "Kapfenberg",
+     "lat": 47.44497,
+     "lon": 15.28295,
+     "precision": "address",
+     "sourceUrl": "https://www.bohler-edelstahl.com/de-at/kontakt/",
+     "kind": "kontakt"
+    }
+   ],
+   "emails": [
+    {
+     "address": "sales@bhinnekabajanas.com",
+     "sourceUrl": "https://www.bohler-edelstahl.com/de-at/kontakt/"
+    },
+    {
+     "address": "sales@bohler-bohlasia.com.my",
+     "sourceUrl": "https://www.bohler-edelstahl.com/de-at/kontakt/"
+    },
+    {
+     "address": "sales@specialsteel.info",
+     "sourceUrl": "https://www.bohler-edelstahl.com/de-at/kontakt/"
+    },
+    {
+     "address": "verkauf@boehlerstahl.at",
+     "sourceUrl": "https://www.bohler-edelstahl.com/de-at/kontakt/"
+    },
+    {
+     "address": "sales@sten.fi",
+     "sourceUrl": "https://www.bohler-edelstahl.com/de-at/kontakt/"
+    }
+   ],
+   "phones": [
+    {
+     "number": "+43/50304/20-0",
+     "sourceUrl": "https://www.bohler-edelstahl.com/de-at/"
+    },
+    {
+     "number": "+43/50304/20-37172",
+     "sourceUrl": "https://www.bohler-edelstahl.com/de-at/kontakt/"
+    },
+    {
+     "number": "+43/50304/20-34343",
+     "sourceUrl": "https://www.bohler-edelstahl.com/de-at/kontakt/"
+    }
+   ],
+   "shopUrl": null,
+   "portalUrl": null,
+   "note": null
+  },
+  {
+   "id": "debrunner-acifer",
+   "name": "Debrunner Acifer",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL",
+    "STAINLESS",
+    "ALUMINIUM"
+   ],
+   "website": "https://www.d-a.ch/da/de/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:06:35.566Z",
+   "sites": [
+    {
+     "label": "Zürich Helsana",
+     "street": "Zürich 80",
+     "zip": "8081",
+     "city": "Zürich Helsana",
+     "lat": 47.37755,
+     "lon": 8.54411,
+     "precision": "city",
+     "sourceUrl": "https://www.d-a.ch/kontaktfinder",
+     "kind": "kontakt"
+    }
+   ],
+   "emails": [],
+   "phones": [
+    {
+     "number": "+41582353535",
+     "sourceUrl": "https://www.d-a.ch/da/de/"
+    }
+   ],
+   "shopUrl": "https://www.d-a.ch/da/kunden-referenzen/aktuelles/blog/carpathia-ag-umsatzranking-2025.html",
+   "portalUrl": "https://www.d-a.ch/da/leistungen/digitaler-datenaustausch/oci-anbindung/",
+   "note": null
+  },
+  {
+   "id": "schmobi",
+   "name": "Schmolz + Bickenbach Stahlcenter",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "STEEL",
+    "STAINLESS"
+   ],
+   "website": "https://www.schmobi.ch/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:06:47.910Z",
+   "sites": [
+    {
+     "label": "Bronschhofen",
+     "street": "Industriestrasse 18",
+     "zip": "9552",
+     "city": "Bronschhofen",
+     "lat": 47.46953,
+     "lon": 9.03007,
+     "precision": "address",
+     "sourceUrl": "https://www.schmobi.ch/",
+     "kind": "home"
+    },
+    {
+     "label": "Wil SG Downloads AGB",
+     "street": "Postfach 238",
+     "zip": "9501",
+     "city": "Wil SG Downloads AGB",
+     "lat": null,
+     "lon": null,
+     "precision": null,
+     "sourceUrl": "https://www.schmobi.ch/",
+     "kind": "home"
+    },
+    {
+     "label": "Wil SG",
+     "street": "Schweiz Postfach 238",
+     "zip": "9501",
+     "city": "Wil SG",
+     "lat": 47.45838,
+     "lon": 9.03921,
+     "precision": "city",
+     "sourceUrl": "https://www.schmobi.ch/datenschutz-impressum/",
+     "kind": "impressum"
+    }
+   ],
+   "emails": [
+    {
+     "address": "info@schmobi.ch",
+     "sourceUrl": "https://www.schmobi.ch/"
+    }
+   ],
+   "phones": [
+    {
+     "number": "+41719136363",
+     "sourceUrl": "https://www.schmobi.ch/"
+    }
+   ],
+   "shopUrl": null,
+   "portalUrl": null,
+   "note": null
+  },
+  {
+   "id": "prometall",
+   "name": "Prometall Handel",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "ALUMINIUM",
+    "STEEL"
+   ],
+   "website": "https://www.prometall.ch/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:07:04.694Z",
+   "sites": [
+    {
+     "label": "Kestenholz",
+     "street": "Industriestrasse 35",
+     "zip": "4703",
+     "city": "Kestenholz",
+     "lat": 47.27817,
+     "lon": 7.74832,
+     "precision": "address",
+     "sourceUrl": "https://www.prometall.ch/",
+     "kind": "home"
+    }
+   ],
+   "emails": [
+    {
+     "address": "info@prometall.ch",
+     "sourceUrl": "https://www.prometall.ch/"
+    }
+   ],
+   "phones": [
+    {
+     "number": "+41623898060",
+     "sourceUrl": "https://www.prometall.ch/"
+    },
+    {
+     "number": "0041623898060",
+     "sourceUrl": "https://www.prometall.ch/de/firma/kontakt"
+    }
+   ],
+   "shopUrl": null,
+   "portalUrl": "https://www.prometall.ch/de/blog/zu-besuch-bei-academic-motorsports-association-of-zurich-2",
+   "note": null
+  },
+  {
+   "id": "montanstahl",
+   "name": "Montanstahl",
+   "type": "PRODUCER",
+   "groups": [
+    "STEEL",
+    "STAINLESS"
+   ],
+   "website": "https://www.montanstahl.com/",
+   "status": "ok",
+   "checkedAt": "2026-12-12T10:07:15.168Z",
+   "sites": [
+    {
+     "label": "Stabio Switzerland Phone Numbers",
+     "street": "Industrial Zone 5",
+     "zip": "6855",
+     "city": "Stabio Switzerland Phone Numbers",
+     "lat": null,
+     "lon": null,
+     "precision": null,
+     "sourceUrl": "https://www.montanstahl.com/",
+     "kind": "home"
+    }
+   ],
+   "emails": [],
+   "phones": [
+    {
+     "number": "0041916416800",
+     "sourceUrl": "https://www.montanstahl.com/"
+    },
+    {
+     "number": "+41916416800",
+     "sourceUrl": "https://www.montanstahl.com/"
+    }
+   ],
+   "shopUrl": null,
+   "portalUrl": "https://www.montanstahl.com/about/social-responsibility/",
+   "note": null
+  },
+  {
+   "id": "stahl-gerlafingen",
+   "name": "Stahl Gerlafingen",
+   "type": "PRODUCER",
+   "groups": [
+    "STEEL"
+   ],
+   "website": "https://www.stahl-gerlafingen.com",
+   "status": "unreachable",
+   "checkedAt": "2026-12-12T10:07:25.912Z",
+   "sites": [],
+   "emails": [],
+   "phones": [],
+   "shopUrl": null,
+   "portalUrl": null,
+   "note": "robots.txt nicht abrufbar (TypeError: fetch failed)"
+  },
+  {
+   "id": "allega",
+   "name": "Allega",
+   "type": "DISTRIBUTOR",
+   "groups": [
+    "ALUMINIUM"
+   ],
+   "website": "https://www.allega.ch",
+   "status": "unreachable",
+   "checkedAt": "2026-12-12T10:07:36.354Z",
+   "sites": [],
+   "emails": [],
+   "phones": [],
+   "shopUrl": null,
+   "portalUrl": null,
+   "note": "robots.txt nicht abrufbar (503)"
+  }
+ ]
+}
