@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-12T10:07:36.849Z",
+ "generatedAt": "2026-12-14T20:06:15.706Z",
  "note": "Öffentliche Firmenangaben von den Websites der Unternehmen (Impressum/Kontakt/Standorte), je Angabe mit Quelle. Koordinaten: © OpenStreetMap-Mitwirkende (Nominatim).",
  "suppliers": [
   {
@@ -14,7 +14,7 @@
    ],
    "website": "https://www.ehg-stahl.com/de",
    "status": "ok",
-   "checkedAt": "2026-12-12T09:59:34.735Z",
+   "checkedAt": "2026-12-14T19:59:49.599Z",
    "sites": [
     {
      "label": "Dornbirn",
@@ -113,7 +113,7 @@
    ],
    "website": "https://www.kloeckner.de/",
    "status": "ok",
-   "checkedAt": "2026-12-12T09:59:59.968Z",
+   "checkedAt": "2026-12-14T20:00:02.176Z",
    "sites": [
     {
      "label": "Düsseldorf",
@@ -148,11 +148,157 @@
     "ALUMINIUM"
    ],
    "website": "https://www.tkaccelis-materials.com/europe/de-de",
-   "status": "partial",
-   "checkedAt": "2026-12-12T10:00:13.633Z",
-   "sites": [],
+   "status": "ok",
+   "checkedAt": "2026-12-14T20:00:12.884Z",
+   "sites": [
+    {
+     "label": "Berlin",
+     "street": "Friedrich-Krause-Ufer 16-21",
+     "zip": "13353",
+     "city": "Berlin",
+     "lat": 52.53813,
+     "lon": 13.35544,
+     "precision": "address",
+     "sourceUrl": "https://www.tkaccelis-materials.com/europe/de-de/unternehmen/standorte",
+     "kind": "standorte"
+    },
+    {
+     "label": "Bielefeld",
+     "street": "Senner Straße 120",
+     "zip": "33647",
+     "city": "Bielefeld",
+     "lat": 51.97604,
+     "lon": 8.50782,
+     "precision": "address",
+     "sourceUrl": "https://www.tkaccelis-materials.com/europe/de-de/unternehmen/standorte",
+     "kind": "standorte"
+    },
+    {
+     "label": "Braunschweig",
+     "street": "Hermann-Blenk-Straße 22a",
+     "zip": "38108",
+     "city": "Braunschweig",
+     "lat": 52.31486,
+     "lon": 10.55231,
+     "precision": "address",
+     "sourceUrl": "https://www.tkaccelis-materials.com/europe/de-de/unternehmen/standorte",
+     "kind": "standorte"
+    },
+    {
+     "label": "Bremen",
+     "street": "Otto-Lilienthal-Straße 25",
+     "zip": "28199",
+     "city": "Bremen",
+     "lat": 53.05776,
+     "lon": 8.78512,
+     "precision": "address",
+     "sourceUrl": "https://www.tkaccelis-materials.com/europe/de-de/unternehmen/standorte",
+     "kind": "standorte"
+    },
+    {
+     "label": "Dortmund",
+     "street": "Westfaliastraße 185",
+     "zip": "44147",
+     "city": "Dortmund",
+     "lat": 51.52114,
+     "lon": 7.43629,
+     "precision": "address",
+     "sourceUrl": "https://www.tkaccelis-materials.com/europe/de-de/unternehmen/standorte",
+     "kind": "standorte"
+    },
+    {
+     "label": "Erfurt",
+     "street": "Mittelhäuser Straße 80",
+     "zip": "99089",
+     "city": "Erfurt",
+     "lat": 51.0045,
+     "lon": 11.02149,
+     "precision": "address",
+     "sourceUrl": "https://www.tkaccelis-materials.com/europe/de-de/unternehmen/standorte",
+     "kind": "standorte"
+    },
+    {
+     "label": "Essen",
+     "street": "Schnieringshof 14",
+     "zip": "45329",
+     "city": "Essen",
+     "lat": 51.49968,
+     "lon": 6.99682,
+     "precision": "address",
+     "sourceUrl": "https://www.tkaccelis-materials.com/europe/de-de/unternehmen/standorte",
+     "kind": "standorte"
+    },
+    {
+     "label": "Fellbach",
+     "street": "Salierstraße 38",
+     "zip": "70736",
+     "city": "Fellbach",
+     "lat": 48.82335,
+     "lon": 9.2758,
+     "precision": "address",
+     "sourceUrl": "https://www.tkaccelis-materials.com/europe/de-de/unternehmen/standorte",
+     "kind": "standorte"
+    },
+    {
+     "label": "Frankfurt am Main",
+     "street": "Franziusstraße 8-14",
+     "zip": "60314",
+     "city": "Frankfurt am Main",
+     "lat": 50.10758,
+     "lon": 8.71778,
+     "precision": "address",
+     "sourceUrl": "https://www.tkaccelis-materials.com/europe/de-de/unternehmen/standorte",
+     "kind": "standorte"
+    },
+    {
+     "label": "Frechen",
+     "street": "Europaallee 12",
+     "zip": "50226",
+     "city": "Frechen",
+     "lat": 50.919,
+     "lon": 6.83608,
+     "precision": "address",
+     "sourceUrl": "https://www.tkaccelis-materials.com/europe/de-de/unternehmen/standorte",
+     "kind": "standorte"
+    },
+    {
+     "label": "Hamburg",
+     "street": "Stahltwiete 23",
+     "zip": "22761",
+     "city": "Hamburg",
+     "lat": 53.56313,
+     "lon": 9.92597,
+     "precision": "address",
+     "sourceUrl": "https://www.tkaccelis-materials.com/europe/de-de/unternehmen/standorte",
+     "kind": "standorte"
+    },
+    {
+     "label": "Hannover",
+     "street": "Schlorumpfsweg 9",
+     "zip": "30453",
+     "city": "Hannover",
+     "lat": 52.35249,
+     "lon": 9.70881,
+     "precision": "address",
+     "sourceUrl": "https://www.tkaccelis-materials.com/europe/de-de/unternehmen/standorte",
+     "kind": "standorte"
+    }
+   ],
    "emails": [],
-   "phones": [],
+   "phones": [
+    {
+     "number": "+49 30 39 003-0",
+     "sourceUrl": "https://www.tkaccelis-materials.com/europe/de-de/unternehmen/standorte"
+    },
+    {
+     "number": "+49 521 1451-0",
+     "sourceUrl": "https://www.tkaccelis-materials.com/europe/de-de/unternehmen/standorte"
+    },
+    {
+     "number": "+49 531 2132-0",
+     "sourceUrl": "https://www.tkaccelis-materials.com/europe/de-de/unternehmen/standorte"
+    }
+   ],
    "shopUrl": null,
    "portalUrl": null,
    "note": null
@@ -166,7 +312,7 @@
    ],
    "website": "https://www.salzgitter-mannesmann-stahlhandel.de/de/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:00:31.759Z",
+   "checkedAt": "2026-12-14T20:01:16.893Z",
    "sites": [
     {
      "label": "Mülheim an der Ruhr",
@@ -202,7 +348,7 @@
    ],
    "website": "https://www.batzer-stahl.de",
    "status": "unreachable",
-   "checkedAt": "2026-12-12T10:00:49.774Z",
+   "checkedAt": "2026-12-14T20:01:31.208Z",
    "sites": [],
    "emails": [],
    "phones": [],
@@ -219,7 +365,7 @@
    ],
    "website": "https://eisen-braun.de/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:00:49.921Z",
+   "checkedAt": "2026-12-14T20:01:31.254Z",
    "sites": [
     {
      "label": "Leipzig",
@@ -237,9 +383,9 @@
      "street": "Alpenstraße 15",
      "zip": "87700",
      "city": "Memmingen",
-     "lat": null,
-     "lon": null,
-     "precision": null,
+     "lat": 47.97526,
+     "lon": 10.18999,
+     "precision": "address",
      "sourceUrl": "https://eisen-braun.de/",
      "kind": "home"
     }
@@ -273,7 +419,7 @@
    ],
    "website": "https://www.damstahl.de/en/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:01:07.954Z",
+   "checkedAt": "2026-12-14T20:01:42.465Z",
    "sites": [],
    "emails": [],
    "phones": [
@@ -295,7 +441,7 @@
    ],
    "website": "https://www.blume-stahlservice.de",
    "status": "unreachable",
-   "checkedAt": "2026-12-12T10:01:16.580Z",
+   "checkedAt": "2026-12-14T20:01:51.433Z",
    "sites": [],
    "emails": [],
    "phones": [],
@@ -312,7 +458,7 @@
    ],
    "website": "https://www.dehlinger.de",
    "status": "unreachable",
-   "checkedAt": "2026-12-12T10:01:17.390Z",
+   "checkedAt": "2026-12-14T20:01:52.193Z",
    "sites": [],
    "emails": [],
    "phones": [],
@@ -329,7 +475,7 @@
    ],
    "website": "https://mastel.de/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:01:17.977Z",
+   "checkedAt": "2026-12-14T20:01:52.764Z",
    "sites": [
     {
      "label": "Talheim am Neckar",
@@ -364,7 +510,7 @@
    ],
    "website": "https://swisssteel-group.com/de",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:01:43.153Z",
+   "checkedAt": "2026-12-14T20:02:06.782Z",
    "sites": [
     {
      "label": "Emmenbrücke",
@@ -414,7 +560,7 @@
    ],
    "website": "https://www.lech-stahlwerke.de/de/",
    "status": "partial",
-   "checkedAt": "2026-12-12T10:01:57.777Z",
+   "checkedAt": "2026-12-14T20:02:18.386Z",
    "sites": [],
    "emails": [],
    "phones": [],
@@ -431,7 +577,7 @@
    ],
    "website": "https://www.annahuette.com/",
    "status": "partial",
-   "checkedAt": "2026-12-12T10:02:12.410Z",
+   "checkedAt": "2026-12-14T20:02:33.789Z",
    "sites": [],
    "emails": [],
    "phones": [],
@@ -448,7 +594,7 @@
    ],
    "website": "https://www.gemmel-metalle.de/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:02:23.670Z",
+   "checkedAt": "2026-12-14T20:02:45.309Z",
    "sites": [
     {
      "label": "Berlin",
@@ -484,7 +630,7 @@
    ],
    "website": "https://www.metallstore.de/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:02:44.600Z",
+   "checkedAt": "2026-12-14T20:02:56.325Z",
    "sites": [
     {
      "label": "Dornburg",
@@ -528,7 +674,7 @@
    ],
    "website": "https://www.stahl-shop24.de/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:02:55.612Z",
+   "checkedAt": "2026-12-14T20:03:05.786Z",
    "sites": [
     {
      "label": "Crinitzberg",
@@ -564,7 +710,7 @@
    ],
    "website": "https://www.kicherer.de/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:03:16.760Z",
+   "checkedAt": "2026-12-14T20:03:14.933Z",
    "sites": [
     {
      "label": "Ellwangen",
@@ -598,7 +744,7 @@
    ],
    "website": "https://metall-fachhandel.de/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:03:31.814Z",
+   "checkedAt": "2026-12-14T20:03:23.164Z",
    "sites": [
     {
      "label": "Hasselroth",
@@ -633,7 +779,7 @@
    ],
    "website": "https://www.ibl-raimund.de/ueber-ibl.html",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:03:41.201Z",
+   "checkedAt": "2026-12-14T20:03:30.758Z",
    "sites": [
     {
      "label": "Dossenheim",
@@ -667,7 +813,7 @@
    ],
    "website": "https://normalien.de/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:03:50.659Z",
+   "checkedAt": "2026-12-14T20:03:38.594Z",
    "sites": [
     {
      "label": "Lüdenscheid",
@@ -714,7 +860,7 @@
    ],
    "website": "https://www.metall-express.de/",
    "status": "partial",
-   "checkedAt": "2026-12-12T10:04:07.406Z",
+   "checkedAt": "2026-12-14T20:03:46.540Z",
    "sites": [],
    "emails": [],
    "phones": [],
@@ -731,7 +877,7 @@
    ],
    "website": "https://www.stauberstahl.com/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:04:14.589Z",
+   "checkedAt": "2026-12-14T20:03:56.249Z",
    "sites": [
     {
      "label": "Meckesheim",
@@ -771,7 +917,7 @@
    ],
    "website": "https://www.wilmsmetall.de/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:04:23.801Z",
+   "checkedAt": "2026-12-14T20:04:03.750Z",
    "sites": [
     {
      "label": "Köln",
@@ -798,7 +944,7 @@
     }
    ],
    "shopUrl": "https://www.wilmsmetall.de/online-shop/",
-   "portalUrl": null,
+   "portalUrl": "https://www.wilmsmetall.de/mein-konto/",
    "note": null
   },
   {
@@ -810,7 +956,7 @@
    ],
    "website": "https://www.prokilo.de/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:04:35.365Z",
+   "checkedAt": "2026-12-14T20:04:13.873Z",
    "sites": [
     {
      "label": "Düsseldorf",
@@ -852,7 +998,7 @@
     }
    ],
    "shopUrl": null,
-   "portalUrl": "https://www.prokilo.de/service/fuer-profiklub-registrieren/",
+   "portalUrl": null,
    "note": null
   },
   {
@@ -864,7 +1010,7 @@
    ],
    "website": "https://www.marks-gmbh.de/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:04:50.703Z",
+   "checkedAt": "2026-12-14T20:04:22.693Z",
    "sites": [
     {
      "label": "Eisenberg",
@@ -903,7 +1049,7 @@
    ],
    "website": "https://mk-strangguss.de/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:04:57.478Z",
+   "checkedAt": "2026-12-14T20:04:28.127Z",
    "sites": [
     {
      "label": "Plettenberg",
@@ -950,7 +1096,7 @@
    ],
    "website": "https://www.havo-strangguss.de/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:05:07.260Z",
+   "checkedAt": "2026-12-14T20:04:36.937Z",
    "sites": [
     {
      "label": "Kaiserslautern",
@@ -992,11 +1138,11 @@
    ],
    "website": "https://stuermsfs.shop/de-ch",
    "status": "partial",
-   "checkedAt": "2026-12-12T10:05:17.241Z",
+   "checkedAt": "2026-12-14T20:04:45.151Z",
    "sites": [],
    "emails": [],
    "phones": [],
-   "shopUrl": "https://stuermsfs.shop/de-ch/news/2026-11-11/Betriebsferien_2026/670034",
+   "shopUrl": "https://stuermsfs.shop/de-ch/news/2026-12-14/abverkauf-ch/432223",
    "portalUrl": null,
    "note": null
   },
@@ -1011,7 +1157,7 @@
    ],
    "website": "https://www.schachermayer.at/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:05:21.558Z",
+   "checkedAt": "2026-12-14T20:04:49.984Z",
    "sites": [
     {
      "label": "Linz",
@@ -1183,7 +1329,7 @@
    ],
    "website": "https://www.stabau.at",
    "status": "unreachable",
-   "checkedAt": "2026-12-12T10:05:57.477Z",
+   "checkedAt": "2026-12-14T20:05:07.451Z",
    "sites": [],
    "emails": [],
    "phones": [],
@@ -1200,7 +1346,7 @@
    ],
    "website": "https://www.jabimetal.at/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:05:58.487Z",
+   "checkedAt": "2026-12-14T20:05:08.098Z",
    "sites": [
     {
      "label": "Praha",
@@ -1240,7 +1386,7 @@
    ],
    "website": "https://fixmetall.com/de-at",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:06:07.548Z",
+   "checkedAt": "2026-12-14T20:05:15.390Z",
    "sites": [],
    "emails": [
     {
@@ -1272,7 +1418,7 @@
    ],
    "website": "https://www.bohler-edelstahl.com/de-at/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:06:16.368Z",
+   "checkedAt": "2026-12-14T20:05:24.985Z",
    "sites": [
     {
      "label": "Kapfenberg",
@@ -1332,8 +1478,20 @@
    ],
    "website": "https://www.d-a.ch/da/de/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:06:35.566Z",
-   "sites": [],
+   "checkedAt": "2026-12-14T20:05:32.665Z",
+   "sites": [
+    {
+     "label": "Zürich",
+     "street": "Zürich 80",
+     "zip": "8081",
+     "city": "Zürich",
+     "lat": 47.32567,
+     "lon": 8.57791,
+     "precision": "address",
+     "sourceUrl": "https://www.d-a.ch/kontaktfinder",
+     "kind": "kontakt"
+    }
+   ],
    "emails": [],
    "phones": [
     {
@@ -1342,7 +1500,7 @@
     }
    ],
    "shopUrl": "https://www.d-a.ch/da/kunden-referenzen/aktuelles/blog/carpathia-ag-umsatzranking-2025.html",
-   "portalUrl": "https://www.d-a.ch/da/leistungen/digitaler-datenaustausch/oci-anbindung/",
+   "portalUrl": null,
    "note": null
   },
   {
@@ -1355,7 +1513,7 @@
    ],
    "website": "https://www.schmobi.ch/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:06:47.910Z",
+   "checkedAt": "2026-12-14T20:05:44.972Z",
    "sites": [
     {
      "label": "Bronschhofen",
@@ -1395,7 +1553,7 @@
    ],
    "website": "https://www.prometall.ch/",
    "status": "ok",
-   "checkedAt": "2026-12-12T10:07:04.694Z",
+   "checkedAt": "2026-12-14T20:05:52.686Z",
    "sites": [
     {
      "label": "Kestenholz",
@@ -1437,24 +1595,15 @@
     "STEEL",
     "STAINLESS"
    ],
-   "website": "https://www.montanstahl.com/",
-   "status": "ok",
-   "checkedAt": "2026-12-12T10:07:15.168Z",
+   "website": "https://www.montanstahl.com",
+   "status": "unreachable",
+   "checkedAt": "2026-12-14T20:06:01.918Z",
    "sites": [],
    "emails": [],
-   "phones": [
-    {
-     "number": "0041916416800",
-     "sourceUrl": "https://www.montanstahl.com/"
-    },
-    {
-     "number": "+41916416800",
-     "sourceUrl": "https://www.montanstahl.com/"
-    }
-   ],
+   "phones": [],
    "shopUrl": null,
    "portalUrl": null,
-   "note": null
+   "note": "Startseite nicht abrufbar oder durch robots.txt gesperrt"
   },
   {
    "id": "stahl-gerlafingen",
@@ -1465,7 +1614,7 @@
    ],
    "website": "https://www.stahl-gerlafingen.com",
    "status": "unreachable",
-   "checkedAt": "2026-12-12T10:07:25.912Z",
+   "checkedAt": "2026-12-14T20:06:04.546Z",
    "sites": [],
    "emails": [],
    "phones": [],
@@ -1482,7 +1631,7 @@
    ],
    "website": "https://www.allega.ch",
    "status": "unreachable",
-   "checkedAt": "2026-12-12T10:07:36.354Z",
+   "checkedAt": "2026-12-14T20:06:15.037Z",
    "sites": [],
    "emails": [],
    "phones": [],
