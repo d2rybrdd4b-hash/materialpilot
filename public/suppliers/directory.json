@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-14T20:06:15.706Z",
+ "generatedAt": "2026-12-21T11:16:39.499Z",
  "note": "Öffentliche Firmenangaben von den Websites der Unternehmen (Impressum/Kontakt/Standorte), je Angabe mit Quelle. Koordinaten: © OpenStreetMap-Mitwirkende (Nominatim).",
  "suppliers": [
   {
@@ -14,7 +14,7 @@
    ],
    "website": "https://www.ehg-stahl.com/de",
    "status": "ok",
-   "checkedAt": "2026-12-14T19:59:49.599Z",
+   "checkedAt": "2026-12-21T11:11:22.872Z",
    "sites": [
     {
      "label": "Dornbirn",
@@ -113,7 +113,7 @@
    ],
    "website": "https://www.kloeckner.de/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:00:02.176Z",
+   "checkedAt": "2026-12-21T11:11:34.621Z",
    "sites": [
     {
      "label": "Düsseldorf",
@@ -149,7 +149,7 @@
    ],
    "website": "https://www.tkaccelis-materials.com/europe/de-de",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:00:12.884Z",
+   "checkedAt": "2026-12-21T11:11:43.955Z",
    "sites": [
     {
      "label": "Berlin",
@@ -312,7 +312,7 @@
    ],
    "website": "https://www.salzgitter-mannesmann-stahlhandel.de/de/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:01:16.893Z",
+   "checkedAt": "2026-12-21T11:11:59.501Z",
    "sites": [
     {
      "label": "Mülheim an der Ruhr",
@@ -348,7 +348,7 @@
    ],
    "website": "https://www.batzer-stahl.de",
    "status": "unreachable",
-   "checkedAt": "2026-12-14T20:01:31.208Z",
+   "checkedAt": "2026-12-21T11:12:12.088Z",
    "sites": [],
    "emails": [],
    "phones": [],
@@ -365,7 +365,7 @@
    ],
    "website": "https://eisen-braun.de/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:01:31.254Z",
+   "checkedAt": "2026-12-21T11:12:12.103Z",
    "sites": [
     {
      "label": "Leipzig",
@@ -419,7 +419,7 @@
    ],
    "website": "https://www.damstahl.de/en/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:01:42.465Z",
+   "checkedAt": "2026-12-21T11:12:22.760Z",
    "sites": [],
    "emails": [],
    "phones": [
@@ -441,7 +441,7 @@
    ],
    "website": "https://www.blume-stahlservice.de",
    "status": "unreachable",
-   "checkedAt": "2026-12-14T20:01:51.433Z",
+   "checkedAt": "2026-12-21T11:12:30.571Z",
    "sites": [],
    "emails": [],
    "phones": [],
@@ -458,7 +458,7 @@
    ],
    "website": "https://www.dehlinger.de",
    "status": "unreachable",
-   "checkedAt": "2026-12-14T20:01:52.193Z",
+   "checkedAt": "2026-12-21T11:12:31.033Z",
    "sites": [],
    "emails": [],
    "phones": [],
@@ -475,7 +475,7 @@
    ],
    "website": "https://mastel.de/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:01:52.764Z",
+   "checkedAt": "2026-12-21T11:12:31.496Z",
    "sites": [
     {
      "label": "Talheim am Neckar",
@@ -510,7 +510,7 @@
    ],
    "website": "https://swisssteel-group.com/de",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:02:06.782Z",
+   "checkedAt": "2026-12-21T11:12:44.961Z",
    "sites": [
     {
      "label": "Emmenbrücke",
@@ -560,7 +560,7 @@
    ],
    "website": "https://www.lech-stahlwerke.de/de/",
    "status": "partial",
-   "checkedAt": "2026-12-14T20:02:18.386Z",
+   "checkedAt": "2026-12-21T11:12:55.345Z",
    "sites": [],
    "emails": [],
    "phones": [],
@@ -577,7 +577,7 @@
    ],
    "website": "https://www.annahuette.com/",
    "status": "partial",
-   "checkedAt": "2026-12-14T20:02:33.789Z",
+   "checkedAt": "2026-12-21T11:13:08.698Z",
    "sites": [],
    "emails": [],
    "phones": [],
@@ -594,7 +594,7 @@
    ],
    "website": "https://www.gemmel-metalle.de/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:02:45.309Z",
+   "checkedAt": "2026-12-21T11:13:19.060Z",
    "sites": [
     {
      "label": "Berlin",
@@ -630,7 +630,7 @@
    ],
    "website": "https://www.metallstore.de/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:02:56.325Z",
+   "checkedAt": "2026-12-21T11:13:29.288Z",
    "sites": [
     {
      "label": "Dornburg",
@@ -674,7 +674,7 @@
    ],
    "website": "https://www.stahl-shop24.de/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:03:05.786Z",
+   "checkedAt": "2026-12-21T11:13:38.225Z",
    "sites": [
     {
      "label": "Crinitzberg",
@@ -710,7 +710,7 @@
    ],
    "website": "https://www.kicherer.de/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:03:14.933Z",
+   "checkedAt": "2026-12-21T11:13:46.690Z",
    "sites": [
     {
      "label": "Ellwangen",
@@ -744,7 +744,7 @@
    ],
    "website": "https://metall-fachhandel.de/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:03:23.164Z",
+   "checkedAt": "2026-12-21T11:13:54.811Z",
    "sites": [
     {
      "label": "Hasselroth",
@@ -779,7 +779,7 @@
    ],
    "website": "https://www.ibl-raimund.de/ueber-ibl.html",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:03:30.758Z",
+   "checkedAt": "2026-12-21T11:14:02.095Z",
    "sites": [
     {
      "label": "Dossenheim",
@@ -813,7 +813,7 @@
    ],
    "website": "https://normalien.de/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:03:38.594Z",
+   "checkedAt": "2026-12-21T11:14:09.286Z",
    "sites": [
     {
      "label": "Lüdenscheid",
@@ -860,7 +860,7 @@
    ],
    "website": "https://www.metall-express.de/",
    "status": "partial",
-   "checkedAt": "2026-12-14T20:03:46.540Z",
+   "checkedAt": "2026-12-21T11:14:16.695Z",
    "sites": [],
    "emails": [],
    "phones": [],
@@ -877,7 +877,7 @@
    ],
    "website": "https://www.stauberstahl.com/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:03:56.249Z",
+   "checkedAt": "2026-12-21T11:14:24.156Z",
    "sites": [
     {
      "label": "Meckesheim",
@@ -917,7 +917,7 @@
    ],
    "website": "https://www.wilmsmetall.de/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:04:03.750Z",
+   "checkedAt": "2026-12-21T11:14:29.098Z",
    "sites": [
     {
      "label": "Köln",
@@ -956,7 +956,7 @@
    ],
    "website": "https://www.prokilo.de/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:04:13.873Z",
+   "checkedAt": "2026-12-21T11:14:38.390Z",
    "sites": [
     {
      "label": "Düsseldorf",
@@ -1010,7 +1010,7 @@
    ],
    "website": "https://www.marks-gmbh.de/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:04:22.693Z",
+   "checkedAt": "2026-12-21T11:14:46.477Z",
    "sites": [
     {
      "label": "Eisenberg",
@@ -1049,7 +1049,7 @@
    ],
    "website": "https://mk-strangguss.de/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:04:28.127Z",
+   "checkedAt": "2026-12-21T11:14:51.269Z",
    "sites": [
     {
      "label": "Plettenberg",
@@ -1096,7 +1096,7 @@
    ],
    "website": "https://www.havo-strangguss.de/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:04:36.937Z",
+   "checkedAt": "2026-12-21T11:14:59.031Z",
    "sites": [
     {
      "label": "Kaiserslautern",
@@ -1138,7 +1138,7 @@
    ],
    "website": "https://stuermsfs.shop/de-ch",
    "status": "partial",
-   "checkedAt": "2026-12-14T20:04:45.151Z",
+   "checkedAt": "2026-12-21T11:15:07.016Z",
    "sites": [],
    "emails": [],
    "phones": [],
@@ -1157,7 +1157,7 @@
    ],
    "website": "https://www.schachermayer.at/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:04:49.984Z",
+   "checkedAt": "2026-12-21T11:15:10.939Z",
    "sites": [
     {
      "label": "Linz",
@@ -1329,7 +1329,7 @@
    ],
    "website": "https://www.stabau.at",
    "status": "unreachable",
-   "checkedAt": "2026-12-14T20:05:07.451Z",
+   "checkedAt": "2026-12-21T11:15:27.752Z",
    "sites": [],
    "emails": [],
    "phones": [],
@@ -1346,7 +1346,7 @@
    ],
    "website": "https://www.jabimetal.at/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:05:08.098Z",
+   "checkedAt": "2026-12-21T11:15:28.612Z",
    "sites": [
     {
      "label": "Praha",
@@ -1386,7 +1386,7 @@
    ],
    "website": "https://fixmetall.com/de-at",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:05:15.390Z",
+   "checkedAt": "2026-12-21T11:15:35.531Z",
    "sites": [],
    "emails": [
     {
@@ -1418,7 +1418,7 @@
    ],
    "website": "https://www.bohler-edelstahl.com/de-at/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:05:24.985Z",
+   "checkedAt": "2026-12-21T11:15:44.119Z",
    "sites": [
     {
      "label": "Kapfenberg",
@@ -1478,7 +1478,7 @@
    ],
    "website": "https://www.d-a.ch/da/de/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:05:32.665Z",
+   "checkedAt": "2026-12-21T11:15:54.242Z",
    "sites": [
     {
      "label": "Zürich",
@@ -1513,7 +1513,7 @@
    ],
    "website": "https://www.schmobi.ch/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:05:44.972Z",
+   "checkedAt": "2026-12-21T11:16:03.081Z",
    "sites": [
     {
      "label": "Bronschhofen",
@@ -1553,7 +1553,7 @@
    ],
    "website": "https://www.prometall.ch/",
    "status": "ok",
-   "checkedAt": "2026-12-14T20:05:52.686Z",
+   "checkedAt": "2026-12-21T11:16:10.580Z",
    "sites": [
     {
      "label": "Kestenholz",
@@ -1595,15 +1595,24 @@
     "STEEL",
     "STAINLESS"
    ],
-   "website": "https://www.montanstahl.com",
-   "status": "unreachable",
-   "checkedAt": "2026-12-14T20:06:01.918Z",
+   "website": "https://www.montanstahl.com/",
+   "status": "ok",
+   "checkedAt": "2026-12-21T11:16:18.799Z",
    "sites": [],
    "emails": [],
-   "phones": [],
+   "phones": [
+    {
+     "number": "0041916416800",
+     "sourceUrl": "https://www.montanstahl.com/"
+    },
+    {
+     "number": "+41916416800",
+     "sourceUrl": "https://www.montanstahl.com/"
+    }
+   ],
    "shopUrl": null,
    "portalUrl": null,
-   "note": "Startseite nicht abrufbar oder durch robots.txt gesperrt"
+   "note": null
   },
   {
    "id": "stahl-gerlafingen",
@@ -1614,7 +1623,7 @@
    ],
    "website": "https://www.stahl-gerlafingen.com",
    "status": "unreachable",
-   "checkedAt": "2026-12-14T20:06:04.546Z",
+   "checkedAt": "2026-12-21T11:16:24.884Z",
    "sites": [],
    "emails": [],
    "phones": [],
@@ -1631,13 +1640,13 @@
    ],
    "website": "https://www.allega.ch",
    "status": "unreachable",
-   "checkedAt": "2026-12-14T20:06:15.037Z",
+   "checkedAt": "2026-12-21T11:16:35.312Z",
    "sites": [],
    "emails": [],
    "phones": [],
    "shopUrl": null,
    "portalUrl": null,
-   "note": "robots.txt nicht abrufbar (503)"
+   "note": "Startseite nicht abrufbar oder durch robots.txt gesperrt"
   }
  ]
 }
