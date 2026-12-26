@@ -1,0 +1,5 @@
+:HL["/materialpilot/_next/static/chunks/36l43tptvls1h.css","style"]
+:HL["/materialpilot/_next/static/chunks/0n8kzvw2z_6as.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"lieferanten","h":96,"c":"$Q2"}]]
+0:{"b":"Q3tqonPaUd366iHVu4HdE","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
